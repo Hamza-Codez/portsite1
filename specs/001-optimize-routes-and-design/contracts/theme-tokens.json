@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrecisionDesignTokensContract",
+  "description": "Standardized semantic tokens for light and dark modes",
+  "tokens": {
+    "light": {
+      "--bg-0": "#F3F4F6",
+      "--bg-1": "#E9EBEF",
+      "--ink": "#0F1218",
+      "--muted": "#5B6472",
+      "--node": "#1B1F27",
+      "--trace": "#8A93A3",
+      "--glow": "#BFE9FF",
+      "--border": "rgba(0, 0, 0, 0.08)",
+      "--surface": "rgba(0, 0, 0, 0.03)",
+      "--surface-hover": "rgba(0, 0, 0, 0.08)",
+      "--accent": "#000000",
+      "--accent-foreground": "#ffffff"
+    },
+    "dark": {
+      "--bg-0": "#0B0C0E",
+      "--bg-1": "#141619",
+      "--ink": "#F5F6F8",
+      "--muted": "#9AA1AC",
+      "--node": "#000000",
+      "--trace": "#FFFFFF",
+      "--glow": "#FFFFFF",
+      "--border": "rgba(255, 255, 255, 0.08)",
+      "--surface": "rgba(255, 255, 255, 0.03)",
+      "--surface-hover": "rgba(255, 255, 255, 0.08)",
+      "--accent": "#ffffff",
+      "--accent-foreground": "#000000"
+    }
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "Geist Sans",
+    "telemetry": "Geist Mono"
+  }
+}
+

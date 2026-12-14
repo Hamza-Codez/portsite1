@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CraftedServicesPavilionContract",
+  "description": "Validates data schema for the deep-dive services exhibition on /services",
+  "type": "object",
+  "required": ["pavilions", "tiers", "protocols", "faqs"],
+  "properties": {
+    "pavilions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domainNumber",
+          "title",
+          "tagline",
+          "thesis",
+          "schematic",
+          "sprintPhases",
+          "handoverArtifacts",
+          "proofProjects",
+          "technologies"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "domainNumber": { "type": "string" },
+          "title": { "type": "string" },
+          "tagline": { "type": "string" },
+          "thesis": {
+            "type": "object",
+            "required": ["problemStatement", "architecturalSolution", "philosophyQuote"],
+            "properties": {
+              "problemStatement": { "type": "string" },
+              "architecturalSolution": { "type": "string" },
+              "philosophyQuote": { "type": "string" }
+            }
+          },
+          "schematic": {
+            "type": "object",
+            "required": ["title", "nodes"],
+            "properties": {
+              "title": { "type": "string" },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["index", "name", "description", "telemetry"]
+                }
+              }
+            }
+          },
+          "sprintPhases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["phase", "timeline", "deliverables"]
+            }
+          },
+          "handoverArtifacts": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "proofProjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "description"]
+            }
+          },
+          "technologies": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tagline", "baseTimeline", "sprintCount", "idealFor", "includedDeliverables"]
+      }
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["iconName", "title", "sla", "description", "pledge"]
+      }
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "category", "answer"]
+      }
+    }
+  }
+}
+

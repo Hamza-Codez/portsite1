@@ -35,7 +35,7 @@ export const profile = {
 export type Social = {
   name: string;
   href: string;
-  /** key into the icon map in components/SocialIcons.tsx */
+  /** platform identifier for inline social mark */
   icon: "github" | "linkedin" | "instagram" | "facebook" | "mail";
 };
 

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ArchitecturalTransitionSchema",
+  "description": "Schema definition for organic architectural transition boundaries and palette configuration",
+  "type": "object",
+  "required": ["transitions", "paletteTokens"],
+  "properties": {
+    "transitions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/TransitionConfig"
+      }
+    },
+    "paletteTokens": {
+      "type": "object",
+      "required": ["obsidian", "marble", "gold", "aegean", "chalk"],
+      "properties": {
+        "obsidian": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "marble": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "gold": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "aegean": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "chalk": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    }
+  },
+  "$defs": {
+    "TransitionConfig": {
+      "type": "object",
+      "required": ["id", "variant", "upperChapterId", "lowerChapterId", "heightClass", "hasAccentStroke"],
+      "properties": {
+        "id": { "type": "string" },
+        "variant": {
+          "type": "string",
+          "enum": ["asymmetric-arc", "layered-plane", "fluid-wave", "architectural-seam", "ambient-basin"]
+        },
+        "upperChapterId": { "type": "string" },
+        "lowerChapterId": { "type": "string" },
+        "heightClass": { "type": "string" },
+        "hasAccentStroke": { "type": "boolean" },
+        "accentStrokeColor": { "type": "string" }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NavigationRoutesContract",
+  "description": "Defines canonical routing topology and rendering strategy for portsite1",
+  "routes": [
+    {
+      "path": "/",
+      "label": "Home",
+      "type": "master-hub",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "static",
+      "description": "Master conversion canvas (Hero, Services, Projects, Process, TechStack, Connect)"
+    },
+    {
+      "path": "/services",
+      "label": "Services",
+      "type": "destination-hub",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "static",
+      "description": "Multi-domain client offerings, deliverables, timelines, and booking"
+    },
+    {
+      "path": "/projects",
+      "label": "Projects",
+      "type": "destination-hub",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "static",
+      "description": "Exhaustive project archive with category filtering and browser chrome previews"
+    },
+    {
+      "path": "/writing",
+      "label": "Writing",
+      "type": "destination-hub",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "static",
+      "description": "Technical essays, architectural logs, and engineering perspectives"
+    },
+    {
+      "path": "/writing/[slug]",
+      "label": "Article Reader",
+      "type": "dynamic-article",
+      "desktopNav": false,
+      "mobileNav": false,
+      "renderMode": "ssg",
+      "description": "Static generation of individual articles via generateStaticParams"
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "type": "destination-hub",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "static",
+      "description": "Consolidated biographical narrative: Triad Manifesto, Pre-Med journey, education, and credentials"
+    },
+    {
+      "path": "/#contact",
+      "label": "Contact",
+      "type": "anchor",
+      "desktopNav": true,
+      "mobileNav": true,
+      "renderMode": "client-anchor",
+      "description": "Direct communication channels, consultation inquiry, WhatsApp, and email"
+    }
+  ]
+}
+

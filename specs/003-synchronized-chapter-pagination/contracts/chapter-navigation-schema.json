@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChapterNavigationSchema",
+  "description": "Schema definition for The Living Chapter Index navigation components and registry",
+  "type": "object",
+  "required": ["chapters", "activeChapterId"],
+  "properties": {
+    "chapters": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/ChapterItem"
+      }
+    },
+    "activeChapterId": {
+      "type": "string",
+      "enum": ["home", "services", "projects", "process", "tech-stack", "contact"]
+    },
+    "progressRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "isDrawerOpen": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "ChapterItem": {
+      "type": "object",
+      "required": ["id", "number", "roman", "title", "subtitle", "anchorHref"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "number": {
+          "type": "string",
+          "pattern": "^[0-9]{2}$"
+        },
+        "roman": {
+          "type": "string",
+          "pattern": "^[IVXLCDM]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 100
+        },
+        "anchorHref": {
+          "type": "string",
+          "pattern": "^/#[a-z0-9-]+$"
+        }
+      }
+    }
+  }
+}
+

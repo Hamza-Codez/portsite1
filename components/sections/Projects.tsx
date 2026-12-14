@@ -1,458 +1,415 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { Section } from "@/components/Section";
-import { Container } from "@/components/Container";
-import { BubbleCard } from "@/components/BubbleCard";
-import { Heading, Text } from "@/components/Typography";
-import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
-import { cn } from "@/lib/utils";
+import gsap from "gsap";
+import {
+  CASE_STUDIES,
+  type ProjectCaseStudy,
+  type ProjectCategory,
+} from "@/lib/case-studies";
 
-import { projects, type Project } from "@/lib/profile";
-
-function host(url: string) {
-  return new URL(url).host.replace(/^www\./, "");
-}
-
-const BackgroundTides = () => {
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none">
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-      
-        {/* Tide 1: Back, Lightest Shade */}
-        <motion.div
-          className="absolute inset-0 text-black/5 dark:text-white/5"
-        animate={{ y: ["-0.5%", "0.5%", "-0.5%"] }}
-        transition={{ repeat: Infinity, duration: 25, ease: "easeInOut" }}
-      >
-        <motion.svg
-          viewBox="0 0 2000 1000"
-          className="w-[200vw] h-full absolute bottom-0"
-          preserveAspectRatio="none"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, duration: 60, ease: "linear" }}
-        >
-          <path d="M 0,850 C 300,800 700,900 1000,850 C 1300,800 1700,900 2000,850 L 2000,1000 L 0,1000 Z" fill="currentColor" />
-        </motion.svg>
-      </motion.div>
-
-      {/* Tide 2: Middle, Opposing Direction, Medium Shade */}
-      <motion.div
-        className="absolute inset-0 text-black/10 dark:text-white/10"
-        animate={{ y: ["0.5%", "-0.5%", "0.5%"] }}
-        transition={{ repeat: Infinity, duration: 20, ease: "easeInOut" }}
-      >
-        <motion.svg
-          viewBox="0 0 2000 1000"
-          className="w-[200vw] h-full absolute bottom-0"
-          preserveAspectRatio="none"
-          animate={{ x: ["-50%", "0%"] }}
-          transition={{ repeat: Infinity, duration: 75, ease: "linear" }}
-        >
-          <path d="M 0,900 C 400,950 600,850 1000,900 C 1400,950 1600,850 2000,900 L 2000,1000 L 0,1000 Z" fill="currentColor" />
-        </motion.svg>
-      </motion.div>
-
-      {/* Tide 3: Front, Darkest Shade */}
-      <motion.div
-        className="absolute inset-0 text-black/[0.15] dark:text-white/[0.15]"
-        animate={{ y: ["-0.2%", "0.2%", "-0.2%"] }}
-        transition={{ repeat: Infinity, duration: 30, ease: "easeInOut" }}
-      >
-        <motion.svg
-          viewBox="0 0 2000 1000"
-          className="w-[200vw] h-full absolute bottom-0"
-          preserveAspectRatio="none"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, duration: 90, ease: "linear" }}
-        >
-          <path d="M 0,930 C 250,900 750,960 1000,930 C 1250,900 1750,960 2000,930 L 2000,1000 L 0,1000 Z" fill="currentColor" />
-        </motion.svg>
-      </motion.div>
-
-      </div>
-    </div>
-  );
+const CATEGORIES: readonly (ProjectCategory | "All")[] = [
+  "All",
+  "AI & Agents",
+  "Full-Stack",
+  "Frontend",
+  "Academic",
+] as const;
+  
+const PREVIEW_FALLBACKS: Record<string, string> = {
+  "farm-uaf": "/assets/project/previews/farm-uaf.webp",
+  essentify: "/assets/project/previews/essentify.webp",
+  stockease: "/assets/project/previews/stockease.webp",
+  "climate-tracker": "/assets/project/previews/climate-tracker.webp",
+  "global-mart": "/assets/project/previews/global-mart.webp",
+  frenzyflix: "/assets/project/previews/frenzyflix.webp",
+  "japan-business-directory": "/assets/project/previews/directory.png",
 };
 
-/* Shared browser-chrome preview, used by the mobile carousel card. */
-function PreviewWindow({ project }: { project: Project }) {
-  return (
-    <a
-      href={project.live ?? project.source}
-      target="_blank"
-      rel="noreferrer"
-      title={project.live ? `Open ${project.title}` : `View ${project.title} source`}
-      className="group/pv relative block overflow-hidden border-b border-black/10 dark:border-white/10"
-    >
-      {/* Header bar is solid foreground — black in light, white in dark — with
-          its contents in the inverse (background) colour. */}
-      <div className="flex items-center gap-1.5 bg-foreground px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-background/40" />
-        <span className="h-2 w-2 rounded-full bg-background/40" />
-        <span className="h-2 w-2 rounded-full bg-background/40" />
-        <span className="ml-2 truncate font-mono text-[10px] text-background/60">
-          {host(project.live ?? project.source)}
-        </span>
-        <ArrowUpRight
-          size={13}
-          className="ml-auto shrink-0 text-background/60 transition-transform group-hover/pv:translate-x-0.5 group-hover/pv:-translate-y-0.5"
-        />
-      </div>
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
-        {project.preview ? (
-          <Image
-            src={project.preview}
-            alt={`Screenshot of ${project.title}`}
-            fill
-            sizes="82vw"
-            className="object-cover object-top transition-transform duration-700 group-hover/pv:scale-[1.03]"
-          />
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-6 text-center">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/40">
-              Not deployed
-            </span>
-            <span className="font-mono text-xs text-foreground/60">View source on GitHub</span>
-          </div>
-        )}
-      </div>
-    </a>
-  );
-}
-
-/* Phone-only swipeable carousel — a CSS scroll-snap track with pagination dots.
-   Native touch scrolling, no library. data-lenis-prevent stops Lenis from
-   hijacking the horizontal drag. */
-function MobileCarousel() {
-  const prefersReduced = useReducedMotion();
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  const onScroll = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const center = el.scrollLeft + el.clientWidth / 2;
-    let best = 0;
-    let bestDist = Infinity;
-    Array.from(el.children).forEach((child, i) => {
-      const node = child as HTMLElement;
-      const dist = Math.abs(node.offsetLeft + node.offsetWidth / 2 - center);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
-    });
-    setActive(best);
-  };
-
-  const goTo = (i: number) => {
-    const node = scrollerRef.current?.children[i] as HTMLElement | undefined;
-    node?.scrollIntoView({
-      behavior: prefersReduced ? "auto" : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  };
-
-  return (
-    <div className="md:hidden">
-      <div
-        ref={scrollerRef}
-        onScroll={onScroll}
-        data-lenis-prevent
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {projects.map((project) => (
-          <article
-            key={project.title}
-            className="relative flex w-[82%] max-w-[340px] shrink-0 snap-center flex-col overflow-hidden rounded-sm border border-black/10 dark:border-white/10 bg-gradient-to-br from-white to-neutral-100 shadow-[0_12px_30px_rgba(0,0,0,0.12)] dark:from-neutral-900 dark:to-neutral-800 dark:shadow-[0_14px_34px_rgba(0,0,0,0.55)]"
-          >
-            {/* aesthetic corner glow */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-10 -top-14 h-36 w-36 rounded-full bg-foreground/[0.07] blur-3xl"
-            />
-
-            <PreviewWindow project={project} />
-
-            <div className="relative flex flex-grow flex-col gap-3 p-5">
-              <span className="w-fit rounded-full border border-foreground/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/50">
-                {project.category}
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">
-                {project.title}
-              </h3>
-              <p className="line-clamp-3 text-sm leading-relaxed text-foreground/70">
-                {project.description}
-              </p>
-
-              <div className="mt-auto flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
-                <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/40">
-                  {project.tech}
-                </span>
-                <div className="flex shrink-0 items-center gap-2">
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-medium text-background"
-                    >
-                      Live <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                  <a
-                    href={project.source}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-foreground/70 transition-colors hover:text-foreground"
-                  >
-                    Source <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* pagination dots */}
-      <div className="mt-6 flex items-center justify-center gap-2">
-        {projects.map((p, i) => (
-          <button
-            key={p.title}
-            type="button"
-            aria-label={`Go to project ${i + 1}: ${p.title}`}
-            aria-current={i === active}
-            onClick={() => goTo(i)}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-300",
-              i === active ? "w-5 bg-foreground" : "w-1.5 bg-foreground/30 hover:bg-foreground/60"
-            )}
-          />
-        ))}
-      </div>
-    </div>
-  );
+function getDesktopGridClass(count: number): string {
+  if (count >= 9) return "lg:grid-cols-5 lg:grid-rows-2";
+  if (count >= 5) return "lg:grid-cols-4 lg:grid-rows-2";
+  if (count === 4) return "lg:grid-cols-4 lg:grid-rows-1";
+  if (count === 3) return "lg:grid-cols-3 lg:grid-rows-1";
+  if (count === 2) return "lg:grid-cols-2 lg:grid-rows-1";
+  return "lg:grid-cols-1 lg:grid-rows-1 lg:max-w-3xl lg:mx-auto";
 }
 
 export function Projects() {
+  const [activeCategory, setActiveCategory] = React.useState<
+    ProjectCategory | "All"
+  >("All");
+  const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
+  const [imageErrors, setImageErrors] = React.useState<Record<string, boolean>>(
+    {}
+  );
+
+  const wallRef = React.useRef<HTMLDivElement | null>(null);
+  const cardRefs = React.useRef<Record<string, HTMLElement | null>>({});
+  const imgRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
+  const seamRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
+  const idxRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
+  const titleRefs = React.useRef<Record<string, HTMLHeadingElement | null>>({});
+  const actionRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
+  const fumeRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
+
+  const filteredProjects = React.useMemo(() => {
+    if (activeCategory === "All") return CASE_STUDIES;
+    return CASE_STUDIES.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  const activeProject = React.useMemo<ProjectCaseStudy | null>(() => {
+    if (!hoveredSlug) return null;
+    return filteredProjects.find((p) => p.slug === hoveredSlug) ?? null;
+  }, [filteredProjects, hoveredSlug]);
+
+  const handleCategoryChange = (cat: ProjectCategory | "All") => {
+    setHoveredSlug(null);
+    setActiveCategory(cat);
+  };
+
+  // Initialize GSAP resting states cleanly whenever filtered set changes
+  React.useEffect(() => {
+    const ctx = gsap.context(() => {
+      filteredProjects.forEach((p) => {
+        const slug = p.slug;
+        const cardEl = cardRefs.current[slug];
+        const imgEl = imgRefs.current[slug];
+        const seamEl = seamRefs.current[slug];
+        const idxEl = idxRefs.current[slug];
+        const titleEl = titleRefs.current[slug];
+        const actionEl = actionRefs.current[slug];
+        const fumeEl = fumeRefs.current[slug];
+
+        if (cardEl) gsap.set(cardEl, { y: 0, scale: 1, opacity: 1, zIndex: 1 });
+        if (imgEl) gsap.set(imgEl, { scale: 1, y: 0 });
+        if (seamEl) {
+          gsap.set(seamEl, { scaleX: 0, transformOrigin: "left center" });
+        }
+        if (idxEl) gsap.set(idxEl, { x: 0 });
+        if (titleEl) gsap.set(titleEl, { y: 0 });
+        if (actionEl) gsap.set(actionEl, { x: -6, opacity: 0 });
+        if (fumeEl) {
+          gsap.set(fumeEl, {
+            opacity: 0,
+            scale: 0.92,
+            transformOrigin: "bottom right",
+          });
+        }
+      });
+    }, wallRef);
+
+    return () => ctx.revert();
+  }, [filteredProjects]);
+
+  // Orchestrate GSAP Planar Elevation + 4-Layer Inner Shiftings + Neighbor Spotlight
+  React.useEffect(() => {
+    filteredProjects.forEach((p) => {
+      const slug = p.slug;
+      const isHovered = hoveredSlug === slug;
+      const isIdle = hoveredSlug === null;
+
+      const cardEl = cardRefs.current[slug];
+      const imgEl = imgRefs.current[slug];
+      const seamEl = seamRefs.current[slug];
+      const idxEl = idxRefs.current[slug];
+      const titleEl = titleRefs.current[slug];
+      const actionEl = actionRefs.current[slug];
+      const fumeEl = fumeRefs.current[slug];
+
+      if (cardEl) {
+        gsap.to(cardEl, {
+          y: isHovered ? -8 : 0,
+          scale: isHovered ? 1.035 : isIdle ? 1 : 0.985,
+          opacity: isHovered || isIdle ? 1 : 0.42,
+          zIndex: isHovered ? 30 : 1,
+          duration: isHovered ? 0.48 : 0.44,
+          ease: isHovered ? "power3.out" : "power2.out",
+          overwrite: "auto",
+        });
+      }
+
+      if (imgEl) {
+        gsap.to(imgEl, {
+          scale: isHovered ? 1.08 : 1,
+          y: isHovered ? -4 : 0,
+          duration: isHovered ? 0.65 : 0.5,
+          ease: isHovered ? "power3.out" : "power2.out",
+          overwrite: "auto",
+        });
+      }
+
+      if (seamEl) {
+        gsap.to(seamEl, {
+          scaleX: isHovered ? 1 : 0,
+          duration: isHovered ? 0.42 : 0.35,
+          ease: "power2.inOut",
+          overwrite: "auto",
+        });
+      }
+
+      if (idxEl) {
+        gsap.to(idxEl, {
+          x: isHovered ? 5 : 0,
+          duration: 0.38,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
+
+      if (titleEl) {
+        gsap.to(titleEl, {
+          y: isHovered ? -3 : 0,
+          duration: 0.38,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
+
+      if (actionEl) {
+        gsap.to(actionEl, {
+          x: isHovered ? 0 : -6,
+          opacity: isHovered ? 1 : 0,
+          duration: isHovered ? 0.42 : 0.28,
+          ease: isHovered ? "power3.out" : "power2.in",
+          overwrite: "auto",
+        });
+      }
+
+      if (fumeEl) {
+        gsap.to(fumeEl, {
+          opacity: isHovered ? 1 : 0,
+          scale: isHovered ? 1 : 0.92,
+          duration: isHovered ? 0.52 : 0.38,
+          ease: isHovered ? "sine.out" : "sine.inOut",
+          overwrite: "auto",
+        });
+      }
+    });
+  }, [hoveredSlug, filteredProjects]);
+
+  const gridClass = getDesktopGridClass(filteredProjects.length);
+
   return (
-    <Section id="projects" className="py-16 md:py-24 relative bg-background">
-      <BackgroundTides />
-      
-      <Container className="mb-24 md:mb-32 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-3xl"
-        >
-          <Text className="text-foreground/40 uppercase tracking-[0.2em] text-sm font-semibold mb-4">
-            Selected Work
-          </Text>
-          <Heading as="h2" className="text-4xl md:text-5xl lg:text-7xl font-medium tracking-tight text-foreground">
-            Engineering <br/><span className="text-foreground/40">Excellence.</span>
-          </Heading>
-        </motion.div>
+    <section
+      id="projects"
+      aria-label="Selected Works Gallery Wall"
+      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] h-auto lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 lg:pt-20 pb-8 lg:pb-5 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
+    >
+      <div className="w-full max-w-7xl mx-auto flex-1 min-h-0 flex flex-col justify-between gap-4">
+        {/* Compact Single-Row Top Datum Header & Category Filters */}
+        <div className="border-b border-[rgba(244,243,239,0.14)] pb-3 flex flex-col lg:flex-row lg:items-end justify-between gap-3 shrink-0">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
+              03 / SELECTED WORKS
+            </span>
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(1.65rem,2.8vw,2.35rem)] text-[#F4F3EF]">
+              Selected Systems.
+            </h2>
+          </div>
 
-        {/* Seamlessly integrated Portrait Video */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[480px] aspect-[4/3] rounded-md overflow-hidden shadow-xl self-center lg:self-auto lg:flex-shrink-0 relative border border-black/20 dark:border-white/20 hidden lg:block"
-        >
-          <video
-            ref={(el) => { if (el) el.playbackRate = 0.5; }}
-            src="/assets/project/projectssection.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          />
-        </motion.div>
-      </Container>
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
+              {CATEGORIES.map((cat) => {
+                const count =
+                  cat === "All"
+                    ? CASE_STUDIES.length
+                    : CASE_STUDIES.filter((p) => p.category === cat).length;
+                const isSelected = activeCategory === cat;
 
-      {/* Phone: swipeable carousel of gradient cards. */}
-      <MobileCarousel />
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] pb-1 border-b-2 transition-colors rounded-none cursor-pointer ${
+                      isSelected
+                        ? "border-[#E63216] text-[#F4F3EF]"
+                        : "border-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
+                    }`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
 
-      {/* Tablet & up: the sticky-stacking cards, unchanged. */}
-      <div className="hidden md:block md:px-12 w-full max-w-[76rem] mx-auto md:space-y-0 md:pb-32 relative">
-        {projects.map((project, index) => {
-          return (
-            <div 
-              key={project.title} 
-              /* pointer-events-none: each wrapper is 70vh but holds a 60vh
-                 card, so its empty band overlays the card below and would
-                 swallow that card's hover. The card opts back in. */
-              className="md:sticky md:top-12 md:min-h-[85vh] md:pt-[var(--stack-offset)] flex items-center justify-center w-full pointer-events-none"
-              style={{ "--stack-offset": `${index * 0.5}rem` } as React.CSSProperties}
+            <Link
+              href="/projects"
+              className="hidden sm:inline-block pl-4 border-l border-[rgba(244,243,239,0.14)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none"
             >
-              <BubbleCard
-                bubbleSize={150}
-                className="pointer-events-auto w-full h-auto md:min-h-[60vh] bg-white dark:bg-[#0B0C0E] border border-black/20 dark:border-white/20 rounded-md px-6 py-4 sm:px-8 sm:py-6 md:px-12 md:py-8 lg:px-16 lg:py-10 grid lg:grid-cols-2 gap-8 lg:gap-16 shadow-sm hover:shadow-md transition-shadow duration-300"
-              >
+              Archive ({CASE_STUDIES.length}) →
+            </Link>
+          </div>
+        </div>
 
-                {/* Square-dot halftone wave (lg+). Arcs from the left, curves
-                    behind the preview, tail pinned to the bottom-right corner.
-                    mask-size:cover (not 100%×100%) scales the mask UNIFORMLY so
-                    the square dots stay square across every card aspect; the
-                    bottom-right anchor keeps the tail in the corner. The
-                    left→right gradient ramps the dots from dim behind the text,
-                    through gray, to solid --foreground behind the preview —
-                    black on light, white on dark. Sits BELOW the BubbleCard's
-                    z-20 mix-blend-difference bubble, so dragging the cursor
-                    inverts the dots it passes — the card's own "inversion on
-                    hover". color-mix keeps it theme-aware. */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-0 hidden opacity-90 transition-opacity duration-500 group-hover:opacity-100 lg:block [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--foreground)_4%,transparent)_0%,color-mix(in_srgb,var(--foreground)_34%,transparent)_55%,var(--foreground)_100%)] [mask-image:url('/assets/project/wave.webp')] [mask-size:cover] [mask-position:right_bottom] [mask-repeat:no-repeat] [-webkit-mask-image:url('/assets/project/wave.webp')] [-webkit-mask-size:cover] [-webkit-mask-position:right_bottom] [-webkit-mask-repeat:no-repeat]"
+        {/* Single-Viewport Architectural Gallery Wall (5x2 Desktop / 1-2 Col Mobile) */}
+        <div
+          ref={wallRef}
+          onMouseLeave={() => setHoveredSlug(null)}
+          className={`flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 ${gridClass} gap-3 lg:py-1`}
+        >
+          {filteredProjects.map((project, idx) => {
+            const isRedFrame = idx % 2 === 0;
+            const isHovered = hoveredSlug === project.slug;
+            const fallbackPath =
+              project.evidence.previewImage ??
+              PREVIEW_FALLBACKS[project.slug] ??
+              `/assets/project/previews/${project.slug}.png`;
+            const previewImage = imageErrors[project.slug]
+              ? "/assets/project/previews/aperture.png"
+              : fallbackPath;
+
+            return (
+              <div
+                key={project.slug}
+                data-velocity-frame={idx % 2 === 0 ? "1" : "-1"}
+                className="h-full min-h-0"
+              >
+                <article
+                  ref={(el) => {
+                    cardRefs.current[project.slug] = el;
+                  }}
+                  onMouseEnter={() => setHoveredSlug(project.slug)}
+                  className={`relative h-full min-h-0 bg-[#121316] border transition-colors duration-300 rounded-none ${
+                    isHovered
+                      ? "border-[#E63216]"
+                      : isRedFrame
+                      ? "border-[rgba(230,50,22,0.48)]"
+                      : "border-[rgba(244,243,239,0.18)]"
+                  }`}
+                >
+                {/* Layer 1: GSAP 2px Vermilion Top Scan-Rule */}
+                <span
+                  ref={(el) => {
+                    seamRefs.current[project.slug] = el;
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-20"
                 />
 
-                {/* Existing subtle top-right glow */}
-                <div className="absolute top-0 right-0 w-96 h-96 bg-foreground/[0.03] rounded-full blur-[80px] -z-10" />
-
-                {/* Hover radiating pattern: top-left and bottom-right opposing color */}
-                <div className="absolute -top-32 -left-32 w-64 h-64 bg-foreground/30 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
-                <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-foreground/30 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10" />
-
-                {/* z-10 + pointer-events-none is the BubbleCard contract: the
-                    bubble inverts this layer. Interactive bits opt back in at
-                    z-30 so they stay clickable and un-inverted. */}
-                <div className="flex flex-col justify-between z-10 h-full pointer-events-none">
-                  <div>
-                    <span className="mb-6 inline-block rounded-full border border-foreground/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/50">
-                      {project.category}
-                    </span>
-                    <h3 className="text-3xl md:text-4xl font-semibold text-foreground tracking-tight mb-6 group-hover:text-foreground transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    <Text className="text-foreground/80 max-w-prose">{project.description}</Text>
-                  </div>
-
-                  <div className="mt-6 pt-6 border-t border-foreground/10 flex flex-col md:flex-row gap-6 md:items-center justify-between lg:mt-auto">
-                    <Text className="text-xs uppercase tracking-widest text-foreground/40">
-                      {project.tech}
-                    </Text>
-                    {/* Plain anchors, not <Button>: Button renders a
-                        motion.button and has no asChild, so wrapping a link in
-                        it would nest <a> inside <button>. */}
-                    <div className="relative z-30 flex flex-wrap items-center gap-3 pointer-events-auto">
-                      {/* Academic entries have no deployment, so the live link
-                          renders only when one actually exists. */}
-                      {project.live && (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="group/btn inline-flex h-11 lg:h-10 w-fit items-center gap-2 rounded-full border border-foreground/20 px-6 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
-                        >
-                          Live
-                          <ArrowUpRight size={16} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </a>
-                      )}
-                      <a
-                        href={project.source}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group/src inline-flex h-11 lg:h-10 w-fit items-center gap-2 rounded-full px-6 text-sm font-medium text-foreground/70 transition-colors hover:bg-surface hover:text-foreground"
-                      >
-                        Source
-                        <ArrowUpRight size={16} className="transition-transform group-hover/src:translate-x-0.5 group-hover/src:-translate-y-0.5" />
-                      </a>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="flex flex-col h-full min-h-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E63216]"
+                >
+                  {/* Layer 2: Unobstructed Image Aperture with GSAP Counter-Parallax */}
+                  <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.12)]">
+                    <div
+                      ref={(el) => {
+                        imgRefs.current[project.slug] = el;
+                      }}
+                      className="relative w-full h-full"
+                    >
+                      <Image
+                        src={previewImage}
+                        alt={`${project.title} Preview`}
+                        fill
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 20vw"
+                        className="object-cover object-top"
+                        onError={() =>
+                          setImageErrors((prev) => ({
+                            ...prev,
+                            [project.slug]: true,
+                          }))
+                        }
+                      />
                     </div>
                   </div>
-                </div>
 
-                {/* Real screenshot of the deployed site, framed as a browser
-                    window. z-30 so the bubble doesn't invert the artwork. */}
-                <a
-                  href={project.live ?? project.source}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={project.live ? `Open ${project.title}` : `View ${project.title} source`}
-                  /* Below lg: a landscape mini window bled into the card's
-                     top-right corner. The negative margins match the card's
-                     padding, so it runs out to the card edge and the card's own
-                     overflow-hidden clips it to the rounded corner — reading as
-                     an overlap rather than a floating box. At lg it reverts to
-                     the full-height panel in the right column. */
-                  className="group/pv relative z-30 order-first ml-auto -mt-6 -mr-6 w-[78%] flex flex-col overflow-hidden rounded-none rounded-bl-md border border-foreground/15 bg-background/60 pointer-events-auto transition-colors duration-500 hover:border-foreground/40 sm:-mt-8 sm:-mr-8 md:-mt-12 md:-mr-12 md:w-[62%] lg:order-none lg:ml-0 lg:mt-0 lg:mr-0 lg:h-[90%] lg:w-auto lg:rounded-md"
-                >
-                  {/* window chrome — solid foreground bar (black on light, white
-                      on dark), contents in the inverse background colour */}
-                  <div className="flex shrink-0 items-center gap-1.5 bg-foreground px-3 py-2 lg:gap-2 lg:px-4 lg:py-2.5">
-                    <span className="h-2 w-2 rounded-full bg-background/40 lg:h-2.5 lg:w-2.5" />
-                    <span className="h-2 w-2 rounded-full bg-background/40 lg:h-2.5 lg:w-2.5" />
-                    <span className="h-2 w-2 rounded-full bg-background/40 lg:h-2.5 lg:w-2.5" />
-                    <span className="ml-2 truncate font-mono text-[10px] text-background/60 lg:ml-3 lg:text-[11px]">
-                      {new URL(project.live ?? project.source).host.replace(/^www\./, "")}
-                    </span>
-                    <ArrowUpRight
-                      size={14}
-                      className="ml-auto shrink-0 text-background/60 transition-transform duration-500 group-hover/pv:translate-x-0.5 group-hover/pv:-translate-y-0.5"
+                  {/* Layer 3: Compact Architectural Spec Footer + Grounded Fume */}
+                  <div className="relative bg-[#0A0A0B] px-3.5 py-2.5 sm:py-3 shrink-0 overflow-hidden">
+                    {/* Layer 4: Grounded Bottom-Right Vermilion Corner Fume */}
+                    <div
+                      ref={(el) => {
+                        fumeRefs.current[project.slug] = el;
+                      }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 select-none z-0"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse 170px 75px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.18) 40%, rgba(230, 50, 22, 0.04) 68%, transparent 82%)",
+                      }}
                     />
-                  </div>
 
-                  {/* landscape on mobile — matches the 16:10 the screenshots
-                      were captured at, so nothing is cropped away */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:w-auto lg:flex-grow">
-                    {project.preview ? (
-                      <Image
-                        src={project.preview}
-                        alt={`Screenshot of ${project.title}`}
-                        fill
-                        sizes="(max-width: 1024px) 78vw, 40vw"
-                        className="object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/pv:scale-[1.03]"
-                      />
-                    ) : (
-                      /* Academic entries were never deployed, so there is
-                         nothing to screenshot — link the repo instead. */
-                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-                        <span className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/40">
-                          Not deployed
+                    <div className="relative z-10 flex items-end justify-between gap-2">
+                      <div className="min-w-0">
+                        <span
+                          ref={(el) => {
+                            idxRefs.current[project.slug] = el;
+                          }}
+                          className={`block font-mono text-[11px] font-medium uppercase tracking-[0.08em] truncate ${
+                            isRedFrame ? "text-[#E63216]" : "text-[#FFFFFF]"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")} //{" "}
+                          {project.category}
                         </span>
-                        <span className="font-mono text-sm text-foreground/60">
-                          View source on GitHub
-                        </span>
+                        <h3
+                          ref={(el) => {
+                            titleRefs.current[project.slug] = el;
+                          }}
+                          className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] text-sm xl:text-[15px] text-[#F4F3EF] truncate mt-0.5"
+                        >
+                          {project.title}
+                        </h3>
                       </div>
-                    )}
-                  </div>
-                </a>
-              </BubbleCard>
-            </div>
-          );
-        })}
-        
-      </div>
 
-      {/* Sticky Skip Buttons - Responsive Bottom Center */}
-      {/* 
-      <div className="sticky bottom-6 md:bottom-12 z-50 hidden md:flex flex-row justify-center gap-3 md:gap-4 w-full pointer-events-none mt-12 md:mt-0">
-        <Link
-          href="/#skills"
-          title="Skip to previous section"
-          className="pointer-events-auto inline-flex items-center gap-1 md:gap-1.5 rounded-full bg-foreground px-3 py-1.5 md:px-4 md:py-2 text-[10px] md:text-xs font-medium tracking-wide text-background shadow-[0_4px_20px_rgba(0,0,0,0.2)] dark:shadow-[0_4px_20px_rgba(255,255,255,0.1)] transition-all hover:scale-105 hover:bg-foreground/90"
-        >
-          <ArrowUp size={12} className="md:w-3.5 md:h-3.5" /> Skip Up
-        </Link>
-        <Link
-          href="/#credentials"
-          title="Skip to next section"
-          className="pointer-events-auto inline-flex items-center gap-1 md:gap-1.5 rounded-full bg-foreground px-3 py-1.5 md:px-4 md:py-2 text-[10px] md:text-xs font-medium tracking-wide text-background shadow-[0_4px_20px_rgba(0,0,0,0.2)] dark:shadow-[0_4px_20px_rgba(255,255,255,0.1)] transition-all hover:scale-105 hover:bg-foreground/90"
-        >
-          Skip Down <ArrowDown size={12} className="md:w-3.5 md:h-3.5" />
-        </Link>
-      </div> 
-      */}
-    </Section>
+                      <span
+                        ref={(el) => {
+                          actionRefs.current[project.slug] = el;
+                        }}
+                        className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] shrink-0"
+                      >
+                        ↗
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+                </article>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Live Inspection Datum Bar */}
+        <div className="border-t border-[rgba(244,243,239,0.14)] pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 min-h-[34px]">
+          {activeProject ? (
+            <>
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] shrink-0">
+                  {activeProject.title}
+                </span>
+                <p className="font-sans text-xs text-[#FFFFFF] truncate">
+                  {activeProject.tagline}
+                </p>
+              </div>
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF]">
+                  {activeProject.techStack.slice(0, 4).join(" · ")}
+                </span>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+                  {activeProject.year}
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                EXHIBITION WALL // {filteredProjects.length} SYSTEMS — HOVER ANY
+                FRAME TO ELEVATE &amp; INSPECT
+              </span>
+              <Link
+                href="/projects"
+                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
+              >
+                Full Case Archive ({CASE_STUDIES.length}) →
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }

@@ -16,7 +16,7 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <NextThemesProvider attribute="class" defaultTheme="system" enableSystem>
+    <NextThemesProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
       {children}
     </NextThemesProvider>
   );

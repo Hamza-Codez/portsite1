@@ -1,268 +1,191 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/lib/utils";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from "framer-motion";
-import { useLenis } from "lenis/react";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 
-const navItems = [
+const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
   { name: "Projects", href: "/projects" },
-  { name: "Education", href: "/education" },
-  { name: "Contact", href: "/#contact" },
-];
+  { name: "Writing", href: "/writing" },
+  { name: "About", href: "/about" },
+] as const;
 
-/* Desktop keeps the text items for the top bar rhythm, but excludes Contact
-   so it's not repeated next to the primary action button. */
-const desktopItems = navItems.filter((i) => i.name !== "Contact");
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-/* A graphite gradient chip in both themes (kin to the hero's node labels), so
-   the bar stays legible over either landing background. Light mode uses a
-   lighter graphite (neutral-700→900) rather than a flat near-black slab, which
-   read as too dark/harsh; dark mode lifts the other way (neutral-900→700).
-   Border + inset sheen + drop shadow give the prominent, slightly glassy lift. */
-const SURFACE =
-  "bg-gradient-to-br from-neutral-700 to-neutral-900 dark:from-neutral-900 dark:to-neutral-700 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors";
-
-function SunIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-  );
-}
+const HOME_SCENES = [
+  { id: "manifesto", label: "Manifesto" },
+  { id: "projects", label: "Works" },
+  { id: "capabilities", label: "Disciplines" },
+  { id: "journey", label: "Trajectory" },
+  { id: "credentials", label: "Credentials" },
+  { id: "contact", label: "Contact" },
+] as const;
 
 export function Navigation() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
-  const [isOpen, setIsOpen] = React.useState(false);
-
-  const { scrollY } = useScroll();
-
-  const lenis = useLenis();
-  const { resolvedTheme, setTheme } = useTheme();
-  const prefersReduced = useReducedMotion();
-
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [activeSectionId, setActiveSectionId] = React.useState<string>("home");
 
   React.useEffect(() => {
-    setMounted(true);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50);
-  });
-
-  /* Lock scroll while the panel is open. Lenis owns scrolling, so stopping the
-     instance is what actually holds the page still — overflow alone won't. */
   React.useEffect(() => {
-    if (!isOpen) return;
-    lenis?.stop();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      lenis?.start();
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isOpen, lenis]);
+    if (pathname !== "/") return;
 
-  /* Escape to close + focus trap, and restore focus to the trigger on close. */
-  React.useEffect(() => {
-    if (!isOpen) return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
+    if (sections.length === 0) return;
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setIsOpen(false);
-        return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible && visible.target.id) {
+          setActiveSectionId(visible.target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -50% 0px",
+        threshold: 0.1,
       }
-      if (e.key !== "Tab" || !panelRef.current) return;
+    );
 
-      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [pathname]);
 
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    const raf = requestAnimationFrame(() => {
-      panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
-    });
-
-    // Captured now so cleanup restores focus to the element that opened the panel.
-    const trigger = triggerRef.current;
-
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      cancelAnimationFrame(raf);
-      trigger?.focus();
-    };
-  }, [isOpen]);
-
-  const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
 
   return (
     <>
-      <motion.header
-        className={cn(
-          "fixed top-0 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 pt-[env(safe-area-inset-top)]",
-        )}
-      >
-        <div 
-          className={cn(
-            "relative flex items-center justify-between gap-4 px-4 py-1.5 transition-all duration-500",
-            "bg-black dark:bg-white shadow-2xl rounded-b-lg md:rounded-b-[24px]",
-            isScrolled ? "pb-1.5" : "pb-2.5",
-            "w-[calc(100vw-2rem)] md:w-auto"
-          )}
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {pathname === "/" ? `Active Scene: ${activeSectionId}` : `Active Route: ${pathname}`}
+      </div>
+
+      {/* Fixed Full-Width 0px Top Datum Bar */}
+      <header className="fixed top-0 inset-x-0 z-50 h-14 bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.14)] rounded-none">
+        <nav
+          aria-label="Main Navigation"
+          className="h-full max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 flex items-center justify-between"
         >
-          {/* Inverse Corners for sticky top connection */}
-          <svg className="hidden md:block absolute top-0 -left-[24px] w-[24px] h-[24px] text-black dark:text-white fill-current pointer-events-none" viewBox="0 0 24 24">
-            <path d="M 0 0 L 24 0 L 24 24 A 24 24 0 0 0 0 0 Z" />
-          </svg>
-          <svg className="hidden md:block absolute top-0 -right-[24px] w-[24px] h-[24px] text-black dark:text-white fill-current pointer-events-none" viewBox="0 0 24 24">
-            <path d="M 0 0 L 24 0 A 24 24 0 0 0 0 24 L 0 0 Z" />
-          </svg>
+          {/* Left Wordmark */}
+          <Link
+            href="/"
+            className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none py-1"
+          >
+            HAMZA AHMAD
+          </Link>
 
-          {/* Brand */}
-          <div className="flex items-center font-bold tracking-tight text-lg text-white dark:text-black px-4 whitespace-nowrap">
-            <Link href="/" className="flex items-center gap-3 whitespace-nowrap" onClick={() => setIsOpen(false)}>
-              <img src="/assets/logo.png" alt="HA Logo" className="w-8 h-8 object-contain dark:invert mix-blend-screen dark:mix-blend-multiply" />
-              <span className="px-1">Hamza Ahmad</span>
-            </Link>
-          </div>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 text-white/70 dark:text-black/70 text-sm font-medium px-4">
-            {desktopItems.map((item) => {
-              const on = pathname === item.href;
+          {/* Desktop Navigation Links */}
+          <div className="hidden md:flex items-center gap-7 h-full">
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  aria-current={on ? "page" : undefined}
-                  className={cn(
-                    "px-4 py-1.5 rounded-full transition-colors duration-300",
-                    on ? "text-white bg-white/15 dark:text-black dark:bg-black/10" : "hover:text-white hover:bg-white/5 dark:hover:text-black dark:hover:bg-black/5"
-                  )}
+                  aria-current={active ? "page" : undefined}
+                  className={`h-full flex items-center px-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border-b-2 transition-colors rounded-none ${
+                    active
+                      ? "border-[#E63216] text-[#F4F3EF]"
+                      : "border-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
+                  }`}
                 >
                   {item.name}
                 </Link>
               );
             })}
-          </nav>
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-2 pr-1">
-            {/* Primary Action Button */}
-            <Link 
-              href={pathname === "/" ? "#contact" : "/#contact"} 
-              className="hidden md:flex items-center gap-2 bg-white text-black dark:bg-black dark:text-white px-4 py-1.5 rounded-full text-sm font-bold hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors shadow-sm"
-            >
-              Contact
-            </Link>
-
-            {/* Theme Toggle */}
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                className="w-8 h-8 rounded-full hover:bg-white/15 dark:hover:bg-black/10 transition-colors text-white dark:text-black flex items-center justify-center"
-                aria-label="Toggle theme"
-              >
-                {resolvedTheme === "dark" ? <MoonIcon /> : <SunIcon />}
-              </button>
-            )}
-
-            {/* Mobile Menu Toggle */}
-            <button
-              ref={triggerRef}
-              onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden w-8 h-8 flex flex-col items-center justify-center gap-[4px] rounded-full text-white dark:text-black hover:bg-white/15 dark:hover:bg-black/10 transition-colors"
-            >
-              <motion.span
-                animate={isOpen ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }}
-                className="block h-[1.5px] w-4 bg-current origin-center"
-              />
-              <motion.span
-                animate={isOpen ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }}
-                className="block h-[1.5px] w-4 bg-current origin-center"
-              />
-            </button>
           </div>
-        </div>
-      </motion.header>
 
-      {/* Mobile menu — full-surface panel, all nine sections. */}
+          {/* Right Controls: Mobile Trigger + Flush Vermilion Contact CTA */}
+          <div className="h-full flex items-center">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden h-full px-4 flex items-center justify-center text-[#F4F3EF] hover:text-[#E63216] border-l border-[rgba(244,243,239,0.14)] font-mono text-base leading-none transition-colors rounded-none"
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+            >
+              {mobileMenuOpen ? "×" : "≡"}
+            </button>
+
+            <Link
+              href="/#contact"
+              className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+            >
+              <span>Contact</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      {/* Edge-to-Edge 0px Mobile Navigation Drawer */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileMenuOpen && (
           <motion.div
-            id="mobile-menu"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReduced ? 0 : 0.28, ease: EASE }}
-            className="fixed inset-0 z-40 lg:hidden bg-background flex flex-col overflow-y-auto overscroll-contain pt-[calc(env(safe-area-inset-top)+6rem)] pb-[calc(env(safe-area-inset-bottom)+2.5rem)] px-6"
-            data-lenis-prevent
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className="fixed top-14 inset-x-0 z-40 md:hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.14)] rounded-none"
           >
-            <nav className="flex flex-col">
-              {navItems.map((item, i) => (
-                <motion.div
-                  key={item.name}
-                  initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReduced ? 0 : 0.4,
-                    delay: prefersReduced ? 0 : 0.04 + i * 0.035,
-                    ease: EASE,
-                  }}
-                  className="flex"
-                >
-                  <Link 
-                    href={pathname === "/" && item.href.startsWith("/#") ? item.href.substring(1) : item.href} 
-                    onClick={() => setIsOpen(false)}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={cn(
-                      "group flex items-baseline gap-4 border-b border-border py-5 transition-colors w-full",
-                      pathname === item.href ? "text-foreground" : "text-foreground/50"
-                    )}
+            <div className="flex flex-col divide-y divide-[rgba(244,243,239,0.14)]">
+              {NAV_LINKS.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between py-3.5 px-6 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors rounded-none ${
+                      active
+                        ? "bg-[#121316] text-[#E63216]"
+                        : "text-[#F4F3EF] hover:bg-[#121316]"
+                    }`}
                   >
-                    <span className="mono text-[0.68rem] tracking-[0.28em] text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-2xl font-medium tracking-tight">{item.name}</span>
-                    {pathname === item.href && (
-                      <span className="ml-auto h-1.5 w-1.5 self-center rounded-full bg-foreground" />
-                    )}
+                    <span>{item.name}</span>
+                    {active && <span aria-hidden="true">→</span>}
                   </Link>
-                </motion.div>
-              ))}
-            </nav>
+                );
+              })}
+            </div>
+
+            {pathname === "/" && (
+              <div className="border-t border-[rgba(244,243,239,0.14)] px-6 py-4 bg-[#121316]">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mb-2.5">
+                  Index
+                </p>
+                <div className="grid grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]">
+                  {HOME_SCENES.map((scene) => (
+                    <a
+                      key={scene.id}
+                      href={`#${scene.id}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`py-2 px-2 text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-b border-[rgba(244,243,239,0.14)] transition-colors rounded-none ${
+                        activeSectionId === scene.id
+                          ? "bg-[#E63216] text-[#F4F3EF] font-bold"
+                          : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
+                      }`}
+                    >
+                      {scene.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

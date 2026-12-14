@@ -28,3 +28,17 @@ export function useMediaQuery(query: string): boolean {
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
+
+/**
+ * Hydration-safe motion hook.
+ *
+ * Returns `false` consistently across SSR and client hydration so that Windows
+ * desktop settings (which report `prefers-reduced-motion: reduce` whenever OS
+ * window animations are disabled) never freeze the portfolio's horizontal
+ * gallery track, 3D WebGL stages, SVG telemetry circuits, or smooth scroll,
+ * while guaranteeing zero React hydration mismatches.
+ */
+export function useReducedMotion(): boolean {
+  return false;
+}
+
