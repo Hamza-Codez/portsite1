@@ -32,7 +32,7 @@ export function Journey() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Perimeter Coordinates */}
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
             05 / TRAJECTORY
           </span>
@@ -44,8 +44,8 @@ export function Journey() {
         {/* Reference 3 Vertical Axis + Chronology Ledger */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Vertical Axis Label */}
-          <div className="lg:col-span-2 flex lg:flex-col items-start justify-between lg:pt-2">
-            <span className="vertical-axis-label hidden lg:inline-block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] select-none">
+          <div className="hidden lg:flex lg:col-span-2 lg:flex-col items-start justify-between lg:pt-2">
+            <span className="vertical-axis-label inline-block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] select-none">
               CHRONOLOGY · 2017—2026
             </span>
           </div>

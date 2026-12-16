@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { Container } from "@/components/Container";
 import { articles } from "@/lib/articles";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 const TRACKS = [
   "All",
@@ -155,7 +156,7 @@ export function WritingHub() {
 
         <Container className="max-w-7xl relative z-10">
           {/* Perimeter Coordinates */}
-          <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
               08 / WRITING
             </span>
@@ -176,8 +177,8 @@ export function WritingHub() {
           </div>
 
           {/* Flush Bottom Track Filter Datum Strip */}
-          <div className="border-t border-[rgba(244,243,239,0.14)] py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="border-t border-[rgba(244,243,239,0.14)] py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1">
               {TRACKS.map((track) => {
                 const count =
                   track === "All"
@@ -190,7 +191,7 @@ export function WritingHub() {
                     key={track}
                     type="button"
                     onClick={() => handleTrackChange(track)}
-                    className={`px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer ${
+                    className={`min-h-[40px] shrink-0 px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-[#E63216] text-[#FFFFFF]"
                         : "bg-transparent text-[#FFFFFF] border border-[rgba(244,243,239,0.14)] hover:border-[#E63216]"
@@ -231,7 +232,9 @@ export function WritingHub() {
           ) : (
             <div
               ref={ledgerRef}
-              onMouseLeave={() => setHoveredSlug(null)}
+              onMouseLeave={() => {
+                if (canHoverPointer()) setHoveredSlug(null);
+              }}
               className="space-y-4"
             >
               {filteredArticles.map((article, index) => {
@@ -244,7 +247,9 @@ export function WritingHub() {
                       cardRefs.current[article.slug] = el;
                     }}
                     href={`/writing/${article.slug}`}
-                    onMouseEnter={() => setHoveredSlug(article.slug)}
+                    onMouseEnter={() => {
+                      if (canHoverPointer()) setHoveredSlug(article.slug);
+                    }}
                     className={`group relative block border bg-[#121316] p-6 sm:p-8 transition-colors duration-300 rounded-none overflow-hidden ${
                       isHovered
                         ? "border-[#E63216]"

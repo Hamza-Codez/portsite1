@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { CASE_STUDIES, type ProjectCaseStudy } from "@/lib/case-studies";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 import {
   ProjectGalleryHeader,
   type GalleryViewMode,
@@ -206,7 +207,7 @@ export function CuratedProjectGallery() {
       ) : viewMode === "gallery" ? (
         <div
           ref={galleryRef}
-          onMouseLeave={() => setHoveredSlug(null)}
+          onMouseLeave={() => { if (canHoverPointer()) setHoveredSlug(null); }}
           className="w-full"
         >
           {/* SECTION 1: FLAGSHIP EDITORIAL DIPTYCH (Top 2 Builds when "All" active) */}
@@ -236,7 +237,7 @@ export function CuratedProjectGallery() {
                         ref={(el) => {
                           cardRefs.current[study.slug] = el;
                         }}
-                        onMouseEnter={() => setHoveredSlug(study.slug)}
+                        onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
                         className={`relative flex flex-col justify-between bg-[#121316] border transition-colors duration-300 rounded-none ${
                           isHovered
                             ? "border-[#E63216]"
@@ -407,7 +408,7 @@ export function CuratedProjectGallery() {
                       ref={(el) => {
                         cardRefs.current[study.slug] = el;
                       }}
-                      onMouseEnter={() => setHoveredSlug(study.slug)}
+                      onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
                       className={`relative flex flex-col justify-between bg-[#121316] border transition-colors duration-300 rounded-none ${
                         isHovered
                           ? "border-[#E63216]"
@@ -558,42 +559,54 @@ export function CuratedProjectGallery() {
                     <button
                       key={study.slug}
                       type="button"
-                      onMouseEnter={() => setActiveIndexSlug(study.slug)}
+                      onMouseEnter={() => {
+                        if (canHoverPointer()) setActiveIndexSlug(study.slug);
+                      }}
                       onClick={() => setActiveIndexSlug(study.slug)}
                       aria-pressed={isSelected}
-                      className={`w-full text-left py-4 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] grid grid-cols-12 items-center gap-3 transition-colors rounded-none cursor-pointer ${
+                      className={`w-full min-h-[52px] text-left py-3.5 sm:py-4 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
                         isSelected
                           ? "bg-[#0A0A0B] text-[#F4F3EF] border-l-[#E63216]"
                           : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#EAE9E4]"
                       }`}
                     >
-                      <span
-                        className={`col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
-                          isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
+                      <div className="flex items-center justify-between gap-2 sm:contents">
+                        <span
+                          className={`sm:col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
+                            isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
 
-                      <span className="col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base truncate">
+                        <span
+                          className={`sm:hidden font-mono text-[11px] uppercase tracking-[0.06em] ${
+                            isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
+                          }`}
+                        >
+                          {study.category} · {study.year}
+                        </span>
+                      </div>
+
+                      <span className="sm:col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base sm:truncate">
                         {study.title}
                       </span>
 
                       <span
-                        className={`col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
+                        className={`hidden sm:block sm:col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
                           isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
                         }`}
                       >
                         {study.category} · {study.year}
                       </span>
-                    </button> 
+                    </button>
                   );
                 })}
               </div>
 
-              {/* Right 5 Columns: Sticky Carbon Obsidian Live Preview Specimen */}
+              {/* Right 5 Columns: Sticky Carbon Obsidian Live Preview Specimen (Top on Mobile) */}
               {activeIndexStudy && (
-                <div className="relative lg:col-span-5 lg:sticky lg:top-24 bg-[#0A0A0B] text-[#F4F3EF] border border-[#0A0A0B] rounded-none overflow-hidden">
+                <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-24 bg-[#0A0A0B] text-[#F4F3EF] border border-[#0A0A0B] rounded-none overflow-hidden">
                   {/* Grounded Bottom-Right Vermilion Corner Fume */}
                   <div
                     aria-hidden="true"

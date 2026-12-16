@@ -4,6 +4,7 @@ import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile, socials } from "@/lib/profile";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 import { TransmissionConsole } from "@/components/sections/TransmissionConsole";
 
 if (typeof window !== "undefined") {
@@ -209,7 +210,7 @@ export function Connect() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         {/* Top Perimeter Coordinate */}
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             07 / CONTACT
           </span>
@@ -249,11 +250,15 @@ export function Connect() {
 
             {/* 4-Row 1px-Divided Coordinate Ledger with GSAP Micro-Shifts */}
             <dl
-              onMouseLeave={() => setHoveredRow(null)}
+              onMouseLeave={() => {
+                if (canHoverPointer()) setHoveredRow(null);
+              }}
               className="divide-y divide-[rgba(244,243,239,0.28)] border-t border-b border-[rgba(244,243,239,0.28)]"
             >
               <div
-                onMouseEnter={() => setHoveredRow(0)}
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredRow(0);
+                }}
                 className="relative py-4 pl-3"
               >
                 <span
@@ -276,7 +281,7 @@ export function Connect() {
                   <dd className="flex flex-wrap items-center gap-3">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="font-mono text-[12px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors break-all"
+                      className="min-h-[36px] inline-flex items-center font-mono text-[12px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors break-all"
                     >
                       {profile.email}
                     </a>
@@ -284,7 +289,7 @@ export function Connect() {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="px-2.5 py-1 bg-[#0A0A0B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 bg-[#0A0A0B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
                     >
                       {copied ? "COPIED" : "COPY"}
                     </button>
@@ -293,7 +298,9 @@ export function Connect() {
               </div>
 
               <div
-                onMouseEnter={() => setHoveredRow(1)}
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredRow(1);
+                }}
                 className="relative py-4 pl-3"
               >
                 <span
@@ -318,7 +325,7 @@ export function Connect() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
+                      className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
                     >
                       <span>{profile.phone}</span>
                       <span aria-hidden="true">↗</span>
@@ -328,7 +335,9 @@ export function Connect() {
               </div>
 
               <div
-                onMouseEnter={() => setHoveredRow(2)}
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredRow(2);
+                }}
                 className="relative py-4 pl-3"
               >
                 <span
@@ -355,7 +364,9 @@ export function Connect() {
               </div>
 
               <div
-                onMouseEnter={() => setHoveredRow(3)}
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredRow(3);
+                }}
                 className="relative py-4 pl-3"
               >
                 <span
@@ -374,14 +385,14 @@ export function Connect() {
                   <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
                     PROFILES
                   </dt>
-                  <dd className="flex items-center gap-6">
+                  <dd className="flex flex-wrap items-center gap-4 sm:gap-6">
                     {primarySocials.map((social) => (
                       <a
                         key={social.name}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
                       >
                         {social.icon === "github" && <GitHubMark />}
                         {social.icon === "linkedin" && <LinkedInMark />}

@@ -217,11 +217,12 @@ function ScrollChoreography() {
 
     const sectionLabels: Record<string, string> = {
       home: "00 / HERO",
-      about: "01 / ABOUT",
-      capabilities: "02 / CRAFT",
-      projects: "03 / WORKS",
-      manifesto: "04 / ETHOS",
-      contact: "05 / DIRECT",
+      manifesto: "01 / ETHOS",
+      projects: "02 / WORKS",
+      capabilities: "03 / CRAFT",
+      journey: "04 / JOURNEY",
+      credentials: "05 / CREDENTIALS",
+      contact: "06 / DIRECT",
     };
 
     const observer = new IntersectionObserver(
@@ -601,7 +602,7 @@ function ScrollChoreography() {
       <div
         ref={bottomLabelRef}
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-2.5 left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
+        className="pointer-events-none fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
       >
         TERMINUS // 100%
       </div>

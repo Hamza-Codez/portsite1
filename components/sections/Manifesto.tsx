@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -213,7 +214,7 @@ export function Manifesto() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Perimeter Coordinates */}
-        <div className="flex items-center justify-between border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
             02 / PRINCIPLES
           </span>
@@ -244,6 +245,7 @@ export function Manifesto() {
         <div
           ref={ledgerRef}
           onMouseLeave={() => {
+            if (!canHoverPointer()) return;
             hasInteractedRef.current = true;
             setHoveredIdx(null);
           }}
@@ -253,6 +255,7 @@ export function Manifesto() {
             <article
               key={pillar.coordinate}
               onMouseEnter={() => {
+                if (!canHoverPointer()) return;
                 hasInteractedRef.current = true;
                 setHoveredIdx(idx);
               }}
@@ -346,7 +349,7 @@ export function Manifesto() {
         </div>
 
         {/* Bottom Perimeter Anchors */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4 pt-5">
           {PERIMETER_ANCHORS.map((anchor, idx) => (
             <span
               key={anchor}

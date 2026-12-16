@@ -28,6 +28,10 @@ export function Navigation() {
   const [activeSectionId, setActiveSectionId] = React.useState<string>("home");
 
   React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileMenuOpen(false);
@@ -111,7 +115,7 @@ export function Navigation() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden h-full px-4 flex items-center justify-center text-[#F4F3EF] hover:text-[#E63216] border-l border-[rgba(244,243,239,0.14)] font-mono text-base leading-none transition-colors rounded-none"
+              className="md:hidden h-full min-w-[48px] px-4 flex items-center justify-center text-[#F4F3EF] hover:text-[#E63216] border-l border-[rgba(244,243,239,0.14)] font-mono text-lg leading-none transition-colors rounded-none"
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -121,7 +125,8 @@ export function Navigation() {
 
             <Link
               href="/#contact"
-              className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+              onClick={() => setMobileMenuOpen(false)}
+              className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none whitespace-nowrap"
             >
               <span>Contact</span>
               <span aria-hidden="true">→</span>
@@ -130,63 +135,76 @@ export function Navigation() {
         </nav>
       </header>
 
-      {/* Edge-to-Edge 0px Mobile Navigation Drawer */}
+      {/* Edge-to-Edge 0px Mobile Navigation Drawer + Dismissible Backdrop */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-            className="fixed top-14 inset-x-0 z-40 md:hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.14)] rounded-none"
-          >
-            <div className="flex flex-col divide-y divide-[rgba(244,243,239,0.14)]">
-              {NAV_LINKS.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between py-3.5 px-6 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors rounded-none ${
-                      active
-                        ? "bg-[#121316] text-[#E63216]"
-                        : "text-[#F4F3EF] hover:bg-[#121316]"
-                    }`}
-                  >
-                    <span>{item.name}</span>
-                    {active && <span aria-hidden="true">→</span>}
-                  </Link>
-                );
-              })}
-            </div>
-
-            {pathname === "/" && (
-              <div className="border-t border-[rgba(244,243,239,0.14)] px-6 py-4 bg-[#121316]">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mb-2.5">
-                  Index
-                </p>
-                <div className="grid grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]">
-                  {HOME_SCENES.map((scene) => (
-                    <a
-                      key={scene.id}
-                      href={`#${scene.id}`}
+          <>
+            <motion.div
+              key="mobile-nav-backdrop"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 top-14 z-30 md:hidden bg-[#0A0A0B]/75"
+            />
+            <motion.div
+              key="mobile-nav-drawer"
+              id="mobile-navigation"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="fixed top-14 inset-x-0 z-40 md:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.14)] pb-[env(safe-area-inset-bottom)] rounded-none"
+            >
+              <div className="flex flex-col divide-y divide-[rgba(244,243,239,0.14)]">
+                {NAV_LINKS.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`py-2 px-2 text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-b border-[rgba(244,243,239,0.14)] transition-colors rounded-none ${
-                        activeSectionId === scene.id
-                          ? "bg-[#E63216] text-[#F4F3EF] font-bold"
-                          : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
+                      className={`min-h-[48px] flex items-center justify-between py-3.5 px-6 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors rounded-none ${
+                        active
+                          ? "bg-[#121316] text-[#E63216]"
+                          : "text-[#F4F3EF] hover:bg-[#121316]"
                       }`}
                     >
-                      {scene.label}
-                    </a>
-                  ))}
-                </div>
+                      <span>{item.name}</span>
+                      {active && <span aria-hidden="true">→</span>}
+                    </Link>
+                  );
+                })}
               </div>
-            )}
-          </motion.div>
+
+              {pathname === "/" && (
+                <div className="border-t border-[rgba(244,243,239,0.14)] px-6 py-4 bg-[#121316]">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mb-2.5">
+                    Index
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]">
+                    {HOME_SCENES.map((scene) => (
+                      <a
+                        key={scene.id}
+                        href={`#${scene.id}`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`min-h-[44px] py-2.5 px-2 flex items-center justify-center text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-b border-[rgba(244,243,239,0.14)] transition-colors rounded-none ${
+                          activeSectionId === scene.id
+                            ? "bg-[#E63216] text-[#F4F3EF] font-bold"
+                            : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
+                        }`}
+                      >
+                        {scene.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

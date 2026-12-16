@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 import type { DomainPavilion } from "@/lib/types";
 
 if (typeof window !== "undefined") {
@@ -145,6 +146,7 @@ export function DeliverableLedger({
     <div
       ref={ledgerRef}
       onMouseLeave={() => {
+        if (!canHoverPointer()) return;
         hasInteractedRef.current = true;
         setHoveredIdx(null);
       }}
@@ -154,6 +156,7 @@ export function DeliverableLedger({
         <div
           key={item.title}
           onMouseEnter={() => {
+            if (!canHoverPointer()) return;
             hasInteractedRef.current = true;
             setHoveredIdx(idx);
           }}

@@ -62,10 +62,10 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
 
       <Container className="max-w-5xl relative z-10">
         {/* Back to Gallery Navigation */}
-        <div className="mb-8 flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
           <Link
             href="/projects"
-            className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+            className="min-h-[36px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
           >
             ← ARCHIVE // PROJECTS
           </Link>
@@ -190,14 +190,14 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
         {/* Direct Action Triggers */}
         <div
           data-cs-reveal
-          className="mt-8 flex flex-wrap items-center gap-4"
+          className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
         >
           {study.evidence.liveUrl && (
             <a
               href={study.evidence.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
             >
               LIVE DEMONSTRATION ↗
             </a>
@@ -207,7 +207,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
             href={study.evidence.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
           >
             SOURCE REPOSITORY ↗
           </a>

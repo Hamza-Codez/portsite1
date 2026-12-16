@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -189,7 +190,7 @@ export function Hero() {
           {/* Top Perimeter Coordinates */}
           <div
             data-hero-meta
-            className="flex items-center justify-between border-b border-[rgba(244,243,239,0.22)] pb-3"
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.22)] pb-3"
           >
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
               01 / SYSTEMS ARCHITECT
@@ -200,7 +201,7 @@ export function Hero() {
           </div>
 
           {/* Typographic & Portrait Chamber: Monumental Name Flanking & Underlapping Portrait */}
-          <div className="relative w-full flex items-center justify-center pt-2 sm:pt-4 overflow-visible">
+          <div className="relative w-full flex items-center justify-center pt-3 sm:pt-4 overflow-visible">
             {/* Left: First Name (HAMZA) Underlapping Portrait from Left */}
             <div
               ref={leftWordRef}
@@ -208,7 +209,7 @@ export function Hero() {
             >
               <span
                 ref={leftWordInnerRef}
-                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(3.5rem,11vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
+                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
               >
                 HAMZA
               </span>
@@ -217,14 +218,14 @@ export function Hero() {
             {/* Center: Cutout Portrait (Slightly Smaller, In Front, z-20) */}
             <div
               ref={portraitRef}
-              className="relative z-20 shrink-0 -mx-4 sm:-mx-8 lg:-mx-12 w-[170px] sm:w-[230px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none will-change-transform"
+              className="relative z-20 shrink-0 -mx-2 sm:-mx-8 lg:-mx-12 w-[116px] sm:w-[220px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none will-change-transform"
             >
               <Image
                 src={PORTRAIT}
                 alt="Hamza Ahmad — Systems Architect & Full-Stack Engineer"
                 fill
                 priority
-                sizes="(max-width: 640px) 170px, (max-width: 1024px) 230px, 325px"
+                sizes="(max-width: 640px) 116px, (max-width: 1024px) 220px, 325px"
                 className="object-contain object-bottom"
               />
             </div>
@@ -236,7 +237,7 @@ export function Hero() {
             >
               <span
                 ref={rightWordInnerRef}
-                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(3.5rem,11vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
+                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
               >
                 AHMAD
               </span>
@@ -260,18 +261,18 @@ export function Hero() {
 
             <div
               data-hero-cta
-              className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-3"
+              className="lg:col-span-4 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end items-stretch sm:items-center gap-3"
             >
               <Link
                 href="/#projects"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>View Work</span>
                 <span aria-hidden="true">↗</span>
               </Link>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#F4F3EF] border border-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#F4F3EF] border border-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Contact</span>
                 <span aria-hidden="true">→</span>
@@ -287,21 +288,24 @@ export function Hero() {
       <div className="w-full bg-[#0A0A0B] text-[#F4F3EF] pt-14 sm:pt-18 lg:pt-20 pb-10 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            onMouseLeave={() => setHoveredCol(null)}
+            onMouseLeave={() => {
+              if (canHoverPointer()) setHoveredCol(null);
+            }}
             className="grid grid-cols-1 md:grid-cols-3 border-t border-[rgba(244,243,239,0.14)] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)]"
           >
             {CAPABILITY_COLUMNS.map((col, idx) => (
               <div
                 key={col.coordinate}
                 data-hero-col
-                onMouseEnter={() => setHoveredCol(idx)}
-                className={`relative py-6 ${
-                  idx === 0
-                    ? "md:pr-6"
-                    : idx === 1
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredCol(idx);
+                }}
+                className={`relative py-6 ${idx === 0
+                  ? "md:pr-6"
+                  : idx === 1
                     ? "md:px-6"
                     : "md:pl-6"
-                } flex flex-col justify-between gap-3`}
+                  } flex flex-col justify-between gap-3`}
               >
                 {/* GSAP 2px Vermilion Top Scan-Rule on Column Hover */}
                 <span

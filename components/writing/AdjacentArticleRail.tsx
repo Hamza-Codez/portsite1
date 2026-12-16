@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import type { Article } from "@/lib/articles";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 interface AdjacentArticleRailProps {
   prev?: Article | null;
@@ -100,7 +101,9 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
       {(prev || next) && (
         <nav
           aria-label="Adjacent Essay Traversal"
-          onMouseLeave={() => setHoveredSide(null)}
+          onMouseLeave={() => {
+            if (canHoverPointer()) setHoveredSide(null);
+          }}
           className="mt-12 pt-8 border-t border-[rgba(244,243,239,0.14)] grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {prev ? (
@@ -109,7 +112,9 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
                 cardRefs.current.prev = el;
               }}
               href={`/writing/${prev.slug}`}
-              onMouseEnter={() => setHoveredSide("prev")}
+              onMouseEnter={() => {
+                if (canHoverPointer()) setHoveredSide("prev");
+              }}
               className={`relative flex flex-col justify-between border bg-[#121316] p-5 sm:p-6 transition-colors duration-300 rounded-none overflow-hidden group ${
                 hoveredSide === "prev"
                   ? "border-[#E63216]"
@@ -166,8 +171,10 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
                 cardRefs.current.next = el;
               }}
               href={`/writing/${next.slug}`}
-              onMouseEnter={() => setHoveredSide("next")}
-              className={`relative flex flex-col justify-between border bg-[#121316] p-5 sm:p-6 text-right transition-colors duration-300 rounded-none overflow-hidden group ${
+              onMouseEnter={() => {
+                if (canHoverPointer()) setHoveredSide("next");
+              }}
+              className={`relative flex flex-col justify-between border bg-[#121316] p-5 sm:p-6 text-left sm:text-right transition-colors duration-300 rounded-none overflow-hidden group ${
                 hoveredSide === "next"
                   ? "border-[#E63216]"
                   : "border-[rgba(244,243,239,0.14)]"
@@ -264,7 +271,7 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
 
           <Link
             href="/#contact"
-            className="relative z-10 w-full sm:w-auto px-5 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors shrink-0 text-center whitespace-nowrap"
+            className="relative z-10 w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors shrink-0 text-center whitespace-nowrap"
           >
             DISCUSS THIS TOPIC →
           </Link>

@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { credentials, issuers } from "@/lib/profile";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 export function Credentials() {
   const [activeIdx, setActiveIdx] = React.useState<number>(1);
@@ -142,29 +143,41 @@ export function Credentials() {
                 <button
                   key={c.title}
                   type="button"
-                  onMouseEnter={() => setActiveIdx(idx)}
+                  onMouseEnter={() => {
+                    if (canHoverPointer()) setActiveIdx(idx);
+                  }}
                   onClick={() => setActiveIdx(idx)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left py-3.5 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] grid grid-cols-12 items-center gap-3 transition-colors rounded-none cursor-pointer ${
+                  className={`w-full min-h-[52px] text-left py-3.5 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
                     isSelected
                       ? "bg-[#0A0A0B] text-[#FFFFFF] border-l-[#E63216]"
                       : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#EAE9E4]"
                   }`}
                 >
-                  <span
-                    className={`col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
-                      isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
-                    }`}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                  <div className="flex items-center justify-between gap-2 sm:contents">
+                    <span
+                      className={`sm:col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
+                        isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
 
-                  <span className="col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base truncate">
+                    <span
+                      className={`sm:hidden font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
+                        isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
+                      }`}
+                    >
+                      {shortIssuer} · {c.date}
+                    </span>
+                  </div>
+
+                  <span className="sm:col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base sm:truncate">
                     {c.title}
                   </span>
 
                   <span
-                    className={`col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
+                    className={`hidden sm:block sm:col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
                       isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
                     }`}
                   >
@@ -175,8 +188,8 @@ export function Credentials() {
             })}
           </div>
 
-          {/* Right: Sticky 0px Specimen Inspection Plate (No transform on sticky wrapper) */}
-          <div className="relative lg:col-span-5 lg:sticky lg:top-20 bg-[#0A0A0B] text-[#FFFFFF] border border-[#0A0A0B] p-6 sm:p-8 rounded-none overflow-hidden">
+          {/* Right: Sticky 0px Specimen Inspection Plate (Top on Mobile, No transform on sticky wrapper) */}
+          <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-20 bg-[#0A0A0B] text-[#FFFFFF] border border-[#0A0A0B] p-6 sm:p-8 rounded-none overflow-hidden">
             {/* Top 2px Vermilion Specimen Scan-Rule */}
             <span
               ref={plateSeamRef}

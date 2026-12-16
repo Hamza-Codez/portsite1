@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { Container } from "@/components/Container";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 const PRINCIPLES = [
   {
@@ -128,7 +129,9 @@ export function About() {
 
         {/* 3-Column Carbon Obsidian Principle Ledger with GSAP Spotlight */}
         <div
-          onMouseLeave={() => setActiveId(null)}
+          onMouseLeave={() => {
+            if (canHoverPointer()) setActiveId(null);
+          }}
           className="grid grid-cols-1 md:grid-cols-3 border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#F4F3EF] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)] rounded-none"
         >
           {PRINCIPLES.map((p, i) => (
@@ -137,7 +140,9 @@ export function About() {
               ref={(el) => {
                 cardRefs.current[p.id] = el;
               }}
-              onMouseEnter={() => setActiveId(p.id)}
+              onMouseEnter={() => {
+                if (canHoverPointer()) setActiveId(p.id);
+              }}
               className="relative p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden"
             >
               {/* GSAP-Owned 1px Vermilion Top Scan-Rule */}

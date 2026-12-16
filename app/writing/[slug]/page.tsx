@@ -98,10 +98,10 @@ export default async function ArticlePage({
 
           <Container className="max-w-3xl relative z-10">
             {/* Back Navigation Bar */}
-            <div className="mb-8 flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
               <Link
                 href="/writing"
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+                className="min-h-[36px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
               >
                 ← ARCHIVE // WRITING
               </Link>

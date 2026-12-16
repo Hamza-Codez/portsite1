@@ -53,7 +53,7 @@ export function ProjectGalleryHeader({
 
       <Container className="max-w-7xl relative z-10">
         {/* Top Perimeter Coordinates */}
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
             01 / ARCHIVE
           </span>
@@ -64,7 +64,7 @@ export function ProjectGalleryHeader({
 
         {/* Display Headline & Concise Summary */}
         <div className="max-w-3xl mb-8 sm:mb-10">
-          <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(2.5rem,6vw,5rem)] text-[#F4F3EF]">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(2.25rem,6vw,5rem)] text-[#FFFFFF]">
             Selected Works.
           </h1>
           <p className="mt-4 font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[44ch]">
@@ -74,8 +74,8 @@ export function ProjectGalleryHeader({
         </div>
 
         {/* Flush Bottom Datum Strip: Category Filters + GALLERY/INDEX View Switch */}
-        <div className="border-t border-[rgba(244,243,239,0.14)] py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="border-t border-[rgba(244,243,239,0.14)] py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1">
             {CATEGORIES.map((cat) => {
               const count =
                 cat === "All"
@@ -88,11 +88,10 @@ export function ProjectGalleryHeader({
                   key={cat}
                   type="button"
                   onClick={() => onSelectCategory(cat)}
-                  className={`px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer ${
-                    isSelected
-                      ? "bg-[#E63216] text-[#F4F3EF]"
-                      : "bg-transparent text-[#FFFFFF] hover:text-[#F4F3EF] border border-[rgba(244,243,239,0.14)]"
-                  }`}
+                  className={`min-h-[40px] shrink-0 px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer ${isSelected
+                    ? "bg-[#E63216] text-[#FFFFFF]"
+                    : "bg-transparent text-[#FFFFFF] hover:border-[#E63216] border border-[rgba(244,243,239,0.18)]"
+                    }`}
                 >
                   {cat} ({count})
                 </button>
@@ -110,17 +109,16 @@ export function ProjectGalleryHeader({
             <div
               role="group"
               aria-label="Archive View Mode"
-              className="inline-flex border border-[rgba(244,243,239,0.18)] rounded-none"
+              className="inline-flex border border-[rgba(244,243,239,0.22)] rounded-none"
             >
               <button
                 type="button"
                 aria-pressed={viewMode === "gallery"}
                 onClick={() => onChangeViewMode("gallery")}
-                className={`px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer ${
-                  viewMode === "gallery"
-                    ? "bg-[#F4F3EF] text-[#0A0A0B]"
-                    : "bg-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
-                }`}
+                className={`min-h-[40px] px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer ${viewMode === "gallery"
+                  ? "bg-[#FFFFFF] text-[#0A0A0B]"
+                  : "bg-transparent text-[#FFFFFF] hover:text-[#E63216]"
+                  }`}
               >
                 GALLERY
               </button>
@@ -128,11 +126,10 @@ export function ProjectGalleryHeader({
                 type="button"
                 aria-pressed={viewMode === "index"}
                 onClick={() => onChangeViewMode("index")}
-                className={`px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border-l border-[rgba(244,243,239,0.18)] transition-colors rounded-none cursor-pointer ${
-                  viewMode === "index"
-                    ? "bg-[#F4F3EF] text-[#0A0A0B]"
-                    : "bg-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
-                }`}
+                className={`min-h-[40px] px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border-l border-[rgba(244,243,239,0.22)] transition-colors rounded-none cursor-pointer ${viewMode === "index"
+                  ? "bg-[#FFFFFF] text-[#0A0A0B]"
+                  : "bg-transparent text-[#FFFFFF] hover:text-[#E63216]"
+                  }`}
               >
                 INDEX
               </button>

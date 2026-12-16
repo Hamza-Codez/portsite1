@@ -22,7 +22,7 @@ export function FullStackPavilion({ pavilion }: PavilionProps) {
     >
       <Container className="max-w-7xl relative z-10">
         {/* Perimeter Coordinate */}
-        <div className="flex items-center justify-between border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
             DOMAIN {pavilion.domainNumber} // FULL-STACK PLATFORMS
           </span>
@@ -63,7 +63,7 @@ export function FullStackPavilion({ pavilion }: PavilionProps) {
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#F4F3EF] block mb-1">
                   {bv.primaryMetric.label}
                 </span>
-                <p className="font-sans text-xs text-[#FFFFFF]">
+                <p className="font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
                   {bv.primaryMetric.context}
                 </p>
               </div>
@@ -80,10 +80,10 @@ export function FullStackPavilion({ pavilion }: PavilionProps) {
             </div>
 
             {/* Action & Proof Link */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Initiate Domain Scope</span>
                 <span aria-hidden="true">→</span>
@@ -93,7 +93,7 @@ export function FullStackPavilion({ pavilion }: PavilionProps) {
                   href={primaryProject.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#0A0A0B] transition-colors"
+                  className="min-h-[40px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors"
                 >
                   Live Deployment: {primaryProject.title} ↗
                 </a>

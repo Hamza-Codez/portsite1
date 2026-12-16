@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 interface DisciplineRow {
   index: "01" | "02" | "03" | "04";
@@ -292,6 +293,7 @@ export function Capabilities() {
   }, [expandedIndex]);
 
   const handleRowEnter = (idx: string) => {
+    if (!canHoverPointer()) return;
     clearHoverTimer();
     hoverTimerRef.current = setTimeout(() => {
       setExpandedIndex(idx);
@@ -299,6 +301,7 @@ export function Capabilities() {
   };
 
   const handleListLeave = () => {
+    if (!canHoverPointer()) return;
     clearHoverTimer();
     hoverTimerRef.current = setTimeout(() => {
       setExpandedIndex(null);
@@ -361,20 +364,35 @@ export function Capabilities() {
                   className="pointer-events-none absolute left-0 top-0 bottom-0 w-[2px] bg-[#E63216] z-20"
                 />
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center py-6 sm:py-7 px-3 sm:px-5">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center py-5 sm:py-7 px-3 sm:px-5">
                   {/* Monumental Index — Full Uncropped Glyphs */}
-                  <div className="lg:col-span-2 flex items-center">
+                  <div className="lg:col-span-2 flex items-center justify-between lg:justify-start">
                     <span
                       ref={(el) => {
                         indexRefs.current[item.index] = el;
                       }}
-                      className={`inline-block font-mono tabular-nums font-bold leading-none tracking-[-0.04em] text-[clamp(3.25rem,5.5vw,5rem)] transition-colors duration-300 select-none ${isExpanded
+                      className={`inline-block font-mono tabular-nums font-bold leading-none tracking-[-0.04em] text-[clamp(2.5rem,5.5vw,5rem)] transition-colors duration-300 select-none ${isExpanded
                         ? "text-[#E63216]"
                         : "text-[#0A0A0B] group-hover:text-[#E63216]"
                         }`}
                     >
                       {item.index}
                     </span>
+
+                    {/* Mobile Quick-Toggle Trigger (inline with index for fast scanning) */}
+                    <button
+                      type="button"
+                      onClick={() => toggleRow(item.index)}
+                      aria-expanded={isExpanded}
+                      aria-controls={`capability-spec-${item.index}`}
+                      className={`lg:hidden min-h-[44px] px-3 inline-flex items-center border font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 rounded-none cursor-pointer ${
+                        isExpanded
+                          ? "border-[#E63216] bg-[#E63216] text-[#FFFFFF] font-bold"
+                          : "border-[rgba(10,10,11,0.22)] text-[#0A0A0B] font-medium"
+                      }`}
+                    >
+                      {isExpanded ? "SPEC −" : "SPEC +"}
+                    </button>
                   </div>
 
                   {/* Coordinate + Title */}
@@ -404,7 +422,7 @@ export function Capabilities() {
                       onClick={() => toggleRow(item.index)}
                       aria-expanded={isExpanded}
                       aria-controls={`capability-spec-${item.index}`}
-                      className={`font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 rounded-none cursor-pointer ${
+                      className={`hidden lg:inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 rounded-none cursor-pointer ${
                         isExpanded
                           ? "font-bold text-[#E63216]"
                           : "font-medium text-[#0A0A0B] hover:text-[#E63216]"
@@ -415,7 +433,7 @@ export function Capabilities() {
 
                     <Link
                       href={item.href}
-                      className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
+                      className="min-h-[44px] inline-flex items-center font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
                     >
                       {item.proofLabel} →
                     </Link>

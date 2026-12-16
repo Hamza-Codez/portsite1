@@ -66,6 +66,25 @@ export function ScopeEstimator() {
           </p>
         </div>
 
+        {/* Compact Mobile Live Scope Summary Bar */}
+        <div className="lg:hidden mb-6 border border-[#E63216] bg-[#0A0A0B] px-4 py-3 flex flex-wrap items-center justify-between gap-3 rounded-none">
+          <div>
+            <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
+              LIVE ESTIMATE · {selectedAddonsList.length} ADD-ON
+              {selectedAddonsList.length === 1 ? "" : "S"}
+            </span>
+            <span className="font-[family-name:var(--font-space-grotesk)] text-lg font-extrabold uppercase tracking-[-0.02em] text-[#FFFFFF]">
+              {selectedTier.baseTimeline}
+            </span>
+          </div>
+          <a
+            href="#scope-ledger"
+            className="min-h-[40px] px-3.5 py-2 inline-flex items-center border border-[rgba(244,243,239,0.24)] bg-[#121316] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:border-[#E63216] rounded-none transition-colors"
+          >
+            VIEW LEDGER ↓
+          </a>
+        </div>
+
         {/* Main 2-Column Estimator Workbench */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Configuration Matrix (8 cols) */}
@@ -85,7 +104,7 @@ export function ScopeEstimator() {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setSelectedTierId(tier.id)}
-                      className={`relative p-4 sm:p-5 text-left border border-l-2 rounded-none transition-colors cursor-pointer flex flex-col justify-between overflow-hidden ${
+                      className={`relative min-h-[48px] p-4 sm:p-5 text-left border border-l-2 rounded-none transition-colors cursor-pointer flex flex-col justify-between overflow-hidden ${
                         isSelected
                           ? "border-[#E63216] border-l-[#E63216] bg-[#0A0A0B]"
                           : "border-[rgba(244,243,239,0.14)] border-l-transparent bg-[#121316] hover:border-[rgba(244,243,239,0.3)]"
@@ -123,7 +142,7 @@ export function ScopeEstimator() {
                         </h3>
                       </div>
 
-                      <p className="relative z-10 mt-3 font-sans text-xs leading-[1.5] text-[#FFFFFF] line-clamp-2">
+                      <p className="relative z-10 mt-3 font-sans text-[14px] leading-[1.5] text-[#FFFFFF] line-clamp-2">
                         {tier.tagline}
                       </p>
                     </button>
@@ -147,7 +166,7 @@ export function ScopeEstimator() {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => toggleAddon(addon.id)}
-                      className={`relative p-4 text-left border border-l-2 rounded-none transition-colors cursor-pointer flex items-start justify-between gap-3 overflow-hidden ${
+                      className={`relative min-h-[48px] p-4 text-left border border-l-2 rounded-none transition-colors cursor-pointer flex items-start justify-between gap-3 overflow-hidden ${
                         isSelected
                           ? "border-[#E63216] border-l-[#E63216] bg-[#0A0A0B]"
                           : "border-[rgba(244,243,239,0.14)] border-l-transparent bg-[#121316] hover:border-[rgba(244,243,239,0.3)]"
@@ -172,7 +191,7 @@ export function ScopeEstimator() {
                         <h4 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase text-[#F4F3EF]">
                           {addon.name}
                         </h4>
-                        <p className="mt-1 font-sans text-xs text-[#FFFFFF]">
+                        <p className="mt-1 font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
                           {addon.deliverableAddition}
                         </p>
                       </div>
@@ -194,7 +213,10 @@ export function ScopeEstimator() {
           </div>
 
           {/* Right: Carbon Obsidian Real-Time Scope Ledger (4 cols) */}
-          <div className="relative lg:col-span-4 border border-[#E63216] bg-[#0A0A0B] p-6 sm:p-8 text-[#F4F3EF] rounded-none sticky top-24 overflow-hidden">
+          <div
+            id="scope-ledger"
+            className="relative lg:col-span-4 border border-[#E63216] bg-[#0A0A0B] p-6 sm:p-8 text-[#F4F3EF] rounded-none lg:sticky lg:top-24 overflow-hidden scroll-mt-24"
+          >
             {/* Grounded Red Corner Fume Sticking Flush to Bottom Border & Corner */}
             <div
               aria-hidden="true"
@@ -242,7 +264,7 @@ export function ScopeEstimator() {
                   {selectedTier.baseTimeline}
                 </p>
                 {selectedTier.idealFor && (
-                  <p className="mt-2 font-sans text-xs leading-[1.55] text-[#FFFFFF]">
+                  <p className="mt-2 font-sans text-[14px] leading-[1.55] text-[#FFFFFF]">
                     {selectedTier.idealFor}
                   </p>
                 )}
@@ -252,7 +274,7 @@ export function ScopeEstimator() {
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2">
                   INCLUDED DELIVERABLES ({selectedTier.includedDeliverables.length})
                 </span>
-                <ul className="space-y-1.5 font-sans text-xs text-[#FFFFFF]">
+                <ul className="space-y-1.5 font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
                   {selectedTier.includedDeliverables.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-[#E63216]">—</span>
@@ -276,7 +298,7 @@ export function ScopeEstimator() {
                       RESET
                     </button>
                   </div>
-                  <ul className="space-y-1.5 font-sans text-xs text-[#FFFFFF]">
+                  <ul className="space-y-1.5 font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
                     {selectedAddonsList.map((addon) => (
                       <li key={addon.id} className="flex items-start gap-2">
                         <span className="text-[#E63216]">+</span>
@@ -300,7 +322,7 @@ export function ScopeEstimator() {
               <div>
                 <a
                   href="/#contact"
-                  className="w-full block py-3 px-4 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center py-3 px-4 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
                 >
                   TRANSMIT INQUIRY →
                 </a>

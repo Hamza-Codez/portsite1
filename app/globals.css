@@ -81,7 +81,12 @@
   --font-space-grotesk: var(--font-space-grotesk);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
@@ -91,24 +96,29 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding-bottom: env(safe-area-inset-bottom);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Lenis Recommended CSS */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
@@ -134,13 +144,16 @@ section[id] {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--void);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--hairline-dark);
   border-radius: 0px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
@@ -151,7 +164,12 @@ section[id] {
 }
 
 /* Pointer cursor enforcement */
-a, button, [role="button"], input[type="submit"], input[type="button"], input[type="reset"] {
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
   cursor: pointer !important;
 }
 
@@ -196,7 +214,21 @@ a, button, [role="button"], input[type="submit"], input[type="button"], input[ty
 }
 
 .stepped-title {
-  text-indent: clamp(4rem, 18vw, 15rem);
+  text-indent: 0;
+}
+
+@media (min-width: 640px) {
+  .stepped-title {
+    text-indent: clamp(4rem, 18vw, 15rem);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .monumental-index-wrap {
@@ -228,6 +260,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], input[ty
 .link-underline {
   position: relative;
 }
+
 .link-underline::after {
   content: "";
   position: absolute;
@@ -240,6 +273,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], input[ty
   transform-origin: left;
   transition: transform 0.35s var(--ease-out);
 }
+
 .link-underline:hover::after {
   transform: scaleX(1);
 }
@@ -248,6 +282,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], input[ty
    Custom cursor — hide native on fine pointers
    --------------------------------------------------------------------------- */
 @media (pointer: fine) {
+
   .has-custom-cursor,
   .has-custom-cursor a,
   .has-custom-cursor button,
@@ -263,19 +298,23 @@ a, button, [role="button"], input[type="submit"], input[type="button"], input[ty
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
+
 .animate-marquee {
   animation: marquee 32s linear infinite;
 }
 
 @keyframes float-y {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }

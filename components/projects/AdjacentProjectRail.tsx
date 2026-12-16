@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ProjectCaseStudy } from "@/lib/case-studies";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 interface AdjacentProjectRailProps {
   previousStudy?: ProjectCaseStudy;
@@ -106,7 +107,9 @@ export function AdjacentProjectRail({
     >
       {/* 2-Column GSAP Traversal Grid */}
       <div
-        onMouseLeave={() => setHoveredSide(null)}
+        onMouseLeave={() => {
+          if (canHoverPointer()) setHoveredSide(null);
+        }}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
         {previousStudy ? (
@@ -115,7 +118,9 @@ export function AdjacentProjectRail({
               cardRefs.current.prev = el;
             }}
             href={`/projects/${previousStudy.slug}`}
-            onMouseEnter={() => setHoveredSide("prev")}
+            onMouseEnter={() => {
+              if (canHoverPointer()) setHoveredSide("prev");
+            }}
             className={`relative flex flex-col justify-between border bg-[#121316] p-6 transition-colors duration-300 rounded-none overflow-hidden group ${
               hoveredSide === "prev"
                 ? "border-[#E63216]"
@@ -173,8 +178,10 @@ export function AdjacentProjectRail({
               cardRefs.current.next = el;
             }}
             href={`/projects/${nextStudy.slug}`}
-            onMouseEnter={() => setHoveredSide("next")}
-            className={`relative flex flex-col justify-between border bg-[#121316] p-6 text-right transition-colors duration-300 rounded-none overflow-hidden group ${
+            onMouseEnter={() => {
+              if (canHoverPointer()) setHoveredSide("next");
+            }}
+            className={`relative flex flex-col justify-between border bg-[#121316] p-6 text-left sm:text-right transition-colors duration-300 rounded-none overflow-hidden group ${
               hoveredSide === "next"
                 ? "border-[#E63216]"
                 : "border-[rgba(244,243,239,0.14)]"
@@ -271,7 +278,7 @@ export function AdjacentProjectRail({
 
           <Link
             href="/#contact"
-            className="px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
           >
             INITIATE DIRECT INQUIRY →
           </Link>

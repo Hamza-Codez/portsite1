@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container } from "@/components/Container";
 import { education, coursework, journey } from "@/lib/profile";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -225,15 +226,17 @@ export function Education() {
               <div
                 ref={courseGridRef}
                 onMouseLeave={() => {
+                  if (!canHoverPointer()) return;
                   courseInteractedRef.current = true;
                   setHoveredCourse(null);
                 }}
-                className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]"
+                className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]"
               >
                 {coursework.map((course, idx) => (
                   <div
                     key={course}
                     onMouseEnter={() => {
+                      if (!canHoverPointer()) return;
                       courseInteractedRef.current = true;
                       setHoveredCourse(idx);
                     }}
@@ -286,8 +289,8 @@ export function Education() {
       <section className="w-full bg-[#121316] text-[#F4F3EF] py-16 sm:py-24 border-b border-[rgba(244,243,239,0.14)] rounded-none">
         <Container className="max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-2 lg:pt-2">
-              <span className="vertical-axis-label hidden lg:inline-block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] select-none">
+            <div className="hidden lg:block lg:col-span-2 lg:pt-2">
+              <span className="vertical-axis-label inline-block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] select-none">
                 CHRONOLOGY · 2017—2026
               </span>
             </div>
@@ -305,6 +308,7 @@ export function Education() {
               <div
                 ref={chronoListRef}
                 onMouseLeave={() => {
+                  if (!canHoverPointer()) return;
                   rowInteractedRef.current = true;
                   setHoveredRow(null);
                 }}
@@ -317,6 +321,7 @@ export function Education() {
                       chronoRowRefs.current[i] = el;
                     }}
                     onMouseEnter={() => {
+                      if (!canHoverPointer()) return;
                       rowInteractedRef.current = true;
                       setHoveredRow(i);
                     }}

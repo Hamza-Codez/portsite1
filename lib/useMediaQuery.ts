@@ -42,3 +42,19 @@ export function useReducedMotion(): boolean {
   return false;
 }
 
+/**
+ * Imperative fine-pointer hover capability check for GSAP hover event handlers.
+ * Prevents sticky dimmed hover states and double-tap conflicts on touch devices.
+ */
+export function canHoverPointer(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+/**
+ * Reactive hook returning true only on devices supporting fine-pointer hover.
+ */
+export function useCanHover(): boolean {
+  return useMediaQuery("(hover: hover) and (pointer: fine)");
+}
+

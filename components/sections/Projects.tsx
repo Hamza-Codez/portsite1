@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 import {
   CASE_STUDIES,
   type ProjectCaseStudy,
@@ -210,8 +211,8 @@ export function Projects() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4">
-            <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex items-center justify-between lg:justify-end gap-4 min-w-0">
+            <div className="flex items-center gap-4 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1 pb-0.5">
               {CATEGORIES.map((cat) => {
                 const count =
                   cat === "All"
@@ -224,7 +225,7 @@ export function Projects() {
                     key={cat}
                     type="button"
                     onClick={() => handleCategoryChange(cat)}
-                    className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] pb-1 border-b-2 transition-colors rounded-none cursor-pointer ${
+                    className={`min-h-[40px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] pb-1 border-b-2 transition-colors rounded-none cursor-pointer shrink-0 ${
                       isSelected
                         ? "border-[#E63216] text-[#F4F3EF]"
                         : "border-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
@@ -238,7 +239,7 @@ export function Projects() {
 
             <Link
               href="/projects"
-              className="hidden sm:inline-block pl-4 border-l border-[rgba(244,243,239,0.14)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none"
+              className="hidden sm:inline-block shrink-0 pl-4 border-l border-[rgba(244,243,239,0.14)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none"
             >
               Archive ({CASE_STUDIES.length}) →
             </Link>
@@ -248,7 +249,9 @@ export function Projects() {
         {/* Single-Viewport Architectural Gallery Wall (5x2 Desktop / 1-2 Col Mobile) */}
         <div
           ref={wallRef}
-          onMouseLeave={() => setHoveredSlug(null)}
+          onMouseLeave={() => {
+            if (canHoverPointer()) setHoveredSlug(null);
+          }}
           className={`flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 ${gridClass} gap-3 lg:py-1`}
         >
           {filteredProjects.map((project, idx) => {
@@ -272,7 +275,9 @@ export function Projects() {
                   ref={(el) => {
                     cardRefs.current[project.slug] = el;
                   }}
-                  onMouseEnter={() => setHoveredSlug(project.slug)}
+                  onMouseEnter={() => {
+                    if (canHoverPointer()) setHoveredSlug(project.slug);
+                  }}
                   className={`relative h-full min-h-0 bg-[#121316] border transition-colors duration-300 rounded-none ${
                     isHovered
                       ? "border-[#E63216]"
@@ -397,12 +402,18 @@ export function Projects() {
           ) : (
             <>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-                EXHIBITION WALL // {filteredProjects.length} SYSTEMS — HOVER ANY
-                FRAME TO ELEVATE &amp; INSPECT
+                <span className="lg:hidden">
+                  EXHIBITION WALL // {filteredProjects.length} SYSTEMS — TAP ANY
+                  FRAME TO INSPECT
+                </span>
+                <span className="hidden lg:inline">
+                  EXHIBITION WALL // {filteredProjects.length} SYSTEMS — HOVER
+                  ANY FRAME TO ELEVATE &amp; INSPECT
+                </span>
               </span>
               <Link
                 href="/projects"
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start px-4 py-2 sm:p-0 border border-[rgba(244,243,239,0.18)] sm:border-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] hover:border-[#E63216] transition-colors rounded-none"
               >
                 Full Case Archive ({CASE_STUDIES.length}) →
               </Link>

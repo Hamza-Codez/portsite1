@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArchitectureNode } from "@/lib/case-studies";
+import { canHoverPointer } from "@/lib/useMediaQuery";
 
 interface ArchitectureDiagramProps {
   nodes: readonly ArchitectureNode[];
@@ -19,7 +20,7 @@ export function ArchitectureDiagram({
   return (
     <div className="relative border border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] p-5 sm:p-7 rounded-none">
       {/* Schematic Header */}
-      <div className="mb-6 flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
           SYSTEM SUBSYSTEMS &amp; TOPOLOGY
         </span>
@@ -36,8 +37,15 @@ export function ArchitectureDiagram({
           return (
             <div
               key={node.name}
-              onMouseEnter={() => setActiveNodeIndex(i)}
-              onMouseLeave={() => setActiveNodeIndex(null)}
+              onClick={() =>
+                setActiveNodeIndex((prev) => (prev === i ? null : i))
+              }
+              onMouseEnter={() => {
+                if (canHoverPointer()) setActiveNodeIndex(i);
+              }}
+              onMouseLeave={() => {
+                if (canHoverPointer()) setActiveNodeIndex(null);
+              }}
               className={`flex flex-col justify-between border p-4 transition-colors cursor-pointer rounded-none ${
                 isActive
                   ? "border-[#E63216] bg-[#121316]"
@@ -58,7 +66,7 @@ export function ArchitectureDiagram({
                   {node.name}
                 </h4>
 
-                <p className="mt-1 font-sans text-xs leading-[1.5] text-[#FFFFFF]">
+                <p className="mt-1 font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
                   {node.role}
                 </p>
               </div>

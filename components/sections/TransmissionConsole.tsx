@@ -236,7 +236,7 @@ export function TransmissionConsole() {
 
             <div
               data-confirm-item
-              className="border-t border-[rgba(244,243,239,0.14)] pt-6 flex items-center justify-between"
+              className="border-t border-[rgba(244,243,239,0.14)] pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                 {deliveryMode === "delivered"
@@ -246,7 +246,7 @@ export function TransmissionConsole() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-5 py-2.5 border border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 border border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
               >
                 RESET CONSOLE →
               </button>
@@ -284,7 +284,7 @@ export function TransmissionConsole() {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setSelectedCategory(category)}
-                      className={`px-3 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer text-center ${
+                      className={`min-h-[44px] px-3 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer text-center ${
                         isSelected
                           ? "bg-[#E63216] text-[#FFFFFF]"
                           : "bg-[#121316] text-[#FFFFFF] hover:bg-[#0A0A0B]"
@@ -314,7 +314,7 @@ export function TransmissionConsole() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jane Doe"
-                  className="w-full bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[15px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
+                  className="w-full min-h-[44px] bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[16px] sm:text-[15px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
                 />
               </div>
 
@@ -333,7 +333,7 @@ export function TransmissionConsole() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="jane@company.com"
-                  className="w-full bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[15px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
+                  className="w-full min-h-[44px] bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[16px] sm:text-[15px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
                 />
               </div>
             </div>
@@ -353,7 +353,7 @@ export function TransmissionConsole() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Outline system requirements, target timeline, and architectural constraints."
-                className="w-full bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[15px] leading-[1.55] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors resize-none"
+                className="w-full bg-[#121316] border border-[rgba(244,243,239,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3.5 py-2.5 font-sans text-[16px] sm:text-[15px] leading-[1.55] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors resize-none"
               />
             </div>
 
@@ -382,7 +382,7 @@ export function TransmissionConsole() {
               <button
                 type="submit"
                 disabled={status === "transmitting"}
-                className="px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[12px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[12px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
               >
                 {status === "transmitting"
                   ? "PREPARING..."

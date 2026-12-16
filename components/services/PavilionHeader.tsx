@@ -38,7 +38,7 @@ export function PavilionHeader() {
 
       <Container className="max-w-7xl relative z-10">
         {/* Perimeter Coordinates */}
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             06 / SERVICES
           </span>
@@ -48,7 +48,7 @@ export function PavilionHeader() {
         </div>
 
         {/* Stepped Monumental Title */}
-        <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.5rem,6vw,5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[#F4F3EF] mb-5">
+        <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.25rem,6vw,5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[#F4F3EF] mb-5">
           Architectural Engineering Services.
         </h1>
 
@@ -62,14 +62,14 @@ export function PavilionHeader() {
         {/* Horizontal Jump Datum Navigation */}
         <nav
           aria-label="Services Domain Navigation"
-          className="border-t border-[rgba(244,243,239,0.14)] py-3 overflow-x-auto no-scrollbar"
+          className="border-t border-[rgba(244,243,239,0.14)] py-2 overflow-x-auto no-scrollbar"
         >
           <div className="flex items-center gap-6 sm:gap-8 min-w-max">
             {ANCHORS.map((anchor) => (
               <a
                 key={anchor.href}
                 href={anchor.href}
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+                className="min-h-[40px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
               >
                 {anchor.label}
               </a>
