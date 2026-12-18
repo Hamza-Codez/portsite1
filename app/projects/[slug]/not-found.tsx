@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 export default function ProjectNotFound() {
   return (
@@ -7,7 +8,7 @@ export default function ProjectNotFound() {
       <Container>
         <div className="mx-auto max-w-xl text-center border border-[rgba(244,243,239,0.14)] bg-[#121316] p-8 sm:p-12 rounded-none">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-3">
-            PROJECT REGISTRY // 404
+            PROJECT REGISTRY · 404
           </p>
 
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.035em] text-[#F4F3EF] mb-4">
@@ -24,7 +25,8 @@ export default function ProjectNotFound() {
               href="/projects"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors"
             >
-              <span>← RETURN TO PROJECTS ARCHIVE</span>
+              <DirectionalArrow direction="left" />
+              <span>RETURN TO PROJECTS ARCHIVE</span>
             </Link>
           </div>
         </div>

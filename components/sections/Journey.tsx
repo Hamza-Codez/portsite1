@@ -34,7 +34,7 @@ export function Journey() {
         {/* Top Perimeter Coordinates */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-            05 / TRAJECTORY
+            05 · TRAJECTORY
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             2017 — 2026

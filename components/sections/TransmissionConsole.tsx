@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { profile } from "@/lib/profile";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 const CATEGORIES = [
   "AI Systems",
@@ -150,15 +151,6 @@ export function TransmissionConsole() {
         }}
       />
 
-      {/* Pure-CSS Top-Right Architectural Registration Crosshair */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10 opacity-35"
-      >
-        <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-        <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-      </div>
-
       <a
         ref={mailtoAnchorRef}
         href={`mailto:${profile.email}`}
@@ -196,8 +188,8 @@ export function TransmissionConsole() {
               className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]"
             >
               {deliveryMode === "delivered"
-                ? `TRANSMISSION CONFIRMED // ${selectedCategory.toUpperCase()}`
-                : `DISPATCH PREPARED // ${selectedCategory.toUpperCase()}`}
+                ? `TRANSMISSION CONFIRMED · ${selectedCategory.toUpperCase()}`
+                : `DISPATCH PREPARED · ${selectedCategory.toUpperCase()}`}
             </div>
 
             <h3
@@ -240,15 +232,16 @@ export function TransmissionConsole() {
             >
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                 {deliveryMode === "delivered"
-                  ? "STATUS // DELIVERED"
-                  : "STATUS // READY"}
+                  ? "STATUS · DELIVERED"
+                  : "STATUS · READY"}
               </span>
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 border border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 border border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
               >
-                RESET CONSOLE →
+                <span>RESET CONSOLE</span>
+                <DirectionalArrow direction="right" />
               </button>
             </div>
           </div>
@@ -268,7 +261,7 @@ export function TransmissionConsole() {
             {/* 01 / Scope Matrix */}
             <div>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-3">
-                01 / SCOPE
+                01 · SCOPE
               </span>
               <div
                 role="radiogroup"
@@ -304,7 +297,7 @@ export function TransmissionConsole() {
                   htmlFor="inquiry-name"
                   className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
                 >
-                  02 / NAME
+                  02 · NAME
                 </label>
                 <input
                   id="inquiry-name"
@@ -323,7 +316,7 @@ export function TransmissionConsole() {
                   htmlFor="inquiry-email"
                   className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
                 >
-                  03 / EMAIL
+                  03 · EMAIL
                 </label>
                 <input
                   id="inquiry-email"
@@ -344,7 +337,7 @@ export function TransmissionConsole() {
                 htmlFor="inquiry-brief"
                 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
               >
-                04 / BRIEF
+                04 · BRIEF
               </label>
               <textarea
                 id="inquiry-brief"
@@ -363,7 +356,7 @@ export function TransmissionConsole() {
                 role="alert"
                 className="border-l-2 border-[#E63216] bg-[#121316] px-3.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] rounded-none"
               >
-                ERROR // {errorMessage}
+                ERROR · {errorMessage}
               </div>
             ) : null}
 
@@ -377,16 +370,21 @@ export function TransmissionConsole() {
             {/* Submit Row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] break-all">
-                TARGET // {profile.email}
+                TARGET · {profile.email}
               </span>
               <button
                 type="submit"
                 disabled={status === "transmitting"}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[12px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[12px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
               >
-                {status === "transmitting"
-                  ? "PREPARING..."
-                  : "TRANSMIT INQUIRY →"}
+                {status === "transmitting" ? (
+                  "PREPARING..."
+                ) : (
+                  <>
+                    <span>TRANSMIT INQUIRY</span>
+                    <DirectionalArrow direction="right" />
+                  </>
+                )}
               </button>
             </div>
           </form>

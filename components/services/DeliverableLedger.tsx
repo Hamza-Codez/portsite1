@@ -184,24 +184,12 @@ export function DeliverableLedger({
             }}
           />
 
-          {/* Layer 3: Pure-CSS Top-Right Architectural Registration Crosshair */}
-          <div
-            ref={(el) => {
-              crosshairRefs.current[idx] = el;
-            }}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10"
-          >
-            <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-            <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-          </div>
-
           {/* Layer 4: Stage Content */}
           <div
             ref={(el) => {
               contentRefs.current[idx] = el;
             }}
-            className="relative z-10 space-y-2 pr-4"
+            className="relative z-10 space-y-2"
           >
             <div className="flex items-center justify-between gap-4">
               <span className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E63216]">

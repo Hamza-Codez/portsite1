@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { CASE_STUDIES, type ProjectCaseStudy } from "@/lib/case-studies";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import {
   ProjectGalleryHeader,
   type GalleryViewMode,
@@ -219,9 +220,9 @@ export function CuratedProjectGallery() {
               <Container className="max-w-7xl">
                 <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8">
                   <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                    01 // FLAGSHIP EXHIBITION
+                    01 · FLAGSHIP EXHIBITION
                   </span>
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
                     PRIMARY PRODUCTION SYSTEMS
                   </span>
                 </div>
@@ -238,7 +239,7 @@ export function CuratedProjectGallery() {
                           cardRefs.current[study.slug] = el;
                         }}
                         onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
-                        className={`relative flex flex-col justify-between bg-[#121316] border transition-colors duration-300 rounded-none ${
+                        className={`group relative flex flex-col justify-between bg-[#0A0A0B] border transition-colors duration-300 rounded-none ${
                           isHovered
                             ? "border-[#E63216]"
                             : isRedFrame
@@ -278,8 +279,8 @@ export function CuratedProjectGallery() {
                           </div>
                         </Link>
 
-                        {/* Carbon Obsidian Spec Plate + Grounded Corner Fume */}
-                        <div className="relative bg-[#0A0A0B] p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5 overflow-hidden">
+                        {/* Spacious Editorial Body + Grounded Corner Fume */}
+                        <div className="relative bg-[#0A0A0B] p-6 sm:p-8 flex-1 flex flex-col justify-between overflow-hidden">
                           <div
                             ref={(el) => {
                               fumeRefs.current[study.slug] = el;
@@ -288,86 +289,70 @@ export function CuratedProjectGallery() {
                             className="pointer-events-none absolute inset-0 select-none z-0"
                             style={{
                               background:
-                                "radial-gradient(ellipse 300px 120px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.18) 38%, rgba(230, 50, 22, 0.05) 65%, transparent 80%)",
+                                "radial-gradient(ellipse 300px 120px at 100% 100%, rgba(230, 50, 22, 0.45) 0%, rgba(230, 50, 22, 0.16) 38%, rgba(230, 50, 22, 0.04) 65%, transparent 80%)",
                             }}
                           />
 
-                          <div className="relative z-10 space-y-4">
+                          <Link
+                            href={`/projects/${study.slug}`}
+                            className="relative z-10 block space-y-3"
+                          >
                             <div className="flex items-center justify-between gap-4">
                               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                                0{idx + 1} // {study.category}
+                                0{idx + 1} · {study.category}
                               </span>
-                              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                              <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
                                 {study.year}
                               </span>
                             </div>
 
-                            <div>
-                              <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl sm:text-3xl text-[#F4F3EF]">
-                                {study.title}
-                              </h2>
-                              <p className="mt-1.5 font-sans text-sm leading-[1.55] text-[#FFFFFF] max-w-[44ch]">
-                                {study.tagline}
-                              </p>
-                            </div>
+                            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl sm:text-3xl text-[#FFFFFF] group-hover:text-[#F4F3EF] transition-colors">
+                              {study.title}
+                            </h2>
 
-                            {study.metrics.length > 0 && (
-                              <div className="grid grid-cols-2 border-t border-b border-[rgba(244,243,239,0.14)] divide-x divide-[rgba(244,243,239,0.14)]">
-                                {study.metrics.slice(0, 2).map((m, mIdx) => (
-                                  <div
-                                    key={m.label}
-                                    className={`py-2.5 ${
-                                      mIdx === 0 ? "pr-4" : "pl-4"
-                                    } min-w-0`}
-                                  >
-                                    <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF] truncate">
-                                      {m.label}
-                                    </span>
-                                    <span className="block font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#F4F3EF] mt-0.5 truncate">
-                                      {m.value}
-                                    </span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-
-                            <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF]">
-                              {study.techStack.slice(0, 4).join(" · ")}
+                            <p className="font-sans text-[15px] leading-[1.55] text-[#8A8A8E] max-w-[44ch]">
+                              {study.tagline}
                             </p>
+                          </Link>
+                        </div>
+
+                        {/* Flush Architectural Action Bar + Bold Corner Arrow Box */}
+                        <div className="flex items-stretch justify-between border-t border-[rgba(244,243,239,0.14)] bg-[#121316]">
+                          <div className="flex items-center gap-5 px-6 sm:px-8 py-3.5">
+                            {study.evidence.liveUrl && (
+                              <a
+                                href={study.evidence.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
+                              >
+                                <span>Live</span>
+                                <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                            {study.evidence.sourceUrl && (
+                              <a
+                                href={study.evidence.sourceUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
+                              >
+                                <span>Source</span>
+                                <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                              </a>
+                            )}
                           </div>
 
-                          <div className="relative z-10 pt-4 border-t border-[rgba(244,243,239,0.14)] flex flex-wrap items-center justify-between gap-4">
-                            <Link
-                              href={`/projects/${study.slug}`}
-                              className="inline-flex items-center gap-2 px-4 py-2 border border-[#F4F3EF] text-[#F4F3EF] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
-                            >
-                              <span>Case Study</span>
-                              <span aria-hidden="true">→</span>
-                            </Link>
-
-                            <div className="flex items-center gap-4">
-                              {study.evidence.liveUrl && (
-                                <a
-                                  href={study.evidence.liveUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
-                                >
-                                  Live ↗
-                                </a>
-                              )}
-                              {study.evidence.sourceUrl && (
-                                <a
-                                  href={study.evidence.sourceUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#F4F3EF] transition-colors"
-                                >
-                                  Source ↗
-                                </a>
-                              )}
-                            </div>
-                          </div>
+                          <Link
+                            href={`/projects/${study.slug}`}
+                            aria-label={`Inspect ${study.title} case study`}
+                            className="w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
+                          >
+                            <DirectionalArrow
+                              direction="up-right"
+                              className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                          </Link>
                         </div>
                       </article>
                     );
@@ -386,21 +371,20 @@ export function CuratedProjectGallery() {
               <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8">
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
                   {showFlagship
-                    ? "02 // FULL EXHIBITION WALL"
-                    : `01 // ${activeCategory.toUpperCase()} EXHIBITION`}
+                    ? "02 · FULL EXHIBITION WALL"
+                    : `01 · ${activeCategory.toUpperCase()} EXHIBITION`}
                 </span>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
                   {wallStudies.length}{" "}
                   {wallStudies.length === 1 ? "SYSTEM" : "SYSTEMS"}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {wallStudies.map((study, idx) => {
                   const globalIdx = showFlagship ? idx + 2 : idx;
                   const isRedFrame = globalIdx % 2 === 0;
                   const isHovered = hoveredSlug === study.slug;
-                  const primaryMetric = study.metrics[0];
 
                   return (
                     <article
@@ -409,7 +393,7 @@ export function CuratedProjectGallery() {
                         cardRefs.current[study.slug] = el;
                       }}
                       onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
-                      className={`relative flex flex-col justify-between bg-[#121316] border transition-colors duration-300 rounded-none ${
+                      className={`group relative flex flex-col justify-between bg-[#0A0A0B] border transition-colors duration-300 rounded-none ${
                         isHovered
                           ? "border-[#E63216]"
                           : isRedFrame
@@ -448,8 +432,8 @@ export function CuratedProjectGallery() {
                         </div>
                       </Link>
 
-                      {/* Outcome-First Carbon Obsidian Footer + Grounded Fume */}
-                      <div className="relative bg-[#0A0A0B] p-5 flex-1 flex flex-col justify-between gap-4 overflow-hidden">
+                      {/* Spacious 3-Layer Editorial Card Body + Grounded Fume */}
+                      <div className="relative bg-[#0A0A0B] p-5 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden">
                         <div
                           ref={(el) => {
                             fumeRefs.current[study.slug] = el;
@@ -458,82 +442,71 @@ export function CuratedProjectGallery() {
                           className="pointer-events-none absolute inset-0 select-none z-0"
                           style={{
                             background:
-                              "radial-gradient(ellipse 220px 95px at 100% 100%, rgba(230, 50, 22, 0.48) 0%, rgba(230, 50, 22, 0.18) 38%, rgba(230, 50, 22, 0.04) 65%, transparent 80%)",
+                              "radial-gradient(ellipse 220px 95px at 100% 100%, rgba(230, 50, 22, 0.42) 0%, rgba(230, 50, 22, 0.15) 38%, rgba(230, 50, 22, 0.04) 65%, transparent 80%)",
                           }}
                         />
 
-                        <div className="relative z-10 space-y-2.5">
+                        <Link
+                          href={`/projects/${study.slug}`}
+                          className="relative z-10 block space-y-2.5"
+                        >
                           <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${
-                                isRedFrame
-                                  ? "text-[#E63216]"
-                                  : "text-[#FFFFFF]"
-                              }`}
-                            >
-                              {String(globalIdx + 1).padStart(2, "0")} //{" "}
+                            <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
+                              {String(globalIdx + 1).padStart(2, "0")} ·{" "}
                               {study.category}
                             </span>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF]">
+                            <span className="font-mono tabular-nums text-[11px] uppercase tracking-[0.08em] text-[#8A8A8E]">
                               {study.year}
                             </span>
                           </div>
 
-                          <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] text-xl text-[#F4F3EF]">
+                          <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] text-xl text-[#FFFFFF]">
                             {study.title}
                           </h3>
 
-                          <p className="font-sans text-xs sm:text-sm leading-[1.55] text-[#FFFFFF] line-clamp-2">
+                          <p className="font-sans text-[14px] leading-[1.55] text-[#8A8A8E] line-clamp-2">
                             {study.tagline}
                           </p>
+                        </Link>
+                      </div>
 
-                          {primaryMetric && (
-                            <div className="pt-2 border-t border-[rgba(244,243,239,0.12)] flex items-baseline justify-between gap-2">
-                              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] truncate">
-                                {primaryMetric.label}
-                              </span>
-                              <span className="font-mono text-xs font-bold text-[#F4F3EF] shrink-0">
-                                {primaryMetric.value}
-                              </span>
-                            </div>
+                      {/* Flush Architectural Action Bar + Bold Corner Arrow Box */}
+                      <div className="flex items-stretch justify-between border-t border-[rgba(244,243,239,0.14)] bg-[#121316]">
+                        <div className="flex items-center gap-4 px-5 sm:px-6 py-3">
+                          {study.evidence.liveUrl && (
+                            <a
+                              href={study.evidence.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
+                            >
+                              <span>Live</span>
+                              <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                            </a>
                           )}
-
-                          <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF] truncate">
-                            {study.techStack.slice(0, 4).join(" · ")}
-                          </p>
+                          {study.evidence.sourceUrl && (
+                            <a
+                              href={study.evidence.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
+                            >
+                              <span>Source</span>
+                              <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                            </a>
+                          )}
                         </div>
 
-                        <div className="relative z-10 pt-3 border-t border-[rgba(244,243,239,0.14)] flex items-center justify-between gap-4">
-                          <Link
-                            href={`/projects/${study.slug}`}
-                            className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
-                          >
-                            Case Study →
-                          </Link>
-
-                          <div className="flex items-center gap-3.5">
-                            {study.evidence.liveUrl && (
-                              <a
-                                href={study.evidence.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#F4F3EF] transition-colors"
-                              >
-                                Live ↗
-                              </a>
-                            )}
-                            {study.evidence.sourceUrl && (
-                              <a
-                                href={study.evidence.sourceUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#F4F3EF] transition-colors"
-                              >
-                                Source ↗
-                              </a>
-                            )}
-                          </div>
-                        </div>
+                        <Link
+                          href={`/projects/${study.slug}`}
+                          aria-label={`Inspect ${study.title} case study`}
+                          className="w-12 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
+                        >
+                          <DirectionalArrow
+                            direction="up-right"
+                            className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </Link>
                       </div>
                     </article>
                   );
@@ -635,41 +608,15 @@ export function CuratedProjectGallery() {
                     <div className="p-6 sm:p-7 space-y-5">
                       <div>
                         <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                          {activeIndexStudy.category} // {activeIndexStudy.year}
+                          {activeIndexStudy.category} · {activeIndexStudy.year}
                         </span>
-                        <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl text-[#F4F3EF]">
+                        <h3 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl text-[#FFFFFF]">
                           {activeIndexStudy.title}
                         </h3>
-                        <p className="mt-2 font-sans text-sm leading-[1.55] text-[#FFFFFF]">
+                        <p className="mt-2 font-sans text-[14px] leading-[1.55] text-[#8A8A8E]">
                           {activeIndexStudy.tagline}
                         </p>
                       </div>
-
-                      {activeIndexStudy.metrics.length > 0 && (
-                        <div className="grid grid-cols-2 border-t border-b border-[rgba(244,243,239,0.14)] divide-x divide-[rgba(244,243,239,0.14)]">
-                          {activeIndexStudy.metrics
-                            .slice(0, 2)
-                            .map((m, mIdx) => (
-                              <div
-                                key={m.label}
-                                className={`py-2.5 ${
-                                  mIdx === 0 ? "pr-3" : "pl-3"
-                                } min-w-0`}
-                              >
-                                <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF] truncate">
-                                  {m.label}
-                                </span>
-                                <span className="block font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#F4F3EF] mt-0.5 truncate">
-                                  {m.value}
-                                </span>
-                              </div>
-                            ))}
-                        </div>
-                      )}
-
-                      <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF]">
-                        {activeIndexStudy.techStack.slice(0, 4).join(" · ")}
-                      </p>
 
                       <div className="pt-4 border-t border-[rgba(244,243,239,0.14)] flex items-center justify-between gap-4">
                         <Link
@@ -677,7 +624,7 @@ export function CuratedProjectGallery() {
                           className="inline-flex items-center gap-2 px-4 py-2 border border-[#F4F3EF] text-[#F4F3EF] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
                         >
                           <span>Case Study</span>
-                          <span aria-hidden="true">→</span>
+                          <DirectionalArrow direction="right" />
                         </Link>
 
                         {activeIndexStudy.evidence.liveUrl && (
@@ -685,9 +632,10 @@ export function CuratedProjectGallery() {
                             href={activeIndexStudy.evidence.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
+                            className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
                           >
-                            Live ↗
+                            <span>Live</span>
+                            <DirectionalArrow direction="up-right" />
                           </a>
                         )}
                       </div>

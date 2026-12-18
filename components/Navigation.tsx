@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 const NAV_LINKS = [
   { name: "Home", href: "/" },
@@ -129,7 +130,7 @@ export function Navigation() {
               className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none whitespace-nowrap"
             >
               <span>Contact</span>
-              <span aria-hidden="true">→</span>
+              <DirectionalArrow direction="right" />
             </Link>
           </div>
         </nav>
@@ -174,7 +175,7 @@ export function Navigation() {
                       }`}
                     >
                       <span>{item.name}</span>
-                      {active && <span aria-hidden="true">→</span>}
+                      {active && <DirectionalArrow direction="right" />}
                     </Link>
                   );
                 })}

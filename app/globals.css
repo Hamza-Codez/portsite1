@@ -227,6 +227,7 @@ input[type="reset"] {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -249,6 +250,12 @@ input[type="reset"] {
 .text-stroke-mask {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(244, 243, 239, 0.78);
+}
+
+/* Solid Pure White Marble Engraved Hero Wordmark (True SVG Inset Shadow in Hero.tsx) */
+.hero-marble-carved {
+  color: #ffffff;
+  filter: url(#marble-engraved);
 }
 
 .vertical-axis-label {

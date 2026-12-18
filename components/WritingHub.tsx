@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { Container } from "@/components/Container";
 import { articles } from "@/lib/articles";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { ParametricScaleField } from "@/components/projects/ParametricScaleField";
 
 const TRACKS = [
   "All",
@@ -19,6 +21,7 @@ export function WritingHub() {
   const [selectedTrack, setSelectedTrack] = React.useState<string>("All");
   const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
 
+  const headerRef = React.useRef<HTMLElement | null>(null);
   const ledgerRef = React.useRef<HTMLDivElement | null>(null);
   const cardRefs = React.useRef<Record<string, HTMLAnchorElement | null>>({});
   const leftBarRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
@@ -133,52 +136,48 @@ export function WritingHub() {
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] rounded-none">
       {/* Full-Width Dual-Fume Zero-Gap Header */}
-      <header className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] pt-20 sm:pt-24 lg:pt-24 pb-0 border-b border-[rgba(244,243,239,0.14)] overflow-hidden rounded-none">
+      <header
+        ref={headerRef}
+        className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] pt-28 sm:pt-32 lg:pt-36 pb-0 border-b border-[rgba(244,243,239,0.14)] overflow-hidden rounded-none"
+      >
         {/* Bottom-Left Vermilion Corner Fume */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-0 w-[360px] sm:w-[540px] lg:w-[720px] h-[300px] sm:h-[440px] lg:h-[540px] select-none z-0"
           style={{
             background:
-              "radial-gradient(ellipse at bottom left, rgba(230, 50, 22, 0.46) 0%, rgba(230, 50, 22, 0.18) 40%, rgba(230, 50, 22, 0.05) 65%, transparent 75%)",
+              "radial-gradient(ellipse at bottom left, rgba(230, 50, 22, 0.42) 0%, rgba(230, 50, 22, 0.16) 40%, rgba(230, 50, 22, 0.04) 65%, transparent 75%)",
           }}
         />
 
-        {/* Top-Right Vermilion Corner Fume */}
+        {/* Softened Top-Right Red Ambient Fume (Preserves Crisp Metallic Zinc Contrast) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 w-[360px] sm:w-[540px] lg:w-[720px] h-[300px] sm:h-[440px] lg:h-[540px] select-none z-0"
           style={{
             background:
-              "radial-gradient(ellipse at top right, rgba(230, 50, 22, 0.46) 0%, rgba(230, 50, 22, 0.18) 40%, rgba(230, 50, 22, 0.05) 65%, transparent 75%)",
+              "radial-gradient(ellipse at top right, rgba(230, 50, 22, 0.28) 0%, rgba(230, 50, 22, 0.11) 40%, rgba(230, 50, 22, 0.03) 65%, transparent 75%)",
           }}
         />
 
-        <Container className="max-w-7xl relative z-10">
-          {/* Perimeter Coordinates */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8 sm:mb-10">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-              08 / WRITING
-            </span>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-              ARCHITECTURAL ESSAYS &amp; NOTES // 2026
-            </span>
-          </div>
+        {/* Molded Perspective Anodized Black & Dark Zinc Scale Relief */}
+        <ParametricScaleField containerRef={headerRef} />
 
-          {/* Section Heading */}
+        <Container className="max-w-7xl relative z-10">
+          {/* Display Headline & Concise Summary */}
           <div className="max-w-3xl mb-8 sm:mb-10">
-            <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.5rem,6vw,5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[#FFFFFF] mb-4">
+            <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.25rem,5.5vw,4.75rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[#FFFFFF]">
               Architectural Notes &amp; Essays.
             </h1>
-            <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[46ch]">
+            <p className="mt-4 font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[46ch]">
               Observations on building autonomous agents, scalable web systems,
               and the empirical discipline behind resilient software engineering.
             </p>
           </div>
 
-          {/* Flush Bottom Track Filter Datum Strip */}
+          {/* Flush Bottom Track Filter Strip */}
           <div className="border-t border-[rgba(244,243,239,0.14)] py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1">
+            <div className="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1">
               {TRACKS.map((track) => {
                 const count =
                   track === "All"
@@ -191,20 +190,21 @@ export function WritingHub() {
                     key={track}
                     type="button"
                     onClick={() => handleTrackChange(track)}
-                    className={`min-h-[40px] shrink-0 px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer ${
+                    className={`min-h-[40px] shrink-0 py-2 border-b-2 font-mono text-[11px] uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-[#E63216] text-[#FFFFFF]"
-                        : "bg-transparent text-[#FFFFFF] border border-[rgba(244,243,239,0.14)] hover:border-[#E63216]"
+                        ? "border-[#E63216] text-[#FFFFFF] font-semibold"
+                        : "border-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF] font-medium"
                     }`}
                   >
-                    {track} ({count})
+                    {track === "UI/UX Craft" ? "UI & UX Craft" : track}{" "}
+                    <span className="tabular-nums opacity-70">{count}</span>
                   </button>
                 );
               })}
             </div>
 
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-              SHOWING {String(filteredArticles.length).padStart(2, "0")} /{" "}
+            <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+              {String(filteredArticles.length).padStart(2, "0")} OF{" "}
               {String(articles.length).padStart(2, "0")}
             </span>
           </div>
@@ -324,7 +324,7 @@ export function WritingHub() {
                         className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors"
                       >
                         <span>READ ESSAY</span>
-                        <span aria-hidden="true">→</span>
+                        <DirectionalArrow direction="right" />
                       </span>
                     </div>
                   </Link>

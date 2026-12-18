@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 export default function GlobalError({
   error,
@@ -22,7 +23,7 @@ export default function GlobalError({
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-4 mb-6">
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216]">
-              EXCEPTION // STATUS 500
+              EXCEPTION · STATUS 500
             </span>
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF]">
               RUNTIME FAULT
@@ -40,7 +41,7 @@ export default function GlobalError({
 
           {error.digest && (
             <div className="mb-6 p-3 bg-[#0A0A0B] border border-[rgba(244,243,239,0.14)] font-mono text-[11px] text-[#FFFFFF] rounded-none">
-              DIGEST // {error.digest}
+              DIGEST · {error.digest}
             </div>
           )}
 
@@ -49,9 +50,10 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
             >
-              RELOAD RUNTIME →
+              <span>RELOAD RUNTIME</span>
+              <DirectionalArrow direction="right" />
             </button>
             <Link
               href="/"

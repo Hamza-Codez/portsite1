@@ -113,7 +113,7 @@ export function About() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div>
             <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
-              01 / ARCHITECTURE PRINCIPLES
+              01 · ARCHITECTURE PRINCIPLES
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
               Engineering for the Long Term.
@@ -177,7 +177,7 @@ export function About() {
                     <span className="w-1 h-1 bg-[#E63216]" />
                   </span>
                   <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                    0{i + 1} / {p.label.toUpperCase()}
+                    0{i + 1} · {p.label.toUpperCase()}
                   </span>
                 </div>
 

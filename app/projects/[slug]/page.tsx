@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Container } from "@/components/Container";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import {
   getCaseStudyBySlug,
   getAllCaseStudySlugs,
@@ -269,9 +270,10 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   href={study.evidence.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
                 >
-                  LAUNCH LIVE DEPLOYMENT ↗
+                  <span>LAUNCH LIVE DEPLOYMENT</span>
+                  <DirectionalArrow direction="up-right" />
                 </a>
               )}
 
@@ -279,15 +281,16 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 href={study.evidence.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+                className="inline-flex items-center justify-center gap-1.5 px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
               >
-                INSPECT SOURCE GITHUB ↗
+                <span>INSPECT SOURCE GITHUB</span>
+                <DirectionalArrow direction="up-right" />
               </a>
             </div>
 
             {study.evidence.verificationNotes && (
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF]">
-                VERIFICATION // {study.evidence.verificationNotes}
+                VERIFICATION · {study.evidence.verificationNotes}
               </p>
             )}
           </div>

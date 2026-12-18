@@ -59,7 +59,7 @@ function ScrollChoreography() {
   const prevPathRef = useRef(pathname);
 
   // Active section telemetry & live adaptive surface tone for right-edge rail
-  const [activeCoord, setActiveCoord] = useState<string>("00 / HERO");
+  const [activeCoord, setActiveCoord] = useState<string>("00 · HERO");
   const [railTone, setRailTone] = useState<SurfaceTone>("dark");
   const railToneRef = useRef<SurfaceTone>("dark");
 
@@ -209,20 +209,20 @@ function ScrollChoreography() {
       return () => window.cancelAnimationFrame(toneRaf);
     }
 
-    setActiveCoord("00 / HERO");
+    setActiveCoord("00 · HERO");
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("main section[id]")
     );
     if (sections.length === 0) return;
 
     const sectionLabels: Record<string, string> = {
-      home: "00 / HERO",
-      manifesto: "01 / ETHOS",
-      projects: "02 / WORKS",
-      capabilities: "03 / CRAFT",
-      journey: "04 / JOURNEY",
-      credentials: "05 / CREDENTIALS",
-      contact: "06 / DIRECT",
+      home: "00 · HERO",
+      manifesto: "01 · ETHOS",
+      projects: "02 · WORKS",
+      capabilities: "03 · CRAFT",
+      journey: "04 · JOURNEY",
+      credentials: "05 · CREDENTIALS",
+      contact: "06 · DIRECT",
     };
 
     const observer = new IntersectionObserver(
@@ -581,7 +581,7 @@ function ScrollChoreography() {
         aria-hidden="true"
         className="pointer-events-none fixed top-2.5 left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
       >
-        DATUM // 00.0%
+        DATUM · 00.0%
       </div>
 
       {/* Bottom Boundary Overscroll Edge Tension */}
@@ -604,7 +604,7 @@ function ScrollChoreography() {
         aria-hidden="true"
         className="pointer-events-none fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
       >
-        TERMINUS // 100%
+        TERMINUS · 100%
       </div>
     </>
   );

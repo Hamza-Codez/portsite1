@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Container } from "@/components/Container";
 import { clientFAQs } from "@/lib/services-pavilion";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 const CATEGORIES = [
   "All",
@@ -38,7 +39,7 @@ export function ClientFAQAccordion() {
         {/* Perimeter Coordinate */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            07 / CONSULTATION FAQ
+            07 · CONSULTATION FAQ
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
             ENGAGEMENT QUERIES &amp; CLARIFICATIONS
@@ -134,9 +135,10 @@ export function ClientFAQAccordion() {
           </div>
           <a
             href="/#contact"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
           >
-            TRANSMIT INQUIRY →
+            <span>TRANSMIT INQUIRY</span>
+            <DirectionalArrow direction="right" />
           </a>
         </div>
       </Container>

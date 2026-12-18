@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile, socials } from "@/lib/profile";
 import { canHoverPointer } from "@/lib/useMediaQuery";
 import { TransmissionConsole } from "@/components/sections/TransmissionConsole";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -18,13 +19,13 @@ function MailMark() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="square"
       strokeLinejoin="miter"
-      className="w-3.5 h-3.5 shrink-0"
+      className="w-5 h-5 shrink-0"
     >
-      <rect x="2.5" y="4.5" width="19" height="15" />
-      <path d="M3 5.5l9 7 9-7" />
+      <rect x="2" y="4" width="20" height="16" />
+      <path d="M2.5 5.5L12 13L21.5 5.5" />
     </svg>
   );
 }
@@ -35,7 +36,7 @@ function WhatsAppMark() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="w-3.5 h-3.5 shrink-0"
+      className="w-5 h-5 shrink-0"
     >
       <path d="M12.03 2C6.51 2 2.02 6.48 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.53A9.95 9.95 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z" />
     </svg>
@@ -47,19 +48,19 @@ function PakistanFlagMark() {
     <svg
       aria-label="Flag of Pakistan"
       role="img"
-      viewBox="0 0 24 16"
-      className="w-[18px] h-[12px] shrink-0 border border-[rgba(255,255,255,0.45)]"
+      viewBox="0 0 30 20"
+      className="w-7 h-[18px] shrink-0 border border-[rgba(255,255,255,0.6)]"
     >
       {/* White Hoist Band (25%) */}
-      <rect x="0" y="0" width="6" height="16" fill="#FFFFFF" />
+      <rect x="0" y="0" width="7.5" height="20" fill="#FFFFFF" />
       {/* Pakistan Green Field (75%) */}
-      <rect x="6" y="0" width="18" height="16" fill="#01411C" />
+      <rect x="7.5" y="0" width="22.5" height="20" fill="#01411C" />
       {/* White Crescent */}
-      <circle cx="15" cy="8" r="4.2" fill="#FFFFFF" />
-      <circle cx="16.4" cy="7.1" r="3.6" fill="#01411C" />
+      <circle cx="18.5" cy="10" r="5.4" fill="#FFFFFF" />
+      <circle cx="20.2" cy="8.9" r="4.6" fill="#01411C" />
       {/* White 5-Pointed Star */}
       <polygon
-        points="17.8,4.6 18.25,5.9 19.6,5.9 18.5,6.7 18.95,8 17.8,7.2 16.65,8 17.1,6.7 16,5.9 17.35,5.9"
+        points="22,5.6 22.6,7.3 24.4,7.3 22.95,8.35 23.5,10 22,8.95 20.5,10 21.05,8.35 19.6,7.3 21.4,7.3"
         fill="#FFFFFF"
       />
     </svg>
@@ -72,7 +73,7 @@ function GitHubMark() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="w-3.5 h-3.5 shrink-0"
+      className="w-5 h-5 shrink-0"
     >
       <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
     </svg>
@@ -85,7 +86,7 @@ function LinkedInMark() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="w-3.5 h-3.5 shrink-0"
+      className="w-5 h-5 shrink-0"
     >
       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
@@ -212,10 +213,10 @@ export function Connect() {
         {/* Top Perimeter Coordinate */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            07 / CONTACT
+            07 · CONTACT
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
-            AVAILABILITY // OPEN
+            AVAILABILITY · OPEN
           </span>
         </div>
 
@@ -328,7 +329,7 @@ export function Connect() {
                       className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
                     >
                       <span>{profile.phone}</span>
-                      <span aria-hidden="true">↗</span>
+                      <DirectionalArrow direction="up-right" />
                     </a>
                   </dd>
                 </div>
@@ -397,7 +398,7 @@ export function Connect() {
                         {social.icon === "github" && <GitHubMark />}
                         {social.icon === "linkedin" && <LinkedInMark />}
                         <span>{social.name}</span>
-                        <span aria-hidden="true">↗</span>
+                        <DirectionalArrow direction="up-right" />
                       </a>
                     ))}
                   </dd>

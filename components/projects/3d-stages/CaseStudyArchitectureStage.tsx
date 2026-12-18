@@ -84,7 +84,7 @@ export function CaseStudyArchitectureStage({
             3D TOPOLOGY WORKBENCH
           </span>
           <p className="font-mono text-[11px] text-[#FFFFFF] mt-0.5">
-            INTERACTIVE SUBSYSTEMS // DRAG TO ORBIT · SCROLL TO ZOOM
+            INTERACTIVE SUBSYSTEMS · DRAG TO ORBIT · SCROLL TO ZOOM
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export function CaseStudyArchitectureStage({
                 : "border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
             }`}
           >
-            {isSimulating ? "FLOW // ACTIVE" : "FLOW // PAUSED"}
+            {isSimulating ? "FLOW · ACTIVE" : "FLOW · PAUSED"}
           </button>
 
           {/* Reset Camera Button */}
@@ -178,7 +178,7 @@ export function CaseStudyArchitectureStage({
           </Canvas>
         ) : (
           <div className="flex h-full w-full items-center justify-center p-6 text-center font-mono text-[11px] text-[#FFFFFF]">
-            3D ARCHITECTURE TOPOLOGY // INITIALIZING WORKBENCH
+            3D ARCHITECTURE TOPOLOGY · INITIALIZING WORKBENCH
           </div>
         )}
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { DeliverableLedger } from "@/components/services/DeliverableLedger";
 import { DomainPavilion } from "@/lib/types";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 interface PavilionProps {
   pavilion: DomainPavilion;
@@ -34,7 +35,7 @@ export function UIUXCraftPavilion({ pavilion }: PavilionProps) {
         {/* Perimeter Coordinate */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            DOMAIN {pavilion.domainNumber} // DESIGN SYSTEMS &amp; INTERACTION
+            DOMAIN {pavilion.domainNumber} · DESIGN SYSTEMS &amp; INTERACTION
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
             {bv?.turnaround ?? "2–3 WEEKS DELIVERY"}
@@ -57,7 +58,7 @@ export function UIUXCraftPavilion({ pavilion }: PavilionProps) {
           <div className="lg:col-span-5 space-y-6">
             <div>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] block mb-2">
-                01 // BUSINESS OUTCOME
+                01 · BUSINESS OUTCOME
               </span>
               <p className="font-sans text-[15px] sm:text-base leading-[1.6] text-[#FFFFFF] max-w-[42ch]">
                 {bv?.description ?? pavilion.thesis.architecturalSolution}
@@ -96,16 +97,17 @@ export function UIUXCraftPavilion({ pavilion }: PavilionProps) {
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#E63216] hover:bg-[#cf2b12] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Initiate Domain Scope</span>
-                <span aria-hidden="true">→</span>
+                <DirectionalArrow direction="right" />
               </Link>
               {primaryProject?.live && (
                 <a
                   href={primaryProject.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-[40px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+                  className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
                 >
-                  Live Product: {primaryProject.title} ↗
+                  <span>Live Product: {primaryProject.title}</span>
+                  <DirectionalArrow direction="up-right" />
                 </a>
               )}
             </div>
@@ -114,7 +116,7 @@ export function UIUXCraftPavilion({ pavilion }: PavilionProps) {
           {/* Right Column: 3 Core Deliverables Ledger */}
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-4">
-              02 // WHAT YOU RECEIVE — DELIVERY PACKAGE
+              02 · WHAT YOU RECEIVE — DELIVERY PACKAGE
             </span>
 
             <DeliverableLedger

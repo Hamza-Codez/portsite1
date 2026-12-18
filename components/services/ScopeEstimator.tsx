@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Container } from "@/components/Container";
 import { scopeTiers, scopeAddons } from "@/lib/services-pavilion";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 export function ScopeEstimator() {
   const [selectedTierId, setSelectedTierId] = React.useState<string>(
@@ -48,7 +49,7 @@ export function ScopeEstimator() {
         {/* Perimeter Coordinate */}
         <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            05 / SCOPE CALCULATOR
+            05 · SCOPE CALCULATOR
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
             DETERMINISTIC TIMELINE &amp; DELIVERABLES ESTIMATOR
@@ -79,9 +80,10 @@ export function ScopeEstimator() {
           </div>
           <a
             href="#scope-ledger"
-            className="min-h-[40px] px-3.5 py-2 inline-flex items-center border border-[rgba(244,243,239,0.24)] bg-[#121316] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:border-[#E63216] rounded-none transition-colors"
+            className="min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 border border-[rgba(244,243,239,0.24)] bg-[#121316] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:border-[#E63216] rounded-none transition-colors"
           >
-            VIEW LEDGER ↓
+            <span>VIEW LEDGER</span>
+            <DirectionalArrow direction="down" />
           </a>
         </div>
 
@@ -92,7 +94,7 @@ export function ScopeEstimator() {
             {/* Step 01: Symmetrical 2x2 Tier Selection */}
             <div className="border border-[rgba(244,243,239,0.14)] bg-[#121316] p-6 sm:p-8 rounded-none">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-4">
-                01 // SELECT CORE ENGAGEMENT TIER
+                01 · SELECT CORE ENGAGEMENT TIER
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -154,7 +156,7 @@ export function ScopeEstimator() {
             {/* Step 02: Modular Add-ons */}
             <div className="border border-[rgba(244,243,239,0.14)] bg-[#121316] p-6 sm:p-8 rounded-none">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-4">
-                02 // ARCHITECTURAL ADD-ONS &amp; SUBSYSTEMS
+                02 · ARCHITECTURAL ADD-ONS &amp; SUBSYSTEMS
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -226,15 +228,6 @@ export function ScopeEstimator() {
                   "radial-gradient(ellipse 320px 140px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.20) 35%, rgba(230, 50, 22, 0.05) 65%, transparent 80%)",
               }}
             />
-
-            {/* Pure-CSS Top-Right Architectural Registration Crosshair */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10 opacity-40"
-            >
-              <span className="absolute top-1/2 left-0 w-full h-px bg-[#F4F3EF] -translate-y-1/2" />
-              <span className="absolute left-1/2 top-0 h-full w-px bg-[#F4F3EF] -translate-x-1/2" />
-            </div>
 
             <div className="relative z-10">
               <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-6">
@@ -322,9 +315,10 @@ export function ScopeEstimator() {
               <div>
                 <a
                   href="/#contact"
-                  className="w-full min-h-[44px] inline-flex items-center justify-center py-3 px-4 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-3 px-4 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
                 >
-                  TRANSMIT INQUIRY →
+                  <span>TRANSMIT INQUIRY</span>
+                  <DirectionalArrow direction="right" />
                 </a>
               </div>
             </div>

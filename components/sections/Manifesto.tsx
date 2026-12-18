@@ -18,21 +18,21 @@ interface ManifestoPillar {
 
 const PILLARS: readonly ManifestoPillar[] = [
   {
-    coordinate: "01 / SPECIFICATION",
+    coordinate: "01 · SPECIFICATION",
     title: "Domain Models First",
     thesis:
       "Formal data invariants and edge failure paths mapped before framework selection.",
     stack: "Zod · OpenAPI · TypeScript · SQL",
   },
   {
-    coordinate: "02 / DETERMINISM",
+    coordinate: "02 · DETERMINISM",
     title: "Bounded State Machines",
     thesis:
       "Probabilistic model outputs and async queues gated by explicit validation schemas.",
     stack: "State Graphs · Idempotency · MCP · Evals",
   },
   {
-    coordinate: "03 / EXECUTION",
+    coordinate: "03 · EXECUTION",
     title: "Production Soundness",
     thesis:
       "Sub-second streaming interfaces paired with type-safe, zero-leak server topologies.",
@@ -216,7 +216,7 @@ export function Manifesto() {
         {/* Top Perimeter Coordinates */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-            02 / PRINCIPLES
+            02 · PRINCIPLES
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
             SYSTEMS PHILOSOPHY
@@ -282,18 +282,6 @@ export function Manifesto() {
                     "radial-gradient(ellipse 240px 110px at 100% 100%, rgba(230, 50, 22, 0.48) 0%, rgba(230, 50, 22, 0.18) 38%, rgba(230, 50, 22, 0.05) 65%, transparent 80%)",
                 }}
               />
-
-              {/* Layer 3: Pure-CSS Top-Right Architectural Registration Crosshair */}
-              <div
-                ref={(el) => {
-                  crosshairRefs.current[idx] = el;
-                }}
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10"
-              >
-                <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-                <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-              </div>
 
               {/* Layer 4: Inner Content Block (Isolated Lift Preserves Unified Grid) */}
               <div

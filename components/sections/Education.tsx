@@ -168,7 +168,7 @@ export function Education() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div>
               <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
-                02 / ACADEMIC FOUNDATION
+                02 · ACADEMIC FOUNDATION
               </span>
               <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#F4F3EF]">
                 Computer Science &amp; Core Disciplines.
@@ -338,7 +338,7 @@ export function Education() {
 
                     <div className="md:col-span-3">
                       <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                        0{i + 1} / {step.period}
+                        0{i + 1} · {step.period}
                       </span>
                       <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#FFFFFF] mt-1">
                         {step.place}

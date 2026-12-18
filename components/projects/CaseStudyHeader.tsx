@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { Container } from "@/components/Container";
 import { ProjectCaseStudy } from "@/lib/case-studies";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 interface CaseStudyHeaderProps {
   study: ProjectCaseStudy;
@@ -65,9 +66,10 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
           <Link
             href="/projects"
-            className="min-h-[36px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+            className="min-h-[36px] inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
           >
-            ← ARCHIVE // PROJECTS
+            <DirectionalArrow direction="left" />
+            <span>ARCHIVE · PROJECTS</span>
           </Link>
           <div className="flex items-center gap-2">
             <span
@@ -77,7 +79,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
               <span className="w-1 h-1 bg-[#E63216]" />
             </span>
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-              EXHIBIT // {study.year}
+              EXHIBIT · {study.year}
             </span>
           </div>
         </div>
@@ -197,9 +199,10 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
               href={study.evidence.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
             >
-              LIVE DEMONSTRATION ↗
+              <span>LIVE DEMONSTRATION</span>
+              <DirectionalArrow direction="up-right" />
             </a>
           )}
 
@@ -207,9 +210,10 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
             href={study.evidence.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
           >
-            SOURCE REPOSITORY ↗
+            <span>SOURCE REPOSITORY</span>
+            <DirectionalArrow direction="up-right" />
           </a>
         </div>
       </Container>

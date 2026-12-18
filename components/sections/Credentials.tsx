@@ -115,7 +115,7 @@ export function Credentials() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div>
             <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
-              06 / CREDENTIALS
+              06 · CREDENTIALS
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
               Audited Accreditations.
@@ -208,20 +208,10 @@ export function Credentials() {
               }}
             />
 
-            {/* Pure-CSS Top-Right Architectural Registration Crosshair */}
-            <div
-              ref={plateCrosshairRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10"
-            >
-              <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-              <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-            </div>
-
             <div ref={plateInnerRef} className="relative z-10">
               <div
                 data-cred-swap
-                className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 pr-5"
+                className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3"
               >
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
                   CREDENTIAL {String(activeIdx + 1).padStart(2, "0")} /{" "}

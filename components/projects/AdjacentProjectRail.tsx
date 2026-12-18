@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ProjectCaseStudy } from "@/lib/case-studies";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 interface AdjacentProjectRailProps {
   previousStudy?: ProjectCaseStudy;
@@ -151,9 +152,10 @@ export function AdjacentProjectRail({
                 ref={(el) => {
                   labelRefs.current.prev = el;
                 }}
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors"
               >
-                ← PREVIOUS EXHIBIT
+                <DirectionalArrow direction="left" />
+                <span>PREVIOUS EXHIBIT</span>
               </div>
 
               <div className="mt-4">
@@ -211,9 +213,10 @@ export function AdjacentProjectRail({
                 ref={(el) => {
                   labelRefs.current.next = el;
                 }}
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors"
               >
-                NEXT EXHIBIT →
+                <span>NEXT EXHIBIT</span>
+                <DirectionalArrow direction="right" />
               </div>
 
               <div className="mt-4">
@@ -245,15 +248,6 @@ export function AdjacentProjectRail({
           }}
         />
 
-        {/* Pure-CSS Top-Right Architectural Registration Crosshair */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10 opacity-35"
-        >
-          <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-          <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-        </div>
-
         <div className="relative z-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-2">
@@ -278,9 +272,10 @@ export function AdjacentProjectRail({
 
           <Link
             href="/#contact"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
           >
-            INITIATE DIRECT INQUIRY →
+            <span>INITIATE DIRECT INQUIRY</span>
+            <DirectionalArrow direction="right" />
           </Link>
         </div>
       </div>

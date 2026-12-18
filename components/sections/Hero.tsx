@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -15,21 +16,21 @@ const PORTRAIT = "/assets/Hero/portrait.webp";
 
 const CAPABILITY_COLUMNS = [
   {
-    coordinate: "01 / CLOUD INFRASTRUCTURE",
+    coordinate: "01 · CLOUD INFRASTRUCTURE",
     title: "Distributed Cloud Systems",
     summary:
       "Low-latency microservices, fault-tolerant event queues, and resilient server topologies.",
     stack: "Go · Kubernetes · Redis · PostgreSQL",
   },
   {
-    coordinate: "02 / AGENTIC WORKFLOWS",
+    coordinate: "02 · AGENTIC WORKFLOWS",
     title: "Production Agentic AI",
     summary:
       "State-constrained multi-agent pipelines, tool execution gates, and deterministic evals.",
     stack: "Python · OpenAI SDK · MCP · Zod",
   },
   {
-    coordinate: "03 / WEB ARCHITECTURE",
+    coordinate: "03 · WEB ARCHITECTURE",
     title: "High-Craft Web Systems",
     summary:
       "Server-first Next.js 16 applications with concurrent streaming and strict TypeScript.",
@@ -42,6 +43,7 @@ export function Hero() {
 
   const heroRef = useRef<HTMLElement | null>(null);
   // Outer wrappers own ScrollTrigger scrubbed parallax exclusively
+  const archBgRef = useRef<HTMLDivElement | null>(null);
   const leftWordRef = useRef<HTMLDivElement | null>(null);
   const rightWordRef = useRef<HTMLDivElement | null>(null);
   const portraitRef = useRef<HTMLDivElement | null>(null);
@@ -65,18 +67,8 @@ export function Hero() {
       // 1. Orchestrated Above-the-Fold Entrance Timeline (LCP-safe: portrait stays opacity 1)
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      const metaEls = heroRef.current?.querySelectorAll("[data-hero-meta]");
       const ctaEls = heroRef.current?.querySelectorAll("[data-hero-cta]");
       const colEls = heroRef.current?.querySelectorAll("[data-hero-col]");
-
-      if (metaEls && metaEls.length) {
-        tl.fromTo(
-          metaEls,
-          { y: -8, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" },
-          0
-        );
-      }
 
       if (leftWordInnerRef.current) {
         tl.fromTo(
@@ -128,6 +120,14 @@ export function Hero() {
         scrub: 0.6,
       };
 
+      if (archBgRef.current) {
+        gsap.to(archBgRef.current, {
+          y: 16,
+          scale: 1.04,
+          ease: "none",
+          scrollTrigger: scrubConfig,
+        });
+      }
       if (leftWordRef.current) {
         gsap.to(leftWordRef.current, {
           x: -24,
@@ -182,26 +182,83 @@ export function Hero() {
         Hamza Ahmad — Systems Architect &amp; Full-Stack Engineer
       </h1>
 
-      {/* =========================================================================
-          UPPER PLANE: INTERNATIONAL VERMILION (#E63216) + FLANKING WORDMARK
-          ========================================================================= */}
-      <div className="w-full bg-[#E63216] text-[#F4F3EF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.2)] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
-          {/* Top Perimeter Coordinates */}
-          <div
-            data-hero-meta
-            className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.22)] pb-3"
+      {/* True 2-Layer Mathematical Inset-Shadow SVG Filter for Deep-Carved White Marble Text */}
+      <svg aria-hidden="true" className="absolute w-0 h-0 overflow-hidden">
+        <defs>
+          <filter
+            id="marble-engraved"
+            x="-5%"
+            y="-5%"
+            width="110%"
+            height="110%"
+            colorInterpolationFilters="sRGB"
           >
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
-              01 / SYSTEMS ARCHITECT
-            </span>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-              FAISALABAD · UTC+5
-            </span>
-          </div>
+            {/* Layer 1: Soft recessed cavity shadow inside pure #FFFFFF glyphs */}
+            <feOffset dx="0" dy="4.2" in="SourceAlpha" result="deepOffset" />
+            <feGaussianBlur stdDeviation="3.2" in="deepOffset" result="deepBlur" />
+            <feComposite
+              operator="out"
+              in="SourceAlpha"
+              in2="deepBlur"
+              result="deepMask"
+            />
+            <feFlood floodColor="#7c8594" floodOpacity="0.44" result="deepColor" />
+            <feComposite
+              operator="in"
+              in="deepColor"
+              in2="deepMask"
+              result="deepInnerShadow"
+            />
 
+            {/* Layer 2: Subtle sharp upper chisel lip for physical carved depth */}
+            <feOffset dx="0" dy="1.3" in="SourceAlpha" result="sharpOffset" />
+            <feGaussianBlur stdDeviation="0.7" in="sharpOffset" result="sharpBlur" />
+            <feComposite
+              operator="out"
+              in="SourceAlpha"
+              in2="sharpBlur"
+              result="sharpMask"
+            />
+            <feFlood floodColor="#555e6d" floodOpacity="0.42" result="sharpColor" />
+            <feComposite
+              operator="in"
+              in="sharpColor"
+              in2="sharpMask"
+              result="sharpInnerShadow"
+            />
+
+            {/* Composite both inward shadows cleanly over pure #FFFFFF marble */}
+            <feComposite
+              operator="over"
+              in="deepInnerShadow"
+              in2="SourceGraphic"
+              result="withDeep"
+            />
+            <feComposite
+              operator="over"
+              in="sharpInnerShadow"
+              in2="withDeep"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* =========================================================================
+          UPPER PLANE: INTERNATIONAL VERMILION (#E63216) + SCULPTED OVAL NICHE
+          ========================================================================= */}
+      <div className="w-full bg-[#E63216] text-[#F4F3EF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.2)] relative overflow-hidden">
+        {/* Symmetrical Recessed Vermilion Vertical Capsule (Straight Sides + Half-Circle Top & Bottom, z-0) */}
+        <div
+          ref={archBgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-10 sm:pt-12 pb-2 select-none will-change-transform"
+        >
+          <div className="relative w-[155px] h-[270px] sm:w-[240px] sm:h-[420px] lg:w-[295px] lg:h-[510px] xl:w-[325px] xl:h-[550px] rounded-full border-[6px] sm:border-[10px] border-[#F04529] bg-[#D62A10] shadow-[inset_0_16px_36px_rgba(110,12,2,0.42),0_0_0_1px_rgba(255,150,128,0.28)]" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
           {/* Typographic & Portrait Chamber: Monumental Name Flanking & Underlapping Portrait */}
-          <div className="relative w-full flex items-center justify-center pt-3 sm:pt-4 overflow-visible">
+          <div className="relative w-full flex items-center justify-center pt-6 sm:pt-10 overflow-visible">
             {/* Left: First Name (HAMZA) Underlapping Portrait from Left */}
             <div
               ref={leftWordRef}
@@ -209,7 +266,8 @@ export function Hero() {
             >
               <span
                 ref={leftWordInnerRef}
-                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
+                data-text="HAMZA"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
               >
                 HAMZA
               </span>
@@ -237,7 +295,8 @@ export function Hero() {
             >
               <span
                 ref={rightWordInnerRef}
-                className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] text-[#F4F3EF] whitespace-nowrap block will-change-transform"
+                data-text="AHMAD"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
               >
                 AHMAD
               </span>
@@ -268,14 +327,14 @@ export function Hero() {
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>View Work</span>
-                <span aria-hidden="true">↗</span>
+                <DirectionalArrow direction="up-right" />
               </Link>
               <Link
                 href="/#contact"
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#F4F3EF] border border-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Contact</span>
-                <span aria-hidden="true">→</span>
+                <DirectionalArrow direction="right" />
               </Link>
             </div>
           </div>

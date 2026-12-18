@@ -5,420 +5,662 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import {
   CASE_STUDIES,
   type ProjectCaseStudy,
-  type ProjectCategory,
 } from "@/lib/case-studies";
 
-const CATEGORIES: readonly (ProjectCategory | "All")[] = [
-  "All",
-  "AI & Agents",
-  "Full-Stack",
-  "Frontend",
-  "Academic",
-] as const;
-  
 const PREVIEW_FALLBACKS: Record<string, string> = {
   "farm-uaf": "/assets/project/previews/farm-uaf.webp",
   essentify: "/assets/project/previews/essentify.webp",
-  stockease: "/assets/project/previews/stockease.webp",
   "climate-tracker": "/assets/project/previews/climate-tracker.webp",
   "global-mart": "/assets/project/previews/global-mart.webp",
+  "japan-directory": "/assets/project/previews/japan-directory.webp",
+  flavourz: "/assets/project/previews/flavourz.webp",
   frenzyflix: "/assets/project/previews/frenzyflix.webp",
-  "japan-business-directory": "/assets/project/previews/directory.png",
 };
 
-function getDesktopGridClass(count: number): string {
-  if (count >= 9) return "lg:grid-cols-5 lg:grid-rows-2";
-  if (count >= 5) return "lg:grid-cols-4 lg:grid-rows-2";
-  if (count === 4) return "lg:grid-cols-4 lg:grid-rows-1";
-  if (count === 3) return "lg:grid-cols-3 lg:grid-rows-1";
-  if (count === 2) return "lg:grid-cols-2 lg:grid-rows-1";
-  return "lg:grid-cols-1 lg:grid-rows-1 lg:max-w-3xl lg:mx-auto";
+interface SlotConfig {
+  id: number;
+  gridClass: string;
+  axis: "y" | "x";
+  isRedFrame: boolean;
+}
+
+// Exact 6 Perimeter Enclave Slots matching the two interlocking L-brackets
+const SLOT_CONFIGS: readonly SlotConfig[] = [
+  // Left L-Bracket: Col 1 Row 1, Col 1 Row 2, Col 2 Row 2
+  { id: 0, gridClass: "lg:col-start-1 lg:row-start-1", axis: "y", isRedFrame: true },
+  { id: 1, gridClass: "lg:col-start-1 lg:row-start-2", axis: "x", isRedFrame: false },
+  { id: 2, gridClass: "lg:col-start-2 lg:row-start-2", axis: "y", isRedFrame: true },
+  // Right Inverted-L Bracket: Col 4 Row 1, Col 5 Row 1, Col 5 Row 2
+  { id: 3, gridClass: "lg:col-start-4 lg:row-start-1", axis: "x", isRedFrame: false },
+  { id: 4, gridClass: "lg:col-start-5 lg:row-start-1", axis: "y", isRedFrame: true },
+  { id: 5, gridClass: "lg:col-start-5 lg:row-start-2", axis: "x", isRedFrame: false },
+] as const;
+
+const SLOGANS = [
+  {
+    eyebrow: "01 · PRODUCTION ARCHITECTURE",
+    upperLine1: "BUILT TO OUTLAST",
+    upperAccent: "YEAR TWO.",
+    lowerLine1: "ZERO SILENT",
+    lowerLine2: "FAILURES.",
+    caption: "Six systems on stage · four rotating live in 3D from the verified archive.",
+  },
+  {
+    eyebrow: "02 · DETERMINISTIC CRAFT",
+    upperLine1: "SYSTEMS BEFORE",
+    upperAccent: "FRAMEWORKS.",
+    lowerLine1: "BOUNDED BY",
+    lowerLine2: "CONTRACTS.",
+    caption: "Schema-gated AI agents, relational engines, and zero-leak server topologies.",
+  },
+  {
+    eyebrow: "03 · ENGINEERING VELOCITY",
+    upperLine1: "CRAFTED FOR",
+    upperAccent: "PRODUCTION.",
+    lowerLine1: "ENGINEERED",
+    lowerLine2: "FOR SCALE.",
+    caption: "Every frame is a deployed codebase — hover to hold or click to explore.",
+  },
+] as const;
+
+interface SlotState {
+  front: ProjectCaseStudy;
+  back: ProjectCaseStudy | null;
+}
+
+function getPreviewUrl(
+  project: ProjectCaseStudy,
+  imageErrors: Record<string, boolean>
+): string {
+  if (imageErrors[project.slug]) return "/assets/project/previews/aperture.png";
+  return (
+    project.evidence.previewImage ??
+    PREVIEW_FALLBACKS[project.slug] ??
+    `/assets/project/previews/${project.slug}.png`
+  );
+}
+
+function ProjectCardFace({
+  project,
+  indexLabel,
+  imageErrors,
+  onImageError,
+}: {
+  project: ProjectCaseStudy;
+  indexLabel: string;
+  imageErrors: Record<string, boolean>;
+  onImageError: (slug: string) => void;
+}) {
+  const previewSrc = getPreviewUrl(project, imageErrors);
+
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group flex flex-col h-full min-h-0 bg-[#121316] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E63216]"
+    >
+      {/* Unobstructed Landscape Image Aperture */}
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.12)]">
+        <Image
+          src={previewSrc}
+          alt={`${project.title} preview`}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+          className="object-cover object-top"
+          onError={() => onImageError(project.slug)}
+        />
+      </div>
+
+      {/* Compact Footer Coordinate + Title + Flush Corner Arrow Box */}
+      <div className="flex items-stretch justify-between shrink-0 bg-[#121316]">
+        <div className="min-w-0 flex-1 px-3 py-2.5 flex flex-col justify-center">
+          <span className="block font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] truncate">
+            {indexLabel} · {project.category}
+          </span>
+          <h3 className="mt-0.5 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.1] text-[13px] xl:text-[14px] text-[#FFFFFF] truncate">
+            {project.title}
+          </h3>
+        </div>
+        <span
+          aria-hidden="true"
+          className="w-12 xl:w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3}
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+            className="w-7 h-7 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          >
+            <path d="M5 19L19 5" />
+            <path d="M7 5H19V17" />
+          </svg>
+        </span>
+      </div>
+    </Link>
+  );
 }
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = React.useState<
-    ProjectCategory | "All"
-  >("All");
-  const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
+  const [hoveredSlot, setHoveredSlot] = React.useState<number | null>(null);
+  const [sloganIdx, setSloganIdx] = React.useState(0);
   const [imageErrors, setImageErrors] = React.useState<Record<string, boolean>>(
     {}
   );
 
-  const wallRef = React.useRef<HTMLDivElement | null>(null);
-  const cardRefs = React.useRef<Record<string, HTMLElement | null>>({});
-  const imgRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
-  const seamRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
-  const idxRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
-  const titleRefs = React.useRef<Record<string, HTMLHeadingElement | null>>({});
-  const actionRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
-  const fumeRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
+  // Split projects strictly 50/50 between Left L-Enclave (slots 0..2) and Right L-Enclave (slots 3..5)
+  // Left projects NEVER appear in Right L, and Right projects NEVER appear in Left L.
+  const mid = Math.ceil(CASE_STUDIES.length / 2);
+  const leftPool = CASE_STUDIES.slice(0, mid);
+  const rightPool = CASE_STUDIES.slice(mid);
+  const leftStandbyCount = Math.max(0, leftPool.length - 3);
+  const rightStandbyCount = Math.max(0, rightPool.length - 3);
 
-  const filteredProjects = React.useMemo(() => {
-    if (activeCategory === "All") return CASE_STUDIES;
-    return CASE_STUDIES.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  // 6 active stage slots mapped to exact SLOT_CONFIGS indices:
+  // Slots 0, 1, 2 -> Left L-Enclave | Slots 3, 4, 5 -> Right Inverted-L Enclave
+  const [slots, setSlots] = React.useState<(SlotState | null)[]>(() => [
+    ...leftPool.slice(0, 3).map((study) => ({ front: study, back: null })),
+    ...rightPool.slice(0, 3).map((study) => ({ front: study, back: null })),
+  ]);
 
-  const activeProject = React.useMemo<ProjectCaseStudy | null>(() => {
-    if (!hoveredSlug) return null;
-    return filteredProjects.find((p) => p.slug === hoveredSlug) ?? null;
-  }, [filteredProjects, hoveredSlug]);
+  const slotsRef = React.useRef<(SlotState | null)[]>(slots);
+  slotsRef.current = slots;
 
-  const handleCategoryChange = (cat: ProjectCategory | "All") => {
-    setHoveredSlug(null);
-    setActiveCategory(cat);
-  };
+  const leftStandbyRef = React.useRef<ProjectCaseStudy[]>(leftPool.slice(3));
+  const rightStandbyRef = React.useRef<ProjectCaseStudy[]>(rightPool.slice(3));
+  const hoveredSlotRef = React.useRef<number | null>(null);
+  const flippingSlotsRef = React.useRef<Set<number>>(new Set());
+  const lastFlippedSlotRef = React.useRef<number>(-1);
+  const pendingResetSlotsRef = React.useRef<number[]>([]);
+  const isVisibleRef = React.useRef<boolean>(true);
 
-  // Initialize GSAP resting states cleanly whenever filtered set changes
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const stageRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const prismRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const seamRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
+  const sloganUpperRef = React.useRef<HTMLDivElement | null>(null);
+  const sloganLowerRef = React.useRef<HTMLDivElement | null>(null);
+
+  hoveredSlotRef.current = hoveredSlot;
+
+  const markImageError = React.useCallback((slug: string) => {
+    setImageErrors((prev) => (prev[slug] ? prev : { ...prev, [slug]: true }));
+  }, []);
+
+  // Initialize prism & scan-rule transforms cleanly on mount
   React.useEffect(() => {
-    const ctx = gsap.context(() => {
-      filteredProjects.forEach((p) => {
-        const slug = p.slug;
-        const cardEl = cardRefs.current[slug];
-        const imgEl = imgRefs.current[slug];
-        const seamEl = seamRefs.current[slug];
-        const idxEl = idxRefs.current[slug];
-        const titleEl = titleRefs.current[slug];
-        const actionEl = actionRefs.current[slug];
-        const fumeEl = fumeRefs.current[slug];
+    prismRefs.current.forEach((el) => {
+      if (el) {
+        gsap.set(el, { rotationY: 0, rotationX: 0, scale: 1 });
+      }
+    });
+    seamRefs.current.forEach((el) => {
+      if (el) {
+        gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
+      }
+    });
+  }, []);
 
-        if (cardEl) gsap.set(cardEl, { y: 0, scale: 1, opacity: 1, zIndex: 1 });
-        if (imgEl) gsap.set(imgEl, { scale: 1, y: 0 });
-        if (seamEl) {
-          gsap.set(seamEl, { scaleX: 0, transformOrigin: "left center" });
+  // Synchronous zero-blink rotation reset immediately after back -> front promotion
+  React.useLayoutEffect(() => {
+    if (pendingResetSlotsRef.current.length === 0) return;
+    const toReset = [...pendingResetSlotsRef.current];
+    pendingResetSlotsRef.current = [];
+
+    toReset.forEach((slotIdx) => {
+      const prismEl = prismRefs.current[slotIdx];
+      if (prismEl) {
+        gsap.set(prismEl, { rotationY: 0, rotationX: 0, scale: 1 });
+      }
+      flippingSlotsRef.current.delete(slotIdx);
+    });
+  }, [slots]);
+
+  // Track viewport visibility so 3D flips pause when off-screen
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Trigger a weighted 3D prism flip strictly within the slot's own enclave pool (StrictMode-pure, zero duplicates)
+  const triggerSlotFlip = React.useCallback((slotIdx: number) => {
+    const isLeftEnclave = slotIdx < 3;
+    const pool = isLeftEnclave ? leftStandbyRef.current : rightStandbyRef.current;
+    if (pool.length === 0) return;
+    if (flippingSlotsRef.current.has(slotIdx)) return;
+
+    const currentSlot = slotsRef.current[slotIdx];
+    if (!currentSlot) return;
+
+    // Collect all slugs currently visible or mid-flip so a duplicate can NEVER mount
+    const activeSlugs = new Set<string>();
+    slotsRef.current.forEach((s) => {
+      if (s?.front) activeSlugs.add(s.front.slug);
+      if (s?.back) activeSlugs.add(s.back.slug);
+    });
+
+    const nextIndex = pool.findIndex((p) => !activeSlugs.has(p.slug));
+    if (nextIndex === -1) return;
+
+    const [incoming] = pool.splice(nextIndex, 1);
+    if (!incoming) return;
+
+    const outgoing = currentSlot.front;
+
+    flippingSlotsRef.current.add(slotIdx);
+    lastFlippedSlotRef.current = slotIdx;
+
+    // Step 1: Purely mount incoming project onto the hidden 180deg Back Face
+    setSlots((prev) =>
+      prev.map((s, i) => (i === slotIdx && s ? { ...s, back: incoming } : s))
+    );
+
+    // Step 2: Execute 3-Act GSAP 3D Prism Flip on next frame
+    window.requestAnimationFrame(() => {
+      const prismEl = prismRefs.current[slotIdx];
+      const seamEl = seamRefs.current[slotIdx];
+      const cfg = SLOT_CONFIGS[slotIdx];
+      if (!prismEl || !cfg) {
+        if (!pool.some((p) => p.slug === incoming.slug)) {
+          pool.push(incoming);
         }
-        if (idxEl) gsap.set(idxEl, { x: 0 });
-        if (titleEl) gsap.set(titleEl, { y: 0 });
-        if (actionEl) gsap.set(actionEl, { x: -6, opacity: 0 });
-        if (fumeEl) {
-          gsap.set(fumeEl, {
-            opacity: 0,
-            scale: 0.92,
-            transformOrigin: "bottom right",
-          });
-        }
+        flippingSlotsRef.current.delete(slotIdx);
+        return;
+      }
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          // Mutate standby queue ONCE outside React's state updater (StrictMode-safe)
+          const targetPool =
+            slotIdx < 3 ? leftStandbyRef.current : rightStandbyRef.current;
+          if (!targetPool.some((p) => p.slug === outgoing.slug)) {
+            targetPool.push(outgoing);
+          }
+
+          pendingResetSlotsRef.current.push(slotIdx);
+          setSlots((prev) =>
+            prev.map((s, i) =>
+              i === slotIdx && s && s.back
+                ? { front: s.back, back: null }
+                : s
+            )
+          );
+        },
       });
-    }, wallRef);
 
-    return () => ctx.revert();
-  }, [filteredProjects]);
-
-  // Orchestrate GSAP Planar Elevation + 4-Layer Inner Shiftings + Neighbor Spotlight
-  React.useEffect(() => {
-    filteredProjects.forEach((p) => {
-      const slug = p.slug;
-      const isHovered = hoveredSlug === slug;
-      const isIdle = hoveredSlug === null;
-
-      const cardEl = cardRefs.current[slug];
-      const imgEl = imgRefs.current[slug];
-      const seamEl = seamRefs.current[slug];
-      const idxEl = idxRefs.current[slug];
-      const titleEl = titleRefs.current[slug];
-      const actionEl = actionRefs.current[slug];
-      const fumeEl = fumeRefs.current[slug];
-
-      if (cardEl) {
-        gsap.to(cardEl, {
-          y: isHovered ? -8 : 0,
-          scale: isHovered ? 1.035 : isIdle ? 1 : 0.985,
-          opacity: isHovered || isIdle ? 1 : 0.42,
-          zIndex: isHovered ? 30 : 1,
-          duration: isHovered ? 0.48 : 0.44,
-          ease: isHovered ? "power3.out" : "power2.out",
-          overwrite: "auto",
-        });
-      }
-
-      if (imgEl) {
-        gsap.to(imgEl, {
-          scale: isHovered ? 1.08 : 1,
-          y: isHovered ? -4 : 0,
-          duration: isHovered ? 0.65 : 0.5,
-          ease: isHovered ? "power3.out" : "power2.out",
-          overwrite: "auto",
-        });
-      }
+      // Act I: Anticipation recess + Vermilion scan-rule ignition
+      tl.to(
+        prismEl,
+        {
+          scale: 0.945,
+          duration: 0.18,
+          ease: "power2.out",
+        },
+        0
+      );
 
       if (seamEl) {
+        tl.to(
+          seamEl,
+          {
+            scaleX: 1,
+            duration: 0.34,
+            ease: "power2.inOut",
+          },
+          0
+        );
+      }
+
+      // Act II: Weighted cinema-grade 180deg 3D prism flip
+      tl.to(
+        prismEl,
+        {
+          ...(cfg.axis === "y" ? { rotationY: 180 } : { rotationX: -180 }),
+          duration: 0.82,
+          ease: "power3.inOut",
+        },
+        0.12
+      );
+
+      // Act III: Tactile settle back to 1.00 + scan-rule release
+      tl.to(
+        prismEl,
+        {
+          scale: 1,
+          duration: 0.24,
+          ease: "power2.out",
+        },
+        0.78
+      );
+
+      if (seamEl) {
+        tl.to(
+          seamEl,
+          {
+            scaleX: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          },
+          0.76
+        );
+      }
+    });
+  }, []);
+
+  // Random staggered 3D flip scheduler (picks only from enclaves with standby items)
+  React.useEffect(() => {
+    if (leftStandbyCount === 0 && rightStandbyCount === 0) return;
+
+    let timerId: number | null = null;
+
+    const getEligibleSlots = () => {
+      const poolIndices: number[] = [];
+      if (leftStandbyRef.current.length > 0) poolIndices.push(0, 1, 2);
+      if (rightStandbyRef.current.length > 0) poolIndices.push(3, 4, 5);
+
+      return poolIndices.filter(
+        (idx) =>
+          idx !== hoveredSlotRef.current &&
+          idx !== lastFlippedSlotRef.current &&
+          !flippingSlotsRef.current.has(idx)
+      );
+    };
+
+    const scheduleNext = () => {
+      const delay = 2200 + Math.floor(Math.random() * 1100);
+      timerId = window.setTimeout(() => {
+        if (isVisibleRef.current && !document.hidden) {
+          const candidates = getEligibleSlots();
+          if (candidates.length > 0) {
+            const chosen =
+              candidates[Math.floor(Math.random() * candidates.length)];
+            triggerSlotFlip(chosen);
+          }
+        }
+        scheduleNext();
+      }, delay);
+    };
+
+    // Initial gentle kickoff after 1.6s
+    timerId = window.setTimeout(() => {
+      if (isVisibleRef.current && !document.hidden) {
+        const candidates = getEligibleSlots();
+        if (candidates.length > 0) {
+          triggerSlotFlip(
+            candidates[Math.floor(Math.random() * candidates.length)]
+          );
+        }
+      }
+      scheduleNext();
+    }, 1600);
+
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [leftStandbyCount, rightStandbyCount, triggerSlotFlip]);
+
+  // Smooth rotating bold slogans in the open center stage
+  React.useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (!isVisibleRef.current || document.hidden) return;
+      setSloganIdx((prev) => (prev + 1) % SLOGANS.length);
+    }, 6200);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  // Masked vertical curtain rise whenever slogan changes
+  React.useEffect(() => {
+    const upperLines =
+      sloganUpperRef.current?.querySelectorAll("[data-slogan-line]") ?? [];
+    const lowerLines =
+      sloganLowerRef.current?.querySelectorAll("[data-slogan-line]") ?? [];
+    const allLines = [...Array.from(upperLines), ...Array.from(lowerLines)];
+    if (allLines.length === 0) return;
+
+    gsap.fromTo(
+      allLines,
+      { yPercent: 105, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.07,
+        ease: "power3.out",
+        overwrite: "auto",
+      }
+    );
+  }, [sloganIdx]);
+
+  // Desktop hover elevation on non-flipping slots
+  React.useEffect(() => {
+    SLOT_CONFIGS.forEach((cfg) => {
+      const stageEl = stageRefs.current[cfg.id];
+      const seamEl = seamRefs.current[cfg.id];
+      const isHovered = hoveredSlot === cfg.id;
+
+      if (stageEl) {
+        gsap.to(stageEl, {
+          y: isHovered ? -5 : 0,
+          zIndex: isHovered ? 30 : 1,
+          duration: 0.36,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
+
+      if (seamEl && !flippingSlotsRef.current.has(cfg.id)) {
         gsap.to(seamEl, {
           scaleX: isHovered ? 1 : 0,
-          duration: isHovered ? 0.42 : 0.35,
+          duration: 0.35,
           ease: "power2.inOut",
           overwrite: "auto",
         });
       }
-
-      if (idxEl) {
-        gsap.to(idxEl, {
-          x: isHovered ? 5 : 0,
-          duration: 0.38,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-      }
-
-      if (titleEl) {
-        gsap.to(titleEl, {
-          y: isHovered ? -3 : 0,
-          duration: 0.38,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-      }
-
-      if (actionEl) {
-        gsap.to(actionEl, {
-          x: isHovered ? 0 : -6,
-          opacity: isHovered ? 1 : 0,
-          duration: isHovered ? 0.42 : 0.28,
-          ease: isHovered ? "power3.out" : "power2.in",
-          overwrite: "auto",
-        });
-      }
-
-      if (fumeEl) {
-        gsap.to(fumeEl, {
-          opacity: isHovered ? 1 : 0,
-          scale: isHovered ? 1 : 0.92,
-          duration: isHovered ? 0.52 : 0.38,
-          ease: isHovered ? "sine.out" : "sine.inOut",
-          overwrite: "auto",
-        });
-      }
     });
-  }, [hoveredSlug, filteredProjects]);
+  }, [hoveredSlot]);
 
-  const gridClass = getDesktopGridClass(filteredProjects.length);
+  const activeSlogan = SLOGANS[sloganIdx];
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
-      aria-label="Selected Works Gallery Wall"
-      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] h-auto lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 lg:pt-20 pb-8 lg:pb-5 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
+      aria-label="Selected Works 3D Exhibition Stage"
+      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
     >
-      <div className="w-full max-w-7xl mx-auto flex-1 min-h-0 flex flex-col justify-between gap-4">
-        {/* Compact Single-Row Top Datum Header & Category Filters */}
-        <div className="border-b border-[rgba(244,243,239,0.14)] pb-3 flex flex-col lg:flex-row lg:items-end justify-between gap-3 shrink-0">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-              03 / SELECTED WORKS
-            </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(1.65rem,2.8vw,2.35rem)] text-[#F4F3EF]">
-              Selected Systems.
-            </h2>
-          </div>
-
-          <div className="flex items-center justify-between lg:justify-end gap-4 min-w-0">
-            <div className="flex items-center gap-4 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1 pb-0.5">
-              {CATEGORIES.map((cat) => {
-                const count =
-                  cat === "All"
-                    ? CASE_STUDIES.length
-                    : CASE_STUDIES.filter((p) => p.category === cat).length;
-                const isSelected = activeCategory === cat;
-
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat)}
-                    className={`min-h-[40px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] pb-1 border-b-2 transition-colors rounded-none cursor-pointer shrink-0 ${
-                      isSelected
-                        ? "border-[#E63216] text-[#F4F3EF]"
-                        : "border-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
-                    }`}
-                  >
-                    {cat} ({count})
-                  </button>
-                );
-              })}
+      <div className="w-full max-w-[1320px] mx-auto">
+        {/* =====================================================================
+            INTERLOCKING 6-SLOT LANDSCAPE 3D PRISM EXHIBITION + SLOGAN STAGE
+            Desktop (lg): 5 cols (narrowed center col 3) x 2 landscape rows
+              - Left L-Enclave:  (c1,r1), (c1,r2), (c2,r2)
+              - Right L-Enclave: (c4,r1), (c5,r1), (c5,r2)
+              - Open Slogans:    Upper (c2..3, r1) & Lower (c3..4, r2)
+            ===================================================================== */}
+        <div
+          onMouseLeave={() => {
+            if (canHoverPointer()) setHoveredSlot(null);
+          }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.15fr_1.15fr_0.4fr_1.15fr_1.15fr] lg:grid-rows-2 gap-3.5"
+        >
+          {/* UPPER OPEN SLOGAN CHAMBER (Desktop: Cols 2–3, Row 1 | Mobile: Full-Width Banner) */}
+          <div
+            ref={sloganUpperRef}
+            className="sm:col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-1 flex flex-col justify-between p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.1)] bg-[#0A0A0B] rounded-none"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
+                {activeSlogan.eyebrow}
+              </span>
+              <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                6 LIVE · 4 ROTATING
+              </span>
             </div>
 
-            <Link
-              href="/projects"
-              className="hidden sm:inline-block shrink-0 pl-4 border-l border-[rgba(244,243,239,0.14)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none"
-            >
-              Archive ({CASE_STUDIES.length}) →
-            </Link>
-          </div>
-        </div>
+            <div className="my-auto py-3 lg:py-0">
+              <div className="overflow-hidden">
+                <p
+                  data-slogan-line
+                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#FFFFFF]"
+                >
+                  {activeSlogan.upperLine1}
+                </p>
+              </div>
+              <div className="overflow-hidden">
+                <p
+                  data-slogan-line
+                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#E63216]"
+                >
+                  {activeSlogan.upperAccent}
+                </p>
+              </div>
+            </div>
 
-        {/* Single-Viewport Architectural Gallery Wall (5x2 Desktop / 1-2 Col Mobile) */}
-        <div
-          ref={wallRef}
-          onMouseLeave={() => {
-            if (canHoverPointer()) setHoveredSlug(null);
-          }}
-          className={`flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 ${gridClass} gap-3 lg:py-1`}
-        >
-          {filteredProjects.map((project, idx) => {
-            const isRedFrame = idx % 2 === 0;
-            const isHovered = hoveredSlug === project.slug;
-            const fallbackPath =
-              project.evidence.previewImage ??
-              PREVIEW_FALLBACKS[project.slug] ??
-              `/assets/project/previews/${project.slug}.png`;
-            const previewImage = imageErrors[project.slug]
-              ? "/assets/project/previews/aperture.png"
-              : fallbackPath;
+            <div className="h-px w-full bg-[rgba(244,243,239,0.14)]" />
+          </div>
+
+          {/* LOWER OPEN SLOGAN CHAMBER (Desktop: Cols 3–4, Row 2) */}
+          <div
+            ref={sloganLowerRef}
+            className="hidden lg:flex lg:col-start-3 lg:col-span-2 lg:row-start-2 flex-col justify-between px-6 py-5 border border-[rgba(244,243,239,0.1)] bg-[#0A0A0B] rounded-none"
+          >
+            <div className="h-px w-12 bg-[#E63216]" />
+
+            <div className="my-auto">
+              <div className="overflow-hidden">
+                <p
+                  data-slogan-line
+                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
+                >
+                  {activeSlogan.lowerLine1}
+                </p>
+              </div>
+              <div className="overflow-hidden">
+                <p
+                  data-slogan-line
+                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
+                >
+                  {activeSlogan.lowerLine2}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-end justify-between gap-4 pt-2 border-t border-[rgba(244,243,239,0.14)]">
+              <p className="font-sans text-[13px] leading-[1.45] text-[#FFFFFF] max-w-[30ch]">
+                {activeSlogan.caption}
+              </p>
+              <Link
+                href="/projects"
+                className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] hover:text-[#FFFFFF] transition-colors"
+              >
+                <span>ALL 10</span>
+                <DirectionalArrow direction="right" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 6 INTERLOCKING LANDSCAPE 3D PRISM-FLIP PROJECT SLOTS */}
+          {slots.map((slot, slotIdx) => {
+            const cfg = SLOT_CONFIGS[slotIdx];
+            if (!cfg || !slot) return null;
+
+            const isHovered = hoveredSlot === slotIdx;
+            const frontGlobalIndex =
+              CASE_STUDIES.findIndex((c) => c.slug === slot.front.slug) + 1;
+            const backGlobalIndex = slot.back
+              ? CASE_STUDIES.findIndex((c) => c.slug === slot.back?.slug) + 1
+              : 0;
 
             return (
               <div
-                key={project.slug}
-                data-velocity-frame={idx % 2 === 0 ? "1" : "-1"}
-                className="h-full min-h-0"
+                key={cfg.id}
+                ref={(el) => {
+                  stageRefs.current[slotIdx] = el;
+                }}
+                data-velocity-frame={slotIdx % 2 === 0 ? "1" : "-1"}
+                onMouseEnter={() => {
+                  if (canHoverPointer()) setHoveredSlot(slotIdx);
+                }}
+                className={`${cfg.gridClass} relative w-full aspect-[4/3]`}
+                style={{ perspective: "1200px" }}
               >
-                <article
+                {/* 3D Rotating Prism Container */}
+                <div
                   ref={(el) => {
-                    cardRefs.current[project.slug] = el;
+                    prismRefs.current[slotIdx] = el;
                   }}
-                  onMouseEnter={() => {
-                    if (canHoverPointer()) setHoveredSlug(project.slug);
-                  }}
-                  className={`relative h-full min-h-0 bg-[#121316] border transition-colors duration-300 rounded-none ${
-                    isHovered
-                      ? "border-[#E63216]"
-                      : isRedFrame
-                      ? "border-[rgba(230,50,22,0.48)]"
-                      : "border-[rgba(244,243,239,0.18)]"
-                  }`}
+                  className="relative w-full h-full will-change-transform"
+                  style={{ transformStyle: "preserve-3d" }}
                 >
-                {/* Layer 1: GSAP 2px Vermilion Top Scan-Rule */}
-                <span
-                  ref={(el) => {
-                    seamRefs.current[project.slug] = el;
-                  }}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-20"
-                />
+                  {/* Top 2px Vermilion Scan-Rule (Pulses on 3D Flip & Hover) */}
+                  <span
+                    ref={(el) => {
+                      seamRefs.current[slotIdx] = el;
+                    }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-30"
+                  />
 
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="flex flex-col h-full min-h-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E63216]"
-                >
-                  {/* Layer 2: Unobstructed Image Aperture with GSAP Counter-Parallax */}
-                  <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.12)]">
-                    <div
-                      ref={(el) => {
-                        imgRefs.current[project.slug] = el;
-                      }}
-                      className="relative w-full h-full"
-                    >
-                      <Image
-                        src={previewImage}
-                        alt={`${project.title} Preview`}
-                        fill
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 20vw"
-                        className="object-cover object-top"
-                        onError={() =>
-                          setImageErrors((prev) => ({
-                            ...prev,
-                            [project.slug]: true,
-                          }))
-                        }
-                      />
-                    </div>
-                  </div>
-
-                  {/* Layer 3: Compact Architectural Spec Footer + Grounded Fume */}
-                  <div className="relative bg-[#0A0A0B] px-3.5 py-2.5 sm:py-3 shrink-0 overflow-hidden">
-                    {/* Layer 4: Grounded Bottom-Right Vermilion Corner Fume */}
-                    <div
-                      ref={(el) => {
-                        fumeRefs.current[project.slug] = el;
-                      }}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 select-none z-0"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse 170px 75px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.18) 40%, rgba(230, 50, 22, 0.04) 68%, transparent 82%)",
-                      }}
+                  {/* FRONT FACE (Current Project) */}
+                  <article
+                    className={`absolute inset-0 border transition-colors duration-300 rounded-none overflow-hidden ${
+                      isHovered
+                        ? "border-[#E63216]"
+                        : cfg.isRedFrame
+                        ? "border-[rgba(230,50,22,0.5)]"
+                        : "border-[rgba(244,243,239,0.18)]"
+                    }`}
+                    style={{ backfaceVisibility: "hidden" }}
+                  >
+                    <ProjectCardFace
+                      project={slot.front}
+                      indexLabel={String(frontGlobalIndex).padStart(2, "0")}
+                      imageErrors={imageErrors}
+                      onImageError={markImageError}
                     />
+                  </article>
 
-                    <div className="relative z-10 flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        <span
-                          ref={(el) => {
-                            idxRefs.current[project.slug] = el;
-                          }}
-                          className={`block font-mono text-[11px] font-medium uppercase tracking-[0.08em] truncate ${
-                            isRedFrame ? "text-[#E63216]" : "text-[#FFFFFF]"
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, "0")} //{" "}
-                          {project.category}
-                        </span>
-                        <h3
-                          ref={(el) => {
-                            titleRefs.current[project.slug] = el;
-                          }}
-                          className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] text-sm xl:text-[15px] text-[#F4F3EF] truncate mt-0.5"
-                        >
-                          {project.title}
-                        </h3>
-                      </div>
-
-                      <span
-                        ref={(el) => {
-                          actionRefs.current[project.slug] = el;
-                        }}
-                        className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] shrink-0"
-                      >
-                        ↗
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-                </article>
+                  {/* BACK FACE (Incoming Project Pre-Mounted at 180deg for Zero-Flash 3D Flip) */}
+                  {slot.back && (
+                    <article
+                      className={`absolute inset-0 border rounded-none overflow-hidden ${
+                        cfg.isRedFrame
+                          ? "border-[rgba(230,50,22,0.5)]"
+                          : "border-[rgba(244,243,239,0.18)]"
+                      }`}
+                      style={{
+                        backfaceVisibility: "hidden",
+                        transform:
+                          cfg.axis === "y"
+                            ? "rotateY(180deg)"
+                            : "rotateX(180deg)",
+                      }}
+                    >
+                      <ProjectCardFace
+                        project={slot.back}
+                        indexLabel={String(backGlobalIndex).padStart(2, "0")}
+                        imageErrors={imageErrors}
+                        onImageError={markImageError}
+                      />
+                    </article>
+                  )}
+                </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom Live Inspection Datum Bar */}
-        <div className="border-t border-[rgba(244,243,239,0.14)] pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 min-h-[34px]">
-          {activeProject ? (
-            <>
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] shrink-0">
-                  {activeProject.title}
-                </span>
-                <p className="font-sans text-xs text-[#FFFFFF] truncate">
-                  {activeProject.tagline}
-                </p>
-              </div>
-              <div className="flex items-center gap-4 shrink-0">
-                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF]">
-                  {activeProject.techStack.slice(0, 4).join(" · ")}
-                </span>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
-                  {activeProject.year}
-                </span>
-              </div>
-            </>
-          ) : (
-            <>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-                <span className="lg:hidden">
-                  EXHIBITION WALL // {filteredProjects.length} SYSTEMS — TAP ANY
-                  FRAME TO INSPECT
-                </span>
-                <span className="hidden lg:inline">
-                  EXHIBITION WALL // {filteredProjects.length} SYSTEMS — HOVER
-                  ANY FRAME TO ELEVATE &amp; INSPECT
-                </span>
-              </span>
-              <Link
-                href="/projects"
-                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start px-4 py-2 sm:p-0 border border-[rgba(244,243,239,0.18)] sm:border-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] hover:border-[#E63216] transition-colors rounded-none"
-              >
-                Full Case Archive ({CASE_STUDIES.length}) →
-              </Link>
-            </>
-          )}
         </div>
       </div>
     </section>

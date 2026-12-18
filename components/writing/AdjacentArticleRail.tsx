@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import type { Article } from "@/lib/articles";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 interface AdjacentArticleRailProps {
   prev?: Article | null;
@@ -145,9 +146,10 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
                   ref={(el) => {
                     labelRefs.current.prev = el;
                   }}
-                  className="inline-block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors mb-3"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors mb-3"
                 >
-                  ← PREVIOUS ESSAY
+                  <DirectionalArrow direction="left" />
+                  <span>PREVIOUS ESSAY</span>
                 </span>
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
@@ -204,9 +206,10 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
                   ref={(el) => {
                     labelRefs.current.next = el;
                   }}
-                  className="inline-block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors mb-3"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors mb-3"
                 >
-                  NEXT ESSAY →
+                  <span>NEXT ESSAY</span>
+                  <DirectionalArrow direction="right" />
                 </span>
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
@@ -239,15 +242,6 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
             }}
           />
 
-          {/* Pure-CSS Top-Right Registration Crosshair */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10 opacity-35"
-          >
-            <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-            <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-          </div>
-
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-1">
               <span
@@ -271,9 +265,10 @@ export function AdjacentArticleRail({ prev, next }: AdjacentArticleRailProps) {
 
           <Link
             href="/#contact"
-            className="relative z-10 w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors shrink-0 text-center whitespace-nowrap"
+            className="relative z-10 w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors shrink-0 text-center whitespace-nowrap"
           >
-            DISCUSS THIS TOPIC →
+            <span>DISCUSS THIS TOPIC</span>
+            <DirectionalArrow direction="right" />
           </Link>
         </div>
       </footer>

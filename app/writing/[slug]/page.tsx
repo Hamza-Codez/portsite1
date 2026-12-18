@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import {
   articles,
   getArticleBySlug,
@@ -101,9 +102,10 @@ export default async function ArticlePage({
             <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
               <Link
                 href="/writing"
-                className="min-h-[36px] inline-flex items-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
+                className="min-h-[36px] inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
               >
-                ← ARCHIVE // WRITING
+                <DirectionalArrow direction="left" />
+                <span>ARCHIVE · WRITING</span>
               </Link>
               <div className="flex items-center gap-2">
                 <span
@@ -157,15 +159,6 @@ export default async function ArticlePage({
                     "radial-gradient(ellipse 260px 110px at 100% 100%, rgba(230, 50, 22, 0.45) 0%, rgba(230, 50, 22, 0.16) 40%, transparent 78%)",
                 }}
               />
-
-              {/* Pure-CSS Top-Right Registration Crosshair */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 w-3 h-3 select-none z-10 opacity-35"
-              >
-                <span className="absolute top-1/2 left-0 w-full h-px bg-[#FFFFFF] -translate-y-1/2" />
-                <span className="absolute left-1/2 top-0 h-full w-px bg-[#FFFFFF] -translate-x-1/2" />
-              </div>
 
               <div className="relative z-10">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] mb-3 pb-2 border-b border-[rgba(244,243,239,0.14)]">

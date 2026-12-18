@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { canHoverPointer } from "@/lib/useMediaQuery";
+import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 interface DisciplineRow {
   index: "01" | "02" | "03" | "04";
@@ -325,7 +326,7 @@ export function Capabilities() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div>
             <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
-              04 / CAPABILITIES
+              04 · CAPABILITIES
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
               Core Systems &amp; Stack.
@@ -433,9 +434,10 @@ export function Capabilities() {
 
                     <Link
                       href={item.href}
-                      className="min-h-[44px] inline-flex items-center font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
                     >
-                      {item.proofLabel} →
+                      <span>{item.proofLabel}</span>
+                      <DirectionalArrow direction="right" />
                     </Link>
                   </div>
                 </div>
@@ -483,7 +485,7 @@ export function Capabilities() {
                           data-spec-label
                           className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]"
                         >
-                          01 // ARCHITECTURE FOCUS
+                          01 · ARCHITECTURE FOCUS
                         </span>
                         <p
                           data-spec-prose
@@ -504,7 +506,7 @@ export function Capabilities() {
                           data-spec-label
                           className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]"
                         >
-                          02 // VERIFICATION STANDARD
+                          02 · VERIFICATION STANDARD
                         </span>
                         <p
                           data-spec-prose
@@ -526,7 +528,7 @@ export function Capabilities() {
                             data-spec-label
                             className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]"
                           >
-                            03 // PRIMARY PROOF
+                            03 · PRIMARY PROOF
                           </span>
                           <p
                             data-spec-proof-title
@@ -543,7 +545,7 @@ export function Capabilities() {
                             className="inline-flex items-center gap-2 px-4 py-2 border border-[#F4F3EF] text-[#F4F3EF] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
                           >
                             <span>Inspect Case</span>
-                            <span aria-hidden="true">↗</span>
+                            <DirectionalArrow direction="up-right" />
                           </Link>
                         </div>
                       </div>

@@ -15,7 +15,7 @@ export function EngagementStandards() {
         {/* Perimeter Coordinate */}
         <div className="flex items-center justify-between border-b border-[rgba(10,10,11,0.14)] pb-3 mb-10 sm:mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-            05 / STANDARDS
+            05 · STANDARDS
           </span>
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
             INSTITUTIONAL HYGIENE &amp; SLA PROTOCOLS
@@ -43,7 +43,7 @@ export function EngagementStandards() {
               <div>
                 <div className="flex items-center justify-between mb-4 border-b border-[rgba(10,10,11,0.14)] pb-2">
                   <span className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E63216]">
-                    0{i + 1} // PROTOCOL
+                    0{i + 1} · PROTOCOL
                   </span>
                   <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
                     {protocol.sla}
@@ -61,7 +61,7 @@ export function EngagementStandards() {
 
                     <div className="border-t border-[rgba(10,10,11,0.14)] pt-3">
                       <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-                        PLEDGE // {protocol.pledge}
+                        PLEDGE · {protocol.pledge}
                       </p>
                     </div>
                   </div>
