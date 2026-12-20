@@ -163,14 +163,14 @@ export function Education() {
   return (
     <div ref={rootRef} id="education" className="w-full scroll-mt-20">
       {/* SECTION A: ACADEMIC DEGREE & 9 COURSEWORK DISCIPLINES */}
-      <section className="w-full bg-[#0A0A0B] text-[#F4F3EF] py-16 sm:py-24 border-b border-[rgba(244,243,239,0.14)] rounded-none">
+      <section className="w-full bg-[#0A0A0B] text-[#FFFFFF] py-16 sm:py-24 border-b border-[rgba(244,243,239,0.14)] rounded-none">
         <Container className="max-w-7xl">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div>
               <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
                 02 · ACADEMIC FOUNDATION
               </span>
-              <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#F4F3EF]">
+              <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#FFFFFF]">
                 Computer Science &amp; Core Disciplines.
               </h2>
             </div>
@@ -188,7 +188,7 @@ export function Education() {
                 <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mb-2">
                   DEGREE CANDIDACY
                 </span>
-                <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-[#F4F3EF]">
+                <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-[#FFFFFF]">
                   B.S. Computer Science
                 </h3>
                 <p className="mt-3 font-sans text-sm sm:text-[15px] leading-[1.55] text-[#FFFFFF] max-w-[38ch]">
@@ -198,7 +198,7 @@ export function Education() {
 
               <div className="pt-6 border-t border-[rgba(244,243,239,0.14)] flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="font-sans text-sm font-semibold text-[#F4F3EF]">
+                  <p className="font-sans text-sm font-semibold text-[#FFFFFF]">
                     {education[0].institution}
                   </p>
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mt-1">
@@ -286,7 +286,7 @@ export function Education() {
       </section>
 
       {/* SECTION B: FORMATIVE CHRONOLOGY TABLE (REFERENCE 3 AXIS) */}
-      <section className="w-full bg-[#121316] text-[#F4F3EF] py-16 sm:py-24 border-b border-[rgba(244,243,239,0.14)] rounded-none">
+      <section className="w-full bg-[#121316] text-[#FFFFFF] py-16 sm:py-24 border-b border-[rgba(244,243,239,0.14)] rounded-none">
         <Container className="max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="hidden lg:block lg:col-span-2 lg:pt-2">
@@ -300,7 +300,7 @@ export function Education() {
                 <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
                   FORMATIVE MILESTONES
                 </span>
-                <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2rem,4.5vw,3.75rem)] text-[#F4F3EF]">
+                <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2rem,4.5vw,3.75rem)] text-[#FFFFFF]">
                   2017 — 2026 Trajectory.
                 </h2>
               </div>

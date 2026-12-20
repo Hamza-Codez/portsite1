@@ -6,12 +6,14 @@ import Link from "next/link";
 import gsap from "gsap";
 import { canHoverPointer } from "@/lib/useMediaQuery";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { CornerScalePattern } from "@/components/sections/CornerScalePattern";
 import {
   CASE_STUDIES,
   type ProjectCaseStudy,
 } from "@/lib/case-studies";
 
 const PREVIEW_FALLBACKS: Record<string, string> = {
+  stockease: "/assets/project/previews/stockease.webp",
   "farm-uaf": "/assets/project/previews/farm-uaf.webp",
   essentify: "/assets/project/previews/essentify.webp",
   "climate-tracker": "/assets/project/previews/climate-tracker.webp",
@@ -28,16 +30,18 @@ interface SlotConfig {
   isRedFrame: boolean;
 }
 
-// Exact 6 Perimeter Enclave Slots matching the two interlocking L-brackets
+// Exact 6 Perimeter Enclave Slots matching the two interlocking L-brackets:
+// - Mobile (< lg): Vertical 2x4 interlocking L-brackets around 2 diagonal center slogan chambers
+// - Desktop (lg+): Horizontal 5x2 interlocking L-brackets around 2 stepped center slogan chambers
 const SLOT_CONFIGS: readonly SlotConfig[] = [
-  // Left L-Bracket: Col 1 Row 1, Col 1 Row 2, Col 2 Row 2
-  { id: 0, gridClass: "lg:col-start-1 lg:row-start-1", axis: "y", isRedFrame: true },
-  { id: 1, gridClass: "lg:col-start-1 lg:row-start-2", axis: "x", isRedFrame: false },
-  { id: 2, gridClass: "lg:col-start-2 lg:row-start-2", axis: "y", isRedFrame: true },
-  // Right Inverted-L Bracket: Col 4 Row 1, Col 5 Row 1, Col 5 Row 2
-  { id: 3, gridClass: "lg:col-start-4 lg:row-start-1", axis: "x", isRedFrame: false },
-  { id: 4, gridClass: "lg:col-start-5 lg:row-start-1", axis: "y", isRedFrame: true },
-  { id: 5, gridClass: "lg:col-start-5 lg:row-start-2", axis: "x", isRedFrame: false },
+  // Pool A (Left/Top L-Enclave): Mobile (c1,r1), (c2,r1), (c1,r2) | Desktop (c1,r1), (c1,r2), (c2,r2)
+  { id: 0, gridClass: "col-start-1 row-start-1 lg:col-start-1 lg:row-start-1", axis: "y", isRedFrame: true },
+  { id: 1, gridClass: "col-start-2 row-start-1 lg:col-start-1 lg:row-start-2", axis: "x", isRedFrame: false },
+  { id: 2, gridClass: "col-start-1 row-start-2 lg:col-start-2 lg:row-start-2", axis: "y", isRedFrame: true },
+  // Pool B (Right/Bottom L-Enclave): Mobile (c2,r3), (c1,r4), (c2,r4) | Desktop (c4,r1), (c5,r1), (c5,r2)
+  { id: 3, gridClass: "col-start-2 row-start-3 lg:col-start-4 lg:row-start-1", axis: "x", isRedFrame: false },
+  { id: 4, gridClass: "col-start-1 row-start-4 lg:col-start-5 lg:row-start-1", axis: "y", isRedFrame: true },
+  { id: 5, gridClass: "col-start-2 row-start-4 lg:col-start-5 lg:row-start-2", axis: "x", isRedFrame: false },
 ] as const;
 
 const SLOGANS = [
@@ -116,17 +120,17 @@ function ProjectCardFace({
 
       {/* Compact Footer Coordinate + Title + Flush Corner Arrow Box */}
       <div className="flex items-stretch justify-between shrink-0 bg-[#121316]">
-        <div className="min-w-0 flex-1 px-3 py-2.5 flex flex-col justify-center">
-          <span className="block font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] truncate">
+        <div className="min-w-0 flex-1 px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col justify-center">
+          <span className="block font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#E63216] truncate">
             {indexLabel} · {project.category}
           </span>
-          <h3 className="mt-0.5 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.1] text-[13px] xl:text-[14px] text-[#FFFFFF] truncate">
+          <h3 className="mt-0.5 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.1] text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFFFF] truncate">
             {project.title}
           </h3>
         </div>
         <span
           aria-hidden="true"
-          className="w-12 xl:w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
+          className="w-9 sm:w-12 xl:w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
         >
           <svg
             viewBox="0 0 24 24"
@@ -135,7 +139,7 @@ function ProjectCardFace({
             strokeWidth={3}
             strokeLinecap="square"
             strokeLinejoin="miter"
-            className="w-7 h-7 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           >
             <path d="M5 19L19 5" />
             <path d="M7 5H19V17" />
@@ -475,100 +479,186 @@ export function Projects() {
 
   const activeSlogan = SLOGANS[sloganIdx];
 
+  // Tactile 3D perspective plaque tilt on desktop hover for the two center slogan cards
+  const handleSloganTilt = React.useCallback(
+    (
+      el: HTMLDivElement | null,
+      e: React.MouseEvent<HTMLDivElement, MouseEvent>
+    ) => {
+      if (!el || !canHoverPointer()) return;
+      const rect = el.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(el, {
+        rotateY: relX * 8,
+        rotateX: -relY * 8,
+        y: -3,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    },
+    []
+  );
+
+  const resetSloganTilt = React.useCallback((el: HTMLDivElement | null) => {
+    if (!el || !canHoverPointer()) return;
+    gsap.to(el, {
+      rotateY: 0,
+      rotateX: 0,
+      y: 0,
+      duration: 0.55,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       id="projects"
       aria-label="Selected Works 3D Exhibition Stage"
-      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
+      className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] border-b border-[rgba(244,243,239,0.14)] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
     >
       <div className="w-full max-w-[1320px] mx-auto">
         {/* =====================================================================
-            INTERLOCKING 6-SLOT LANDSCAPE 3D PRISM EXHIBITION + SLOGAN STAGE
-            Desktop (lg): 5 cols (narrowed center col 3) x 2 landscape rows
-              - Left L-Enclave:  (c1,r1), (c1,r2), (c2,r2)
-              - Right L-Enclave: (c4,r1), (c5,r1), (c5,r2)
-              - Open Slogans:    Upper (c2..3, r1) & Lower (c3..4, r2)
+            INTERLOCKING 6-SLOT 3D PRISM EXHIBITION + SLOGAN STAGE
+            Mobile (< lg): Vertical 2 cols x 4 rows interlocking L-brackets
+              - Top L-Enclave:    (c1,r1), (c2,r1), (c1,r2)
+              - Open Slogans:     Upper (c2,r2) & Lower (c1,r3)
+              - Bottom L-Enclave: (c2,r3), (c1,r4), (c2,r4)
+            Desktop (lg+): Horizontal 5 cols (narrowed col 3) x 2 landscape rows
+              - Left L-Enclave:   (c1,r1), (c1,r2), (c2,r2)
+              - Right L-Enclave:  (c4,r1), (c5,r1), (c5,r2)
+              - Open Slogans:     Upper (c2..3, r1) & Lower (c3..4, r2)
             ===================================================================== */}
         <div
           onMouseLeave={() => {
             if (canHoverPointer()) setHoveredSlot(null);
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.15fr_1.15fr_0.4fr_1.15fr_1.15fr] lg:grid-rows-2 gap-3.5"
+          className="grid grid-cols-2 grid-rows-4 lg:grid-cols-[1.15fr_1.15fr_0.4fr_1.15fr_1.15fr] lg:grid-rows-2 gap-2.5 sm:gap-3.5"
         >
-          {/* UPPER OPEN SLOGAN CHAMBER (Desktop: Cols 2–3, Row 1 | Mobile: Full-Width Banner) */}
+          {/* UPPER OPEN SLOGAN CHAMBER (Mobile: Col 2 Row 2 | Desktop: Cols 2–3, Row 1) */}
           <div
-            ref={sloganUpperRef}
-            className="sm:col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-1 flex flex-col justify-between p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.1)] bg-[#0A0A0B] rounded-none"
+            className="col-start-2 row-start-2 lg:col-start-2 lg:col-span-2 lg:row-start-1"
+            style={{ perspective: "950px" }}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                {activeSlogan.eyebrow}
-              </span>
-              <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-                6 LIVE · 4 ROTATING
-              </span>
-            </div>
+            <div
+              ref={sloganUpperRef}
+              onMouseMove={(e) => handleSloganTilt(sloganUpperRef.current, e)}
+              onMouseLeave={() => resetSloganTilt(sloganUpperRef.current)}
+              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden will-change-transform"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              {/* Miniature Molded Dark-Zinc Scale Pattern in Vacant Bottom-Right Corner */}
+              <CornerScalePattern
+                corner="bottom-right"
+                containerRef={sloganUpperRef}
+              />
 
-            <div className="my-auto py-3 lg:py-0">
-              <div className="overflow-hidden">
-                <p
-                  data-slogan-line
-                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#FFFFFF]"
-                >
-                  {activeSlogan.upperLine1}
-                </p>
-              </div>
-              <div className="overflow-hidden">
-                <p
-                  data-slogan-line
-                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#E63216]"
-                >
-                  {activeSlogan.upperAccent}
-                </p>
-              </div>
-            </div>
+              {/* Subtle Grounded Bottom-Right Vermilion Rim Aura */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 select-none"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 180px 100px at 100% 100%, rgba(230, 50, 22, 0.24) 0%, rgba(230, 50, 22, 0.06) 48%, transparent 78%)",
+                }}
+              />
 
-            <div className="h-px w-full bg-[rgba(244,243,239,0.14)]" />
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#E63216] truncate">
+                  {activeSlogan.eyebrow}
+                </span>
+                <span className="hidden lg:inline font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] shrink-0">
+                  6 LIVE · 4 ROTATING
+                </span>
+              </div>
+
+              <div className="relative z-10 my-auto py-1 sm:py-2 lg:py-0">
+                <div className="overflow-hidden">
+                  <p
+                    data-slogan-line
+                    className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.05rem,4.6vw,1.75rem)] lg:text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#FFFFFF]"
+                  >
+                    {activeSlogan.upperLine1}
+                  </p>
+                </div>
+                <div className="overflow-hidden">
+                  <p
+                    data-slogan-line
+                    className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.05rem,4.6vw,1.75rem)] lg:text-[clamp(1.5rem,2.2vw,2.15rem)] text-[#E63216]"
+                  >
+                    {activeSlogan.upperAccent}
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative z-10 h-px w-full bg-[rgba(244,243,239,0.14)]" />
+            </div>
           </div>
 
-          {/* LOWER OPEN SLOGAN CHAMBER (Desktop: Cols 3–4, Row 2) */}
+          {/* LOWER OPEN SLOGAN CHAMBER (Mobile: Col 1 Row 3 | Desktop: Cols 3–4, Row 2) */}
           <div
-            ref={sloganLowerRef}
-            className="hidden lg:flex lg:col-start-3 lg:col-span-2 lg:row-start-2 flex-col justify-between px-6 py-5 border border-[rgba(244,243,239,0.1)] bg-[#0A0A0B] rounded-none"
+            className="col-start-1 row-start-3 lg:col-start-3 lg:col-span-2 lg:row-start-2"
+            style={{ perspective: "950px" }}
           >
-            <div className="h-px w-12 bg-[#E63216]" />
+            <div
+              ref={sloganLowerRef}
+              onMouseMove={(e) => handleSloganTilt(sloganLowerRef.current, e)}
+              onMouseLeave={() => resetSloganTilt(sloganLowerRef.current)}
+              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden will-change-transform"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              {/* Miniature Molded Dark-Zinc Scale Pattern in Vacant Top-Right Corner */}
+              <CornerScalePattern
+                corner="top-right"
+                containerRef={sloganLowerRef}
+              />
 
-            <div className="my-auto">
-              <div className="overflow-hidden">
-                <p
-                  data-slogan-line
-                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
-                >
-                  {activeSlogan.lowerLine1}
-                </p>
-              </div>
-              <div className="overflow-hidden">
-                <p
-                  data-slogan-line
-                  className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
-                >
-                  {activeSlogan.lowerLine2}
-                </p>
-              </div>
-            </div>
+              {/* Subtle Top-Right Vermilion Rim Aura */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 select-none"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 180px 100px at 100% 0%, rgba(230, 50, 22, 0.24) 0%, rgba(230, 50, 22, 0.06) 48%, transparent 78%)",
+                }}
+              />
 
-            <div className="flex items-end justify-between gap-4 pt-2 border-t border-[rgba(244,243,239,0.14)]">
-              <p className="font-sans text-[13px] leading-[1.45] text-[#FFFFFF] max-w-[30ch]">
-                {activeSlogan.caption}
-              </p>
-              <Link
-                href="/projects"
-                className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] hover:text-[#FFFFFF] transition-colors"
-              >
-                <span>ALL 10</span>
-                <DirectionalArrow direction="right" />
-              </Link>
+              <div className="relative z-10 h-px w-8 sm:w-12 bg-[#E63216]" />
+
+              <div className="relative z-10 my-auto py-1 sm:py-2 lg:py-0">
+                <div className="overflow-hidden">
+                  <p
+                    data-slogan-line
+                    className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.05rem,4.6vw,1.75rem)] lg:text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
+                  >
+                    {activeSlogan.lowerLine1}
+                  </p>
+                </div>
+                <div className="overflow-hidden">
+                  <p
+                    data-slogan-line
+                    className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.05rem,4.6vw,1.75rem)] lg:text-[clamp(1.45rem,2.05vw,2rem)] text-[#FFFFFF]"
+                  >
+                    {activeSlogan.lowerLine2}
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative z-10 flex items-end justify-between gap-2 sm:gap-4 pt-2 border-t border-[rgba(244,243,239,0.14)]">
+                <p className="hidden sm:block font-sans text-[12px] lg:text-[13px] leading-[1.45] text-[#FFFFFF] max-w-[30ch]">
+                  {activeSlogan.caption}
+                </p>
+                <Link
+                  href="/projects"
+                  className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#E63216] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <span>ALL 10</span>
+                  <DirectionalArrow direction="right" />
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -594,7 +684,7 @@ export function Projects() {
                 onMouseEnter={() => {
                   if (canHoverPointer()) setHoveredSlot(slotIdx);
                 }}
-                className={`${cfg.gridClass} relative w-full aspect-[4/3]`}
+                className={`${cfg.gridClass} relative w-full aspect-[5/4] sm:aspect-[4/3]`}
                 style={{ perspective: "1200px" }}
               >
                 {/* 3D Rotating Prism Container */}

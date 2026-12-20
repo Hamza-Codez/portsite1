@@ -162,25 +162,6 @@ export function TransmissionConsole() {
       </a>
 
       <div className="relative z-10">
-        {/* Console Top Header */}
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-4 mb-6">
-          <div className="flex items-center gap-2">
-            {/* 1px Swiss Drafting Reticle Circle + Vermilion Datum Dot */}
-            <span
-              aria-hidden="true"
-              className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[rgba(244,243,239,0.24)] shrink-0"
-            >
-              <span className="w-1 h-1 bg-[#E63216]" />
-            </span>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-              DIRECT INQUIRY
-            </span>
-          </div>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            24H WINDOW
-          </span>
-        </div>
-
         {status === "success" ? (
           <div ref={confirmRef} className="py-6 space-y-6 rounded-none">
             <div
@@ -258,10 +239,10 @@ export function TransmissionConsole() {
               aria-hidden="true"
               className="hidden"
             />
-            {/* 01 / Scope Matrix */}
+            {/* Scope Matrix */}
             <div>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-3">
-                01 · SCOPE
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2.5">
+                SCOPE
               </span>
               <div
                 role="radiogroup"
@@ -297,7 +278,7 @@ export function TransmissionConsole() {
                   htmlFor="inquiry-name"
                   className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
                 >
-                  02 · NAME
+                  NAME
                 </label>
                 <input
                   id="inquiry-name"
@@ -316,7 +297,7 @@ export function TransmissionConsole() {
                   htmlFor="inquiry-email"
                   className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
                 >
-                  03 · EMAIL
+                  EMAIL
                 </label>
                 <input
                   id="inquiry-email"
@@ -337,7 +318,7 @@ export function TransmissionConsole() {
                 htmlFor="inquiry-brief"
                 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2"
               >
-                04 · BRIEF
+                BRIEF
               </label>
               <textarea
                 id="inquiry-brief"
@@ -360,28 +341,18 @@ export function TransmissionConsole() {
               </div>
             ) : null}
 
-            {/* Pure-CSS 1px Segmented Architectural Datum Rule */}
-            <div aria-hidden="true" className="flex items-center gap-1.5 pt-1">
-              <span className="h-px w-8 bg-[#E63216]" />
-              <span className="h-px w-4 bg-[rgba(244,243,239,0.28)]" />
-              <span className="h-px flex-1 bg-[rgba(244,243,239,0.12)]" />
-            </div>
-
             {/* Submit Row */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] break-all">
-                TARGET · {profile.email}
-              </span>
+            <div className="flex justify-end pt-1">
               <button
                 type="submit"
                 disabled={status === "transmitting"}
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[12px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
               >
                 {status === "transmitting" ? (
-                  "PREPARING..."
+                  "SENDING..."
                 ) : (
                   <>
-                    <span>TRANSMIT INQUIRY</span>
+                    <span>SEND INQUIRY</span>
                     <DirectionalArrow direction="right" />
                   </>
                 )}

@@ -19,7 +19,7 @@ export function CodeAuditPavilion({ pavilion }: PavilionProps) {
     <section
       id="consulting"
       aria-label={pavilion.title}
-      className="relative w-full bg-[#F4F3EF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] py-16 sm:py-24 rounded-none overflow-hidden"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] py-16 sm:py-24 rounded-none overflow-hidden"
     >
       <Container className="max-w-7xl relative z-10">
         {/* Perimeter Coordinate */}
@@ -57,11 +57,11 @@ export function CodeAuditPavilion({ pavilion }: PavilionProps) {
 
             {/* Primary ROI Metric Plate in Carbon Black */}
             {bv?.primaryMetric && (
-              <div className="border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#F4F3EF] p-6 rounded-none">
+              <div className="border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#FFFFFF] p-6 rounded-none">
                 <span className="font-mono text-[clamp(2.5rem,5vw,3.5rem)] font-bold tracking-tight text-[#E63216] leading-none block mb-2">
                   {bv.primaryMetric.value}
                 </span>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#F4F3EF] block mb-1">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
                   {bv.primaryMetric.label}
                 </span>
                 <p className="font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
@@ -84,7 +84,7 @@ export function CodeAuditPavilion({ pavilion }: PavilionProps) {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <Link
                 href="/#contact"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0A0A0B] hover:bg-[#121316] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Initiate Audit Scope</span>
                 <DirectionalArrow direction="right" />

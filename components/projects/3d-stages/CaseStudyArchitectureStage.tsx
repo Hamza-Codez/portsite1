@@ -75,12 +75,12 @@ export function CaseStudyArchitectureStage({
   return (
     <div
       ref={containerRef}
-      className="relative mb-14 w-full border border-[rgba(244,243,239,0.14)] bg-[#121316] text-[#F4F3EF] select-none rounded-none"
+      className="relative mb-14 w-full border border-[rgba(244,243,239,0.14)] bg-[#121316] text-[#FFFFFF] select-none rounded-none"
     >
       {/* Control Bar Header */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] px-4 py-3 sm:px-6">
         <div>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             3D TOPOLOGY WORKBENCH
           </span>
           <p className="font-mono text-[11px] text-[#FFFFFF] mt-0.5">
@@ -95,8 +95,8 @@ export function CaseStudyArchitectureStage({
             onClick={() => setIsSimulating(!isSimulating)}
             className={`min-h-[38px] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border rounded-none transition-colors cursor-pointer ${
               isSimulating
-                ? "border-[#E63216] bg-[#E63216] text-[#F4F3EF]"
-                : "border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
+                ? "border-[#E63216] bg-[#E63216] text-[#FFFFFF]"
+                : "border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#FFFFFF]"
             }`}
           >
             {isSimulating ? "FLOW · ACTIVE" : "FLOW · PAUSED"}
@@ -106,7 +106,7 @@ export function CaseStudyArchitectureStage({
           <button
             type="button"
             onClick={handleResetCamera}
-            className="min-h-[38px] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF] hover:border-[rgba(244,243,239,0.3)] rounded-none transition-colors cursor-pointer"
+            className="min-h-[38px] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#FFFFFF] hover:border-[rgba(244,243,239,0.3)] rounded-none transition-colors cursor-pointer"
           >
             RESET
           </button>

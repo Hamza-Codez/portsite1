@@ -207,7 +207,7 @@ export function Connect() {
       ref={sectionRef}
       id="contact"
       aria-label="Contact & Direct Inquiry"
-      className="relative w-full min-h-[100dvh] bg-[#0A0A0B] text-[#F4F3EF] pt-20 sm:pt-24 lg:pt-28 pb-10 flex flex-col justify-between rounded-none"
+      className="relative w-full min-h-[100dvh] bg-[#0A0A0B] text-[#FFFFFF] pt-20 sm:pt-24 lg:pt-28 pb-10 flex flex-col justify-between rounded-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         {/* Top Perimeter Coordinate */}
@@ -215,7 +215,7 @@ export function Connect() {
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             07 · CONTACT
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             AVAILABILITY · OPEN
           </span>
         </div>
@@ -228,28 +228,17 @@ export function Connect() {
           {/* Left / Back Coordinate Plane (#E63216 Vermilion) */}
           <div
             ref={leftPlaneRef}
-            className="lg:col-start-1 lg:col-end-7 lg:row-start-1 bg-[#E63216] text-[#F4F3EF] p-6 sm:p-10 lg:p-12 lg:pr-28 lg:pb-16 z-10 rounded-none"
+            className="lg:col-start-1 lg:col-end-7 lg:row-start-1 bg-[#E63216] text-[#FFFFFF] p-6 sm:p-10 lg:p-12 lg:pr-28 lg:pb-14 z-10 rounded-none"
           >
-            <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.28)] pb-3 mb-8">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
-                DIRECT CHANNELS
-              </span>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-                UTC+5
-              </span>
-            </div>
-
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[clamp(2.25rem,4.5vw,3.75rem)] text-[#F4F3EF] mb-6">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[clamp(2.25rem,4.5vw,3.75rem)] text-[#FFFFFF] mb-4">
               Initiate a Build or Audit.
             </h2>
 
-            <p className="font-sans font-normal text-[15px] leading-[1.55] text-[#F4F3EF] max-w-[36ch] mb-10">
-              Available for full-stack product builds, applied AI pipelines,
-              and frontend architecture audits. Response target is under 24
-              hours.
+            <p className="font-sans font-normal text-[15px] leading-[1.55] text-[#FFFFFF] max-w-[34ch] mb-8">
+              Full-stack builds, applied AI pipelines, and architecture audits.
             </p>
 
-            {/* 4-Row 1px-Divided Coordinate Ledger with GSAP Micro-Shifts */}
+            {/* 4-Row Minimalist Direct Channel Ledger */}
             <dl
               onMouseLeave={() => {
                 if (canHoverPointer()) setHoveredRow(null);
@@ -260,7 +249,7 @@ export function Connect() {
                 onMouseEnter={() => {
                   if (canHoverPointer()) setHoveredRow(0);
                 }}
-                className="relative py-4 pl-3"
+                className="relative py-3.5 pl-3"
               >
                 <span
                   ref={(el) => {
@@ -273,28 +262,28 @@ export function Connect() {
                   ref={(el) => {
                     rowInnerRefs.current[0] = el;
                   }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="flex flex-wrap items-center justify-between gap-3"
                 >
-                  <dt className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-                    <MailMark />
-                    <span>EMAIL</span>
-                  </dt>
-                  <dd className="flex flex-wrap items-center gap-3">
+                  <dt className="sr-only">Email</dt>
+                  <dd className="flex items-center gap-3 min-w-0">
+                    <span className="text-[#0A0A0B] shrink-0">
+                      <MailMark />
+                    </span>
                     <a
                       href={`mailto:${profile.email}`}
                       className="min-h-[36px] inline-flex items-center font-mono text-[12px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors break-all"
                     >
                       {profile.email}
                     </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="min-h-[36px] px-3 py-1.5 bg-[#0A0A0B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
-                    >
-                      {copied ? "COPIED" : "COPY"}
-                    </button>
                   </dd>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="min-h-[34px] px-3 py-1 bg-[#0A0A0B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer shrink-0"
+                  >
+                    {copied ? "COPIED" : "COPY"}
+                  </button>
                 </div>
               </div>
 
@@ -302,7 +291,7 @@ export function Connect() {
                 onMouseEnter={() => {
                   if (canHoverPointer()) setHoveredRow(1);
                 }}
-                className="relative py-4 pl-3"
+                className="relative py-3.5 pl-3"
               >
                 <span
                   ref={(el) => {
@@ -315,20 +304,22 @@ export function Connect() {
                   ref={(el) => {
                     rowInnerRefs.current[1] = el;
                   }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="flex items-center justify-between gap-3"
                 >
-                  <dt className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-                    <WhatsAppMark />
-                    <span>WHATSAPP</span>
-                  </dt>
-                  <dd>
+                  <dt className="sr-only">WhatsApp</dt>
+                  <dd className="w-full">
                     <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
+                      className="w-full min-h-[36px] inline-flex items-center justify-between gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#0A0A0B] transition-colors"
                     >
-                      <span>{profile.phone}</span>
+                      <span className="inline-flex items-center gap-3">
+                        <span className="text-[#0A0A0B] shrink-0">
+                          <WhatsAppMark />
+                        </span>
+                        <span>{profile.phone}</span>
+                      </span>
                       <DirectionalArrow direction="up-right" />
                     </a>
                   </dd>
@@ -339,7 +330,7 @@ export function Connect() {
                 onMouseEnter={() => {
                   if (canHoverPointer()) setHoveredRow(2);
                 }}
-                className="relative py-4 pl-3"
+                className="relative py-3.5 pl-3"
               >
                 <span
                   ref={(el) => {
@@ -352,13 +343,11 @@ export function Connect() {
                   ref={(el) => {
                     rowInnerRefs.current[2] = el;
                   }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="flex items-center gap-3"
                 >
-                  <dt className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
+                  <dt className="sr-only">Location</dt>
+                  <dd className="inline-flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                     <PakistanFlagMark />
-                    <span>LOCATION</span>
-                  </dt>
-                  <dd className="inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                     <span>{profile.location}</span>
                   </dd>
                 </div>
@@ -368,7 +357,7 @@ export function Connect() {
                 onMouseEnter={() => {
                   if (canHoverPointer()) setHoveredRow(3);
                 }}
-                className="relative py-4 pl-3"
+                className="relative py-3.5 pl-3"
               >
                 <span
                   ref={(el) => {
@@ -381,12 +370,10 @@ export function Connect() {
                   ref={(el) => {
                     rowInnerRefs.current[3] = el;
                   }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="flex flex-wrap items-center gap-6"
                 >
-                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
-                    PROFILES
-                  </dt>
-                  <dd className="flex flex-wrap items-center gap-4 sm:gap-6">
+                  <dt className="sr-only">Profiles</dt>
+                  <dd className="flex flex-wrap items-center gap-6">
                     {primarySocials.map((social) => (
                       <a
                         key={social.name}

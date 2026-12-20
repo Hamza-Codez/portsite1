@@ -108,21 +108,21 @@ export function Credentials() {
     <section
       id="credentials"
       aria-label="Certifications & Accreditations"
-      className="relative w-full bg-[#F4F3EF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div>
-            <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
+            <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-[#E63216] mb-2.5">
               06 · CREDENTIALS
             </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
               Audited Accreditations.
             </h2>
           </div>
 
-          <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#0A0A0B] max-w-[38ch]">
+          <p className="font-sans text-[16px] font-medium leading-[1.6] text-[#27272A] max-w-[40ch]">
             Eleven institutional specializations and competitive engineering
             honors verified across AI, systems architecture, and product
             delivery.
@@ -151,12 +151,12 @@ export function Credentials() {
                   className={`w-full min-h-[52px] text-left py-3.5 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
                     isSelected
                       ? "bg-[#0A0A0B] text-[#FFFFFF] border-l-[#E63216]"
-                      : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#EAE9E4]"
+                      : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#F5F5F5]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 sm:contents">
                     <span
-                      className={`sm:col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
+                      className={`sm:col-span-1 font-mono tabular-nums text-[14px] font-bold uppercase tracking-[0.06em] ${
                         isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
                       }`}
                     >
@@ -164,21 +164,21 @@ export function Credentials() {
                     </span>
 
                     <span
-                      className={`sm:hidden font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
-                        isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
+                      className={`sm:hidden font-mono text-[13px] font-semibold uppercase tracking-[0.04em] truncate ${
+                        isSelected ? "text-[#FFFFFF]" : "text-[#3F3F46]"
                       }`}
                     >
                       {shortIssuer} · {c.date}
                     </span>
                   </div>
 
-                  <span className="sm:col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base sm:truncate">
+                  <span className="sm:col-span-7 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.015em] text-[16px] sm:text-[18px] leading-[1.25] sm:truncate">
                     {c.title}
                   </span>
 
                   <span
-                    className={`hidden sm:block sm:col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
-                      isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
+                    className={`hidden sm:block sm:col-span-4 text-right font-mono text-[13px] font-semibold uppercase tracking-[0.04em] truncate ${
+                      isSelected ? "text-[#FFFFFF]" : "text-[#3F3F46]"
                     }`}
                   >
                     {shortIssuer} · {c.date}
@@ -213,11 +213,11 @@ export function Credentials() {
                 data-cred-swap
                 className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3"
               >
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                  CREDENTIAL {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                <span className="font-mono tabular-nums text-[13px] font-bold uppercase tracking-[0.07em] text-[#E63216]">
+                  CREDENTIAL {String(activeIdx + 1).padStart(2, "0")} OF{" "}
                   {String(credentials.length).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                <span className="font-mono tabular-nums text-[13px] font-semibold uppercase tracking-[0.06em] text-[#FFFFFF]">
                   {activeCred.date}
                 </span>
               </div>
@@ -239,10 +239,10 @@ export function Credentials() {
                 )}
 
                 <div className="min-w-0">
-                  <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
+                  <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-[#E63216]">
                     {activeCred.issuer}
                   </span>
-                  <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-xl text-[#FFFFFF] mt-1">
+                  <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.15] text-[22px] sm:text-[24px] text-[#FFFFFF] mt-1">
                     {activeCred.title}
                   </h3>
                 </div>
@@ -250,7 +250,7 @@ export function Credentials() {
 
               <p
                 data-cred-swap
-                className="font-sans text-sm sm:text-[15px] leading-[1.55] text-[#FFFFFF] max-w-[38ch] mb-6"
+                className="font-sans text-[16px] font-normal leading-[1.6] text-[#FFFFFF] max-w-[40ch] mb-6"
               >
                 {activeCred.description}
               </p>
@@ -259,7 +259,7 @@ export function Credentials() {
                 data-cred-swap
                 className="pt-4 border-t border-[rgba(244,243,239,0.14)]"
               >
-                <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#FFFFFF]">
+                <p className="font-mono text-[13px] font-semibold tracking-[0.03em] text-[#FFFFFF]">
                   {skillTokens.slice(0, 4).join(" · ")}
                 </p>
               </div>
@@ -269,10 +269,10 @@ export function Credentials() {
 
         {/* Bottom Issuing Authorities Coordinate Bar */}
         <div className="mt-10 pt-4 border-t border-[rgba(10,10,11,0.14)] flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
+          <span className="font-mono text-[13px] font-bold uppercase tracking-[0.07em] text-[#0A0A0B]">
             ISSUING AUTHORITIES
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
+          <span className="font-sans text-[14px] font-semibold text-[#27272A]">
             {issuers.join(" · ")}
           </span>
         </div>

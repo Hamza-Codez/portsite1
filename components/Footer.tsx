@@ -30,7 +30,7 @@ export function Footer() {
               href={item.href}
               target={item.icon === "mail" ? undefined : "_blank"}
               rel={item.icon === "mail" ? undefined : "noreferrer"}
-              className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors"
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors"
             >
               <span>{item.name}</span>
               <DirectionalArrow direction="up-right" />

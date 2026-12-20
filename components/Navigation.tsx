@@ -85,7 +85,7 @@ export function Navigation() {
           {/* Left Wordmark */}
           <Link
             href="/"
-            className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#F4F3EF] hover:text-[#E63216] transition-colors rounded-none py-1"
+            className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors rounded-none py-1"
           >
             HAMZA AHMAD
           </Link>
@@ -101,8 +101,8 @@ export function Navigation() {
                   aria-current={active ? "page" : undefined}
                   className={`h-full flex items-center px-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] border-b-2 transition-colors rounded-none ${
                     active
-                      ? "border-[#E63216] text-[#F4F3EF]"
-                      : "border-transparent text-[#FFFFFF] hover:text-[#F4F3EF]"
+                      ? "border-[#E63216] text-[#FFFFFF]"
+                      : "border-transparent text-[#FFFFFF] hover:text-[#FFFFFF]"
                   }`}
                 >
                   {item.name}
@@ -116,7 +116,7 @@ export function Navigation() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden h-full min-w-[48px] px-4 flex items-center justify-center text-[#F4F3EF] hover:text-[#E63216] border-l border-[rgba(244,243,239,0.14)] font-mono text-lg leading-none transition-colors rounded-none"
+              className="md:hidden h-full min-w-[48px] px-4 flex items-center justify-center text-[#FFFFFF] hover:text-[#E63216] border-l border-[rgba(244,243,239,0.14)] font-mono text-lg leading-none transition-colors rounded-none"
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -127,7 +127,7 @@ export function Navigation() {
             <Link
               href="/#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none whitespace-nowrap"
+              className="h-full px-4 sm:px-6 flex items-center gap-1.5 bg-[#E63216] hover:bg-[#c82910] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none whitespace-nowrap"
             >
               <span>Contact</span>
               <DirectionalArrow direction="right" />
@@ -171,7 +171,7 @@ export function Navigation() {
                       className={`min-h-[48px] flex items-center justify-between py-3.5 px-6 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors rounded-none ${
                         active
                           ? "bg-[#121316] text-[#E63216]"
-                          : "text-[#F4F3EF] hover:bg-[#121316]"
+                          : "text-[#FFFFFF] hover:bg-[#121316]"
                       }`}
                     >
                       <span>{item.name}</span>
@@ -194,8 +194,8 @@ export function Navigation() {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`min-h-[44px] py-2.5 px-2 flex items-center justify-center text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-b border-[rgba(244,243,239,0.14)] transition-colors rounded-none ${
                           activeSectionId === scene.id
-                            ? "bg-[#E63216] text-[#F4F3EF] font-bold"
-                            : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#F4F3EF]"
+                            ? "bg-[#E63216] text-[#FFFFFF] font-bold"
+                            : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#FFFFFF]"
                         }`}
                       >
                         {scene.label}

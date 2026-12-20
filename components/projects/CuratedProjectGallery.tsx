@@ -176,7 +176,7 @@ export function CuratedProjectGallery() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F4F3EF]">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF]">
       <ProjectGalleryHeader
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
@@ -198,7 +198,7 @@ export function CuratedProjectGallery() {
               <button
                 type="button"
                 onClick={() => handleSelectCategory("All")}
-                className="mt-5 px-4 py-2.5 bg-[#E63216] hover:bg-[#c82910] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer"
+                className="mt-5 px-4 py-2.5 bg-[#E63216] hover:bg-[#c82910] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -306,7 +306,7 @@ export function CuratedProjectGallery() {
                               </span>
                             </div>
 
-                            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl sm:text-3xl text-[#FFFFFF] group-hover:text-[#F4F3EF] transition-colors">
+                            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl sm:text-3xl text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors">
                               {study.title}
                             </h2>
 
@@ -519,7 +519,7 @@ export function CuratedProjectGallery() {
         /* INDEX VIEW: 12-COLUMN SWISS SPECIFICATION LEDGER + STICKY PREVIEW PLATE */
         <section
           aria-label="Project Specification Index"
-          className="w-full bg-[#F4F3EF] text-[#0A0A0B] py-12 sm:py-16 border-b border-[rgba(10,10,11,0.14)]"
+          className="w-full bg-[#FFFFFF] text-[#0A0A0B] py-12 sm:py-16 border-b border-[rgba(10,10,11,0.14)]"
         >
           <Container className="max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -539,8 +539,8 @@ export function CuratedProjectGallery() {
                       aria-pressed={isSelected}
                       className={`w-full min-h-[52px] text-left py-3.5 sm:py-4 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
                         isSelected
-                          ? "bg-[#0A0A0B] text-[#F4F3EF] border-l-[#E63216]"
-                          : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#EAE9E4]"
+                          ? "bg-[#0A0A0B] text-[#FFFFFF] border-l-[#E63216]"
+                          : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#F5F5F5]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 sm:contents">
@@ -579,7 +579,7 @@ export function CuratedProjectGallery() {
 
               {/* Right 5 Columns: Sticky Carbon Obsidian Live Preview Specimen (Top on Mobile) */}
               {activeIndexStudy && (
-                <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-24 bg-[#0A0A0B] text-[#F4F3EF] border border-[#0A0A0B] rounded-none overflow-hidden">
+                <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-24 bg-[#0A0A0B] text-[#FFFFFF] border border-[#0A0A0B] rounded-none overflow-hidden">
                   {/* Grounded Bottom-Right Vermilion Corner Fume */}
                   <div
                     aria-hidden="true"
@@ -621,7 +621,7 @@ export function CuratedProjectGallery() {
                       <div className="pt-4 border-t border-[rgba(244,243,239,0.14)] flex items-center justify-between gap-4">
                         <Link
                           href={`/projects/${activeIndexStudy.slug}`}
-                          className="inline-flex items-center gap-2 px-4 py-2 border border-[#F4F3EF] text-[#F4F3EF] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                          className="inline-flex items-center gap-2 px-4 py-2 border border-[#FFFFFF] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
                         >
                           <span>Case Study</span>
                           <DirectionalArrow direction="right" />
@@ -654,7 +654,7 @@ export function CuratedProjectGallery() {
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             ARCHIVE INDEX · {CASE_STUDIES.length} SYSTEMS
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
             FULL-STACK &amp; AI ARCHITECTURE
           </span>
         </Container>

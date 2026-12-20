@@ -21,7 +21,7 @@ export function ArchitectureDiagram({
     <div className="relative border border-[rgba(244,243,239,0.14)] bg-[#0A0A0B] p-5 sm:p-7 rounded-none">
       {/* Schematic Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,239,0.14)] pb-3">
-        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
           SYSTEM SUBSYSTEMS &amp; TOPOLOGY
         </span>
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
@@ -62,7 +62,7 @@ export function ArchitectureDiagram({
                   </span>
                 </div>
 
-                <h4 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase tracking-[-0.02em] text-[#F4F3EF]">
+                <h4 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
                   {node.name}
                 </h4>
 
@@ -72,7 +72,7 @@ export function ArchitectureDiagram({
               </div>
 
               <div className="mt-4 border-t border-[rgba(244,243,239,0.14)] pt-2.5">
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF] truncate block">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] truncate block">
                   {node.tech}
                 </span>
               </div>
@@ -86,7 +86,7 @@ export function ArchitectureDiagram({
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-1">
           DATA FLOW EXECUTION
         </p>
-        <p className="font-sans text-[14px] leading-[1.55] text-[#F4F3EF] max-w-[58ch]">
+        <p className="font-sans text-[14px] leading-[1.55] text-[#FFFFFF] max-w-[58ch]">
           {dataFlowDescription}
         </p>
       </div>

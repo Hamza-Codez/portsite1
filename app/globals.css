@@ -3,13 +3,13 @@
 
 /* ===========================================================================
    Class-A Swiss Editorial Architecture — Standardized 3-Token Matte Palette
-   Tokens: Void (#0A0A0B), Slate (#121316), Paper (#F4F3EF), Signal (#E63216)
+   Tokens: Void (#0A0A0B), Slate (#121316), Paper (#FFFFFF), Signal (#E63216)
    =========================================================================== */
 
 :root {
   --void: #0A0A0B;
   --slate: #121316;
-  --paper: #F4F3EF;
+  --paper: #FFFFFF;
   --muted: #8A8A8E;
   --signal: #E63216;
   --hairline-dark: rgba(244, 243, 239, 0.14);
@@ -17,7 +17,7 @@
 
   /* Light canvas aliases for un-migrated scenes */
   --bg-0: var(--paper);
-  --bg-1: #EAE9E4;
+  --bg-1: #F5F5F5;
   --ink: var(--void);
   --node: var(--slate);
   --trace: var(--hairline-light);

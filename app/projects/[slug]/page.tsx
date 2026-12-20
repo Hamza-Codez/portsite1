@@ -86,7 +86,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 <span className="font-mono text-[11px] text-[#E63216] select-none mt-1">
                   —
                 </span>
-                <span className="text-[#F4F3EF]">{d}</span>
+                <span className="text-[#FFFFFF]">{d}</span>
               </li>
             ))}
           </ul>
@@ -109,7 +109,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 <span className="font-mono text-[11px] text-[#E63216] select-none mt-1">
                   —
                 </span>
-                <span className="text-[#F4F3EF]">{d}</span>
+                <span className="text-[#FFFFFF]">{d}</span>
               </li>
             ))}
           </ul>
@@ -138,7 +138,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   <span className="font-mono text-[11px] text-[#E63216] select-none mt-1">
                     —
                   </span>
-                  <span className="text-[#F4F3EF]">{d}</span>
+                  <span className="text-[#FFFFFF]">{d}</span>
                 </li>
               ))}
             </ul>
@@ -158,7 +158,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-2">
               VERIFIED STACK
             </span>
-            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
               {study.techStack.join(" · ")}
             </p>
           </div>
@@ -172,7 +172,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 <span className="font-mono text-[11px] text-[#E63216] select-none mt-1">
                   —
                 </span>
-                <span className="text-[#F4F3EF]">{d}</span>
+                <span className="text-[#FFFFFF]">{d}</span>
               </li>
             ))}
           </ul>
@@ -190,7 +190,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
               ENGINEERING HURDLE
             </p>
-            <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-lg font-bold uppercase tracking-[-0.02em] text-[#F4F3EF]">
+            <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-lg font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
               {study.challenge.hurdle}
             </p>
 
@@ -211,7 +211,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </div>
 
             <div className="mt-5 border border-[rgba(244,243,239,0.14)] bg-[#121316] p-4 sm:p-5 rounded-none">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F4F3EF]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                 ADOPTED RESOLUTION
               </p>
               <p className="mt-1 font-sans text-[15px] leading-[1.55] text-[#FFFFFF]">
@@ -238,7 +238,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 <span className="font-mono text-[11px] text-[#E63216] select-none mt-1">
                   —
                 </span>
-                <span className="text-[#F4F3EF]">{d}</span>
+                <span className="text-[#FFFFFF]">{d}</span>
               </li>
             ))}
           </ul>
@@ -270,7 +270,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   href={study.evidence.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
                 >
                   <span>LAUNCH LIVE DEPLOYMENT</span>
                   <DirectionalArrow direction="up-right" />
@@ -281,7 +281,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 href={study.evidence.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
+                className="inline-flex items-center justify-center gap-1.5 px-6 py-3 border border-[rgba(244,243,239,0.22)] hover:border-[#E63216] hover:bg-[#E63216] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors text-center"
               >
                 <span>INSPECT SOURCE GITHUB</span>
                 <DirectionalArrow direction="up-right" />

@@ -43,7 +43,7 @@ export function ScopeEstimator() {
     <section
       id="scope-estimator"
       aria-label="Interactive Scope & Timeline Estimator"
-      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] py-16 sm:py-24 rounded-none"
+      className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] border-b border-[rgba(244,243,239,0.14)] py-16 sm:py-24 rounded-none"
     >
       <Container className="max-w-7xl">
         {/* Perimeter Coordinate */}
@@ -58,7 +58,7 @@ export function ScopeEstimator() {
 
         {/* Section Heading */}
         <div className="mb-12">
-          <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.98] text-[#F4F3EF] mb-4">
+          <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.98] text-[#FFFFFF] mb-4">
             Interactive Scope &amp; Timeline Estimator.
           </h2>
           <p className="font-sans text-[15px] sm:text-[16px] leading-[1.55] text-[#FFFFFF] max-w-[45ch]">
@@ -139,7 +139,7 @@ export function ScopeEstimator() {
                             </span>
                           )}
                         </div>
-                        <h3 className="font-[family-name:var(--font-space-grotesk)] text-sm sm:text-base font-bold uppercase tracking-[-0.02em] text-[#F4F3EF]">
+                        <h3 className="font-[family-name:var(--font-space-grotesk)] text-sm sm:text-base font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
                           {tier.name}
                         </h3>
                       </div>
@@ -190,7 +190,7 @@ export function ScopeEstimator() {
                         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
                           {addon.timelineImpact}
                         </span>
-                        <h4 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase text-[#F4F3EF]">
+                        <h4 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase text-[#FFFFFF]">
                           {addon.name}
                         </h4>
                         <p className="mt-1 font-sans text-[14px] leading-[1.5] text-[#FFFFFF]">
@@ -201,7 +201,7 @@ export function ScopeEstimator() {
                       <span
                         className={`relative z-10 font-mono text-[11px] font-bold px-2 py-0.5 border select-none shrink-0 ${
                           isSelected
-                            ? "border-[#E63216] bg-[#E63216] text-[#F4F3EF]"
+                            ? "border-[#E63216] bg-[#E63216] text-[#FFFFFF]"
                             : "border-[rgba(244,243,239,0.14)] text-[#FFFFFF]"
                         }`}
                       >
@@ -217,7 +217,7 @@ export function ScopeEstimator() {
           {/* Right: Carbon Obsidian Real-Time Scope Ledger (4 cols) */}
           <div
             id="scope-ledger"
-            className="relative lg:col-span-4 border border-[#E63216] bg-[#0A0A0B] p-6 sm:p-8 text-[#F4F3EF] rounded-none lg:sticky lg:top-24 overflow-hidden scroll-mt-24"
+            className="relative lg:col-span-4 border border-[#E63216] bg-[#0A0A0B] p-6 sm:p-8 text-[#FFFFFF] rounded-none lg:sticky lg:top-24 overflow-hidden scroll-mt-24"
           >
             {/* Grounded Red Corner Fume Sticking Flush to Bottom Border & Corner */}
             <div
@@ -253,7 +253,7 @@ export function ScopeEstimator() {
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
                   DELIVERY WINDOW
                 </span>
-                <p className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.035em] text-[#F4F3EF]">
+                <p className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.035em] text-[#FFFFFF]">
                   {selectedTier.baseTimeline}
                 </p>
                 {selectedTier.idealFor && (
@@ -286,7 +286,7 @@ export function ScopeEstimator() {
                     <button
                       type="button"
                       onClick={clearAddons}
-                      className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+                      className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                     >
                       RESET
                     </button>
@@ -315,7 +315,7 @@ export function ScopeEstimator() {
               <div>
                 <a
                   href="/#contact"
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-3 px-4 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-3 px-4 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-center rounded-none transition-colors"
                 >
                   <span>TRANSMIT INQUIRY</span>
                   <DirectionalArrow direction="right" />

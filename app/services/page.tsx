@@ -32,7 +32,7 @@ export default function ServicesPage() {
     domainPavilions.find((p) => p.id === "consulting") || domainPavilions[3];
 
   return (
-    <div className="bg-[#0A0A0B] text-[#F4F3EF] min-h-screen rounded-none">
+    <div className="bg-[#0A0A0B] text-[#FFFFFF] min-h-screen rounded-none">
       {/* 01. Executive Pavilion Dossier Header & Anchor Nav */}
       <PavilionHeader />
 

@@ -4,14 +4,14 @@ import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 export default function ProjectNotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center pt-20 sm:pt-24 lg:pt-28 pb-20 bg-[#0A0A0B] text-[#F4F3EF]">
+    <div className="min-h-[70vh] flex items-center justify-center pt-20 sm:pt-24 lg:pt-28 pb-20 bg-[#0A0A0B] text-[#FFFFFF]">
       <Container>
         <div className="mx-auto max-w-xl text-center border border-[rgba(244,243,239,0.14)] bg-[#121316] p-8 sm:p-12 rounded-none">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-3">
             PROJECT REGISTRY · 404
           </p>
 
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.035em] text-[#F4F3EF] mb-4">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.035em] text-[#FFFFFF] mb-4">
             Project Not Found
           </h1>
 
@@ -23,7 +23,7 @@ export default function ProjectNotFound() {
           <div>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors"
             >
               <DirectionalArrow direction="left" />
               <span>RETURN TO PROJECTS ARCHIVE</span>

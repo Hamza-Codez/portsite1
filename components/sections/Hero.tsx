@@ -7,6 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { canHoverPointer } from "@/lib/useMediaQuery";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { HeroSilkRibbon } from "@/components/sections/HeroSilkRibbon";
+import { MobileNavCharacter } from "@/components/sections/MobileNavCharacter";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -175,7 +177,7 @@ export function Hero() {
       ref={heroRef}
       id="home"
       aria-label="Hamza Ahmad — Systems Architect & Full-Stack Engineer"
-      className="relative w-full min-h-[100dvh] bg-[#0A0A0B] text-[#F4F3EF] flex flex-col justify-between overflow-x-clip"
+      className="relative w-full min-h-[100dvh] bg-[#0A0A0B] text-[#FFFFFF] flex flex-col justify-between overflow-x-clip"
     >
       {/* Accessible Monumental Title for SEO */}
       <h1 className="sr-only">
@@ -246,57 +248,63 @@ export function Hero() {
       {/* =========================================================================
           UPPER PLANE: INTERNATIONAL VERMILION (#E63216) + SCULPTED OVAL NICHE
           ========================================================================= */}
-      <div className="w-full bg-[#E63216] text-[#F4F3EF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.2)] relative overflow-hidden">
-        {/* Symmetrical Recessed Vermilion Vertical Capsule (Straight Sides + Half-Circle Top & Bottom, z-0) */}
+      <div className="w-full bg-[#E63216] text-[#FFFFFF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.2)] relative overflow-hidden">
+        {/* Flowing Dark Obsidian Silk String Ribbon (Supports Background, z-0) */}
+        <HeroSilkRibbon />
+
+        {/* Mobile-Only Hanging Mascot Dropping From Navbar After 2s */}
+        <MobileNavCharacter />
+
+        {/* Recessed Vermilion Architectural Rectangular Window (Right-Aligned on Mobile, Centered on sm+, z-0) */}
         <div
           ref={archBgRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-10 sm:pt-12 pb-2 select-none will-change-transform"
+          className="pointer-events-none absolute inset-0 z-0 flex items-start justify-end pt-20 pr-4 sm:items-center sm:justify-center sm:pt-12 sm:pr-0 sm:pb-2 select-none will-change-transform"
         >
-          <div className="relative w-[155px] h-[270px] sm:w-[240px] sm:h-[420px] lg:w-[295px] lg:h-[510px] xl:w-[325px] xl:h-[550px] rounded-full border-[6px] sm:border-[10px] border-[#F04529] bg-[#D62A10] shadow-[inset_0_16px_36px_rgba(110,12,2,0.42),0_0_0_1px_rgba(255,150,128,0.28)]" />
+          <div className="relative w-[195px] h-[275px] min-[420px]:w-[225px] min-[420px]:h-[310px] sm:w-[240px] sm:h-[420px] lg:w-[295px] lg:h-[510px] xl:w-[325px] xl:h-[550px] rounded-none border-[6px] sm:border-[10px] border-[#F04529] bg-[#D62A10] shadow-[inset_0_16px_36px_rgba(110,12,2,0.42),0_0_0_1px_rgba(255,150,128,0.28)]" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
-          {/* Typographic & Portrait Chamber: Monumental Name Flanking & Underlapping Portrait */}
-          <div className="relative w-full flex items-center justify-center pt-6 sm:pt-10 overflow-visible">
-            {/* Left: First Name (HAMZA) Underlapping Portrait from Left */}
+          {/* Typographic & Portrait Chamber: Stacked Left Name + Enlarged Right Portrait on Mobile; Centered Flanking on sm+ */}
+          <div className="relative w-full grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] items-center pt-4 sm:flex sm:items-center sm:justify-center sm:pt-10 overflow-visible">
+            {/* First Name (HAMZA): Top-Left Stacked on Mobile, Left Flanking on sm+ */}
             <div
               ref={leftWordRef}
-              className="z-10 select-none text-right pr-1 sm:pr-3 lg:pr-4 will-change-transform"
+              className="col-start-1 row-start-1 self-end z-10 select-none text-left sm:self-auto sm:text-right sm:pr-3 lg:pr-4 will-change-transform"
             >
               <span
                 ref={leftWordInnerRef}
                 data-text="HAMZA"
-                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
               >
                 HAMZA
               </span>
             </div>
 
-            {/* Center: Cutout Portrait (Slightly Smaller, In Front, z-20) */}
+            {/* Cutout Portrait: Enlarged Right-Aligned on Mobile, Centered In Front on sm+ */}
             <div
               ref={portraitRef}
-              className="relative z-20 shrink-0 -mx-2 sm:-mx-8 lg:-mx-12 w-[116px] sm:w-[220px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none will-change-transform"
+              className="col-start-2 row-start-1 row-span-2 justify-self-end relative z-20 shrink-0 -ml-4 sm:-mx-8 lg:-mx-12 w-[185px] min-[420px]:w-[215px] sm:w-[220px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none will-change-transform"
             >
               <Image
                 src={PORTRAIT}
                 alt="Hamza Ahmad — Systems Architect & Full-Stack Engineer"
                 fill
                 priority
-                sizes="(max-width: 640px) 116px, (max-width: 1024px) 220px, 325px"
+                sizes="(max-width: 640px) 215px, (max-width: 1024px) 220px, 325px"
                 className="object-contain object-bottom"
               />
             </div>
 
-            {/* Right: Last Name (AHMAD) Underlapping Portrait from Right */}
+            {/* Last Name (AHMAD): Bottom-Left Stacked on Mobile, Right Flanking on sm+ */}
             <div
               ref={rightWordRef}
-              className="z-10 select-none text-left pl-1 sm:pl-3 lg:pl-4 will-change-transform"
+              className="col-start-1 row-start-2 self-start mt-1 z-10 select-none text-left sm:self-auto sm:mt-0 sm:pl-3 lg:pl-4 will-change-transform"
             >
               <span
                 ref={rightWordInnerRef}
                 data-text="AHMAD"
-                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
               >
                 AHMAD
               </span>
@@ -309,7 +317,7 @@ export function Hero() {
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B]">
                 FULL-STACK &amp; AI SYSTEMS
               </p>
-              <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#F4F3EF] max-w-[38ch]">
+              <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[38ch]">
                 Engineering resilient cloud architectures, bounded agentic
                 workflows, and strict TypeScript web systems built to outlast
                 year two.
@@ -324,14 +332,14 @@ export function Hero() {
             >
               <Link
                 href="/#projects"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>View Work</span>
                 <DirectionalArrow direction="up-right" />
               </Link>
               <Link
                 href="/#contact"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#F4F3EF] border border-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#FFFFFF] border border-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
               >
                 <span>Contact</span>
                 <DirectionalArrow direction="right" />
@@ -344,7 +352,7 @@ export function Hero() {
       {/* =========================================================================
           LOWER PLANE: CARBON OBSIDIAN (#0A0A0B) + 1PX DIVIDED DISCIPLINE LEDGER
           ========================================================================= */}
-      <div className="w-full bg-[#0A0A0B] text-[#F4F3EF] pt-14 sm:pt-18 lg:pt-20 pb-10 relative z-10">
+      <div className="w-full bg-[#0A0A0B] text-[#FFFFFF] pt-14 sm:pt-18 lg:pt-20 pb-10 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             onMouseLeave={() => {

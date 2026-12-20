@@ -9,7 +9,7 @@ export function EngagementStandards() {
     <section
       id="standards"
       aria-label="Institutional Hygiene & Engagement Standards"
-      className="relative w-full bg-[#F4F3EF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] py-16 sm:py-24 rounded-none"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] py-16 sm:py-24 rounded-none"
     >
       <Container className="max-w-7xl">
         {/* Perimeter Coordinate */}
@@ -38,7 +38,7 @@ export function EngagementStandards() {
                 {engagementProtocols.map((protocol, i) => (
             <div
               key={protocol.title}
-              className="bg-[#F4F3EF] p-6 sm:p-8 flex flex-col justify-between rounded-none"
+              className="bg-[#FFFFFF] p-6 sm:p-8 flex flex-col justify-between rounded-none"
             >
               <div>
                 <div className="flex items-center justify-between mb-4 border-b border-[rgba(10,10,11,0.14)] pb-2">

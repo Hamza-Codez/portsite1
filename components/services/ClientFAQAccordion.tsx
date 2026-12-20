@@ -33,7 +33,7 @@ export function ClientFAQAccordion() {
     <section
       id="faq"
       aria-label="Client Consultation FAQ"
-      className="relative w-full bg-[#0A0A0B] text-[#F4F3EF] py-16 sm:py-24 rounded-none"
+      className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] py-16 sm:py-24 rounded-none"
     >
       <Container className="max-w-7xl">
         {/* Perimeter Coordinate */}
@@ -49,7 +49,7 @@ export function ClientFAQAccordion() {
         {/* Section Heading & Category Filter Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.98] text-[#F4F3EF] mb-4">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.98] text-[#FFFFFF] mb-4">
               Frequently Clarified Inquiries.
             </h2>
             <p className="font-sans text-[15px] sm:text-[16px] leading-[1.55] text-[#FFFFFF] max-w-[45ch]">
@@ -69,8 +69,8 @@ export function ClientFAQAccordion() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`min-h-[40px] shrink-0 px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-[#E63216] text-[#F4F3EF]"
-                      : "text-[#FFFFFF] hover:text-[#F4F3EF]"
+                      ? "bg-[#E63216] text-[#FFFFFF]"
+                      : "text-[#FFFFFF] hover:text-[#FFFFFF]"
                   }`}
                 >
                   {cat}
@@ -100,13 +100,13 @@ export function ClientFAQAccordion() {
                       <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] block mb-1">
                         {faq.category}
                       </span>
-                      <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg sm:text-xl font-bold uppercase tracking-[-0.02em] text-[#F4F3EF] group-hover:text-[#E63216] transition-colors">
+                      <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg sm:text-xl font-bold uppercase tracking-[-0.02em] text-[#FFFFFF] group-hover:text-[#E63216] transition-colors">
                         {faq.question}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="font-mono text-xl font-bold text-[#FFFFFF] group-hover:text-[#F4F3EF] transition-colors select-none pt-1">
+                  <span className="font-mono text-xl font-bold text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors select-none pt-1">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
@@ -129,13 +129,13 @@ export function ClientFAQAccordion() {
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
               HAVE A CUSTOM INQUIRY?
             </p>
-            <p className="font-sans text-[15px] text-[#F4F3EF] mt-1">
+            <p className="font-sans text-[15px] text-[#FFFFFF] mt-1">
               Direct access for architectural evaluation and custom requirements.
             </p>
           </div>
           <a
             href="/#contact"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] text-[#F4F3EF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-3 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors whitespace-nowrap text-center"
           >
             <span>TRANSMIT INQUIRY</span>
             <DirectionalArrow direction="right" />

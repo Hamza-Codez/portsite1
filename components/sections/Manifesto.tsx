@@ -210,7 +210,7 @@ export function Manifesto() {
       ref={sectionRef}
       id="manifesto"
       aria-label="Engineering Principles"
-      className="relative w-full bg-[#F4F3EF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-14 sm:pb-20 rounded-none"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-14 sm:pb-20 rounded-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Perimeter Coordinates */}
@@ -249,7 +249,7 @@ export function Manifesto() {
             hasInteractedRef.current = true;
             setHoveredIdx(null);
           }}
-          className="grid grid-cols-1 md:grid-cols-3 border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#F4F3EF] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)] rounded-none"
+          className="grid grid-cols-1 md:grid-cols-3 border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#FFFFFF] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)] rounded-none"
         >
           {PILLARS.map((pillar, idx) => (
             <article

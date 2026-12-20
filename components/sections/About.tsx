@@ -106,7 +106,7 @@ export function About() {
       ref={sectionRef}
       id="about"
       aria-label="Engineering Principles"
-      className="w-full scroll-mt-20 bg-[#F4F3EF] text-[#0A0A0B] py-16 sm:py-24 border-b border-[rgba(10,10,11,0.14)] rounded-none"
+      className="w-full scroll-mt-20 bg-[#FFFFFF] text-[#0A0A0B] py-16 sm:py-24 border-b border-[rgba(10,10,11,0.14)] rounded-none"
     >
       <Container className="max-w-7xl">
         {/* Section Header */}
@@ -132,7 +132,7 @@ export function About() {
           onMouseLeave={() => {
             if (canHoverPointer()) setActiveId(null);
           }}
-          className="grid grid-cols-1 md:grid-cols-3 border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#F4F3EF] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)] rounded-none"
+          className="grid grid-cols-1 md:grid-cols-3 border border-[rgba(10,10,11,0.2)] bg-[#0A0A0B] text-[#FFFFFF] divide-y md:divide-y-0 md:divide-x divide-[rgba(244,243,239,0.14)] rounded-none"
         >
           {PRINCIPLES.map((p, i) => (
             <article

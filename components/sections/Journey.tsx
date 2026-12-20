@@ -8,7 +8,7 @@ export function Journey() {
     <section
       id="journey"
       aria-label="Career & Academic Chronology"
-      className="relative w-full bg-[#121316] text-[#F4F3EF] border-b border-[rgba(244,243,239,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none overflow-hidden"
+      className="relative w-full bg-[#121316] text-[#FFFFFF] border-b border-[rgba(244,243,239,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none overflow-hidden"
     >
       {/* Red Corner Fume Shadow Radiating from Bottom-Left Corner & Side */}
       <div
@@ -53,7 +53,7 @@ export function Journey() {
           {/* Right Chronology Table */}
           <div className="lg:col-span-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10">
-              <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#F4F3EF]">
+              <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#FFFFFF]">
                 Evolution &amp; Foundations.
               </h2>
               <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[38ch]">
@@ -78,7 +78,7 @@ export function Journey() {
                   </div>
 
                   <div className="md:col-span-4">
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-xl sm:text-2xl text-[#F4F3EF]">
+                    <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-xl sm:text-2xl text-[#FFFFFF]">
                       {item.title}
                     </h3>
                   </div>

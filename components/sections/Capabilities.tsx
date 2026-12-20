@@ -319,21 +319,21 @@ export function Capabilities() {
       ref={sectionRef}
       id="capabilities"
       aria-label="Core Systems & Stack"
-      className="relative w-full bg-[#F4F3EF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div>
-            <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] mb-2">
+            <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-[#E63216] mb-2.5">
               04 · CAPABILITIES
             </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.96] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
               Core Systems &amp; Stack.
             </h2>
           </div>
 
-          <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#0A0A0B] max-w-[38ch]">
+          <p className="font-sans text-[16px] font-medium leading-[1.6] text-[#27272A] max-w-[40ch]">
             Four production engineering disciplines structured around explicit
             contracts, verifiable throughput, and clean maintainability.
           </p>
@@ -365,8 +365,8 @@ export function Capabilities() {
                   className="pointer-events-none absolute left-0 top-0 bottom-0 w-[2px] bg-[#E63216] z-20"
                 />
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center py-5 sm:py-7 px-3 sm:px-5">
-                  {/* Monumental Index — Full Uncropped Glyphs */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center py-6 sm:py-8 px-3 sm:px-5">
+                  {/* Monumental Bold Index — Full Uncropped Glyphs */}
                   <div className="lg:col-span-2 flex items-center justify-between lg:justify-start">
                     <span
                       ref={(el) => {
@@ -386,32 +386,32 @@ export function Capabilities() {
                       onClick={() => toggleRow(item.index)}
                       aria-expanded={isExpanded}
                       aria-controls={`capability-spec-${item.index}`}
-                      className={`lg:hidden min-h-[44px] px-3 inline-flex items-center border font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 rounded-none cursor-pointer ${
+                      className={`lg:hidden min-h-[42px] px-3.5 inline-flex items-center border font-mono text-[13px] font-bold uppercase tracking-[0.06em] transition-colors duration-300 rounded-none cursor-pointer ${
                         isExpanded
-                          ? "border-[#E63216] bg-[#E63216] text-[#FFFFFF] font-bold"
-                          : "border-[rgba(10,10,11,0.22)] text-[#0A0A0B] font-medium"
+                          ? "border-[#E63216] bg-[#E63216] text-[#FFFFFF]"
+                          : "border-[rgba(10,10,11,0.28)] text-[#0A0A0B]"
                       }`}
                     >
                       {isExpanded ? "SPEC −" : "SPEC +"}
                     </button>
                   </div>
 
-                  {/* Coordinate + Title */}
+                  {/* Coordinate + Primary Discipline Title */}
                   <div className="lg:col-span-4 space-y-1.5">
-                    <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]">
+                    <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-[#E63216]">
                       {item.coordinate}
                     </span>
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.03em] text-xl sm:text-2xl text-[#0A0A0B]">
+                    <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.15] text-[22px] sm:text-[26px] text-[#0A0A0B]">
                       {item.title}
                     </h3>
                   </div>
 
-                  {/* Summary + Dot-Separated Stack */}
+                  {/* Summary Prose + Readable Technical Stack */}
                   <div className="lg:col-span-4 space-y-2.5">
-                    <p className="font-sans text-sm leading-[1.55] text-[#0A0A0B] max-w-[38ch]">
+                    <p className="font-sans text-[16px] font-medium leading-[1.55] text-[#27272A] max-w-[40ch]">
                       {item.summary}
                     </p>
-                    <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#0A0A0B]">
+                    <p className="font-mono text-[13px] font-semibold tracking-[0.03em] text-[#0A0A0B]">
                       {item.tools.slice(0, 4).join(" · ")}
                     </p>
                   </div>
@@ -423,10 +423,10 @@ export function Capabilities() {
                       onClick={() => toggleRow(item.index)}
                       aria-expanded={isExpanded}
                       aria-controls={`capability-spec-${item.index}`}
-                      className={`hidden lg:inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 rounded-none cursor-pointer ${
+                      className={`hidden lg:inline-flex min-h-[44px] items-center font-mono text-[13px] font-bold uppercase tracking-[0.06em] transition-colors duration-300 rounded-none cursor-pointer ${
                         isExpanded
-                          ? "font-bold text-[#E63216]"
-                          : "font-medium text-[#0A0A0B] hover:text-[#E63216]"
+                          ? "text-[#E63216]"
+                          : "text-[#0A0A0B] hover:text-[#E63216]"
                       }`}
                     >
                       {isExpanded ? "SPEC −" : "SPEC +"}
@@ -434,7 +434,7 @@ export function Capabilities() {
 
                     <Link
                       href={item.href}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-[#0A0A0B] hover:text-[#E63216] transition-colors rounded-none"
                     >
                       <span>{item.proofLabel}</span>
                       <DirectionalArrow direction="right" />
@@ -455,7 +455,7 @@ export function Capabilities() {
                   className={`overflow-hidden ${isExpanded ? "pointer-events-auto" : "pointer-events-none"
                     }`}
                 >
-                  <div className="relative bg-[#0A0A0B] text-[#F4F3EF] border-t border-[rgba(10,10,11,0.14)] overflow-hidden rounded-none">
+                  <div className="relative bg-[#0A0A0B] text-[#FFFFFF] border-t border-[rgba(10,10,11,0.14)] overflow-hidden rounded-none">
                     {/* Act II Layer: Animated 1px Vermilion Top Scan-Rule (GSAP-owned scaleX) */}
                     <span
                       ref={(el) => {
@@ -480,22 +480,22 @@ export function Capabilities() {
 
                     {/* Choreographed Multi-Element 3-Column Spec Grid */}
                     <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 divide-[rgba(244,243,239,0.14)]">
-                      <div className="relative p-6 sm:p-7 space-y-2">
+                      <div className="relative p-6 sm:p-7 space-y-2.5">
                         <span
                           data-spec-label
-                          className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]"
+                          className="block font-mono text-[13px] font-bold uppercase tracking-[0.07em] text-[#E63216]"
                         >
                           01 · ARCHITECTURE FOCUS
                         </span>
                         <p
                           data-spec-prose
-                          className="font-sans text-sm leading-[1.55] text-[#FFFFFF] max-w-[34ch]"
+                          className="font-sans text-[16px] font-normal leading-[1.6] text-[#FFFFFF] max-w-[36ch]"
                         >
                           {item.architectureFocus}
                         </p>
                       </div>
 
-                      <div className="relative p-6 sm:p-7 space-y-2">
+                      <div className="relative p-6 sm:p-7 space-y-2.5">
                         {/* Animated 1px Vertical Divider (Col 1 -> Col 2, GSAP-owned scaleY) */}
                         <span
                           data-spec-divider
@@ -504,13 +504,13 @@ export function Capabilities() {
                         />
                         <span
                           data-spec-label
-                          className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]"
+                          className="block font-mono text-[13px] font-bold uppercase tracking-[0.07em] text-[#FFFFFF]/80"
                         >
                           02 · VERIFICATION STANDARD
                         </span>
                         <p
                           data-spec-prose
-                          className="font-sans text-sm leading-[1.55] text-[#FFFFFF] max-w-[34ch]"
+                          className="font-sans text-[16px] font-normal leading-[1.6] text-[#FFFFFF] max-w-[36ch]"
                         >
                           {item.verificationStandard}
                         </p>
@@ -526,13 +526,13 @@ export function Capabilities() {
                         <div className="space-y-1.5">
                           <span
                             data-spec-label
-                            className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]"
+                            className="block font-mono text-[13px] font-bold uppercase tracking-[0.07em] text-[#FFFFFF]/80"
                           >
                             03 · PRIMARY PROOF
                           </span>
                           <p
                             data-spec-proof-title
-                            className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-[-0.02em] text-[#FFFFFF]"
+                            className="font-[family-name:var(--font-space-grotesk)] text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-[#FFFFFF]"
                           >
                             {item.proofLabel}
                           </p>
@@ -542,7 +542,7 @@ export function Capabilities() {
                           <Link
                             href={item.href}
                             tabIndex={isExpanded ? 0 : -1}
-                            className="inline-flex items-center gap-2 px-4 py-2 border border-[#F4F3EF] text-[#F4F3EF] hover:bg-[#F4F3EF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#FFFFFF] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[13px] font-bold uppercase tracking-[0.06em] transition-colors rounded-none"
                           >
                             <span>Inspect Case</span>
                             <DirectionalArrow direction="up-right" />
