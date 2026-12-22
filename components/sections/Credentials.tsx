@@ -1,279 +1,485 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { credentials, issuers } from "@/lib/profile";
-import { canHoverPointer } from "@/lib/useMediaQuery";
+import { credentials } from "@/lib/profile";
+import { CredentialsReactor } from "@/components/sections/CredentialsReactor";
+
+const SEQUENCE_INTERVAL_MS = 2800;
+
+interface MeasuredTrace {
+  idx: number;
+  d: string;
+  port: [number, number];
+  dock: [number, number];
+}
 
 export function Credentials() {
-  const [activeIdx, setActiveIdx] = React.useState<number>(1);
-  const activeCred = credentials[activeIdx] || credentials[0];
-  const skillTokens = activeCred.skills.split("·").map((s) => s.trim());
+  const [activeIdx, setActiveIdx] = React.useState<number>(5);
+  const [isPlaying, setIsPlaying] = React.useState<boolean>(true);
+  const [isVisible, setIsVisible] = React.useState<boolean>(false);
+  const [stageSize, setStageSize] = React.useState<{ w: number; h: number }>({
+    w: 1200,
+    h: 500,
+  });
+  const [traces, setTraces] = React.useState<MeasuredTrace[]>([]);
 
-  const isFirstRenderRef = React.useRef(true);
-  const plateInnerRef = React.useRef<HTMLDivElement | null>(null);
-  const plateSeamRef = React.useRef<HTMLSpanElement | null>(null);
-  const plateFumeRef = React.useRef<HTMLDivElement | null>(null);
-  const plateCrosshairRef = React.useRef<HTMLDivElement | null>(null);
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const stageRef = React.useRef<HTMLDivElement | null>(null);
+  const reactorWrapRef = React.useRef<HTMLDivElement | null>(null);
+  const plaqueRefs = React.useRef<Record<number, HTMLButtonElement | null>>({});
 
-  // Initialize inner plate GPU refs (zero transform on sticky parent!)
+  const total = credentials.length;
+
+  const leftItems = React.useMemo(
+    () =>
+      credentials
+        .map((cred, idx) => ({ cred, idx }))
+        .filter(({ idx }) => idx % 2 === 0),
+    []
+  );
+  const rightItems = React.useMemo(
+    () =>
+      credentials
+        .map((cred, idx) => ({ cred, idx }))
+        .filter(({ idx }) => idx % 2 === 1),
+    []
+  );
+
+  // Measure exact live plaque port positions & reactor perimeter (Horizontal on Desktop, Vertical on Mobile)
+  const recomputeHarness = React.useCallback(() => {
+    const stageEl = stageRef.current;
+    const reactorEl = reactorWrapRef.current;
+    if (!stageEl || !reactorEl) return;
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1024;
+
+    const reactorRect = reactorEl.getBoundingClientRect();
+    const cx = reactorRect.left - stageRect.left + reactorRect.width / 2;
+    const cy = reactorRect.top - stageRect.top + reactorRect.height / 2;
+    const reactorRadius = (reactorRect.width / 2) * 0.94; // exact outer machined bezel rim
+
+    const nextTraces: MeasuredTrace[] = [];
+
+    for (let idx = 0; idx < total; idx++) {
+      const btn = plaqueRefs.current[idx];
+      if (!btn) continue;
+      const r = btn.getBoundingClientRect();
+
+      if (isDesktop) {
+        const isLeft = idx % 2 === 0;
+        const portX = isLeft
+          ? r.right - stageRect.left - 3
+          : r.left - stageRect.left + 3;
+        const portY = r.top - stageRect.top + r.height / 2;
+
+        const clampedDy = Math.max(
+          -reactorRadius * 0.82,
+          Math.min(reactorRadius * 0.82, (portY - cy) * 0.86)
+        );
+        const dockY = cy + clampedDy;
+        const chordX = Math.sqrt(
+          Math.max(0, reactorRadius * reactorRadius - clampedDy * clampedDy)
+        );
+        const dockX = isLeft ? cx - chordX : cx + chordX;
+
+        const dy = dockY - portY;
+        const absDy = Math.abs(dy);
+        const horizSpan = Math.abs(dockX - portX);
+
+        let d: string;
+        if (absDy < 3 || horizSpan < absDy + 18) {
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        } else {
+          const stub = Math.max(18, (horizSpan - absDy) * 0.55);
+          const elbow1X = isLeft ? portX + stub : portX - stub;
+          const elbow2X = isLeft ? elbow1X + absDy : elbow1X - absDy;
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${elbow1X.toFixed(1)} ${portY.toFixed(1)} L ${elbow2X.toFixed(1)} ${dockY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        }
+
+        nextTraces.push({ idx, d, port: [portX, portY], dock: [dockX, dockY] });
+      } else {
+        // Mobile Vertical Setting: Top bank (idx even) feeds top rim, Bottom bank (idx odd) feeds bottom rim
+        const isTop = idx % 2 === 0;
+        const portX = r.left - stageRect.left + r.width / 2;
+        const portY = isTop
+          ? r.bottom - stageRect.top - 1
+          : r.top - stageRect.top + 1;
+
+        const clampedDx = Math.max(
+          -reactorRadius * 0.74,
+          Math.min(reactorRadius * 0.74, (portX - cx) * 0.72)
+        );
+        const dockX = cx + clampedDx;
+        const chordY = Math.sqrt(
+          Math.max(0, reactorRadius * reactorRadius - clampedDx * clampedDx)
+        );
+        const dockY = isTop ? cy - chordY : cy + chordY;
+
+        const dx = dockX - portX;
+        const absDx = Math.abs(dx);
+        const vertSpan = Math.abs(dockY - portY);
+
+        let d: string;
+        if (absDx < 4 || vertSpan < absDx + 10) {
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        } else {
+          const stub = Math.max(10, (vertSpan - absDx) * 0.5);
+          const elbow1Y = isTop ? portY + stub : portY - stub;
+          const elbow2Y = isTop ? elbow1Y + absDx : elbow1Y - absDx;
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${portX.toFixed(1)} ${elbow1Y.toFixed(1)} L ${dockX.toFixed(1)} ${elbow2Y.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        }
+
+        nextTraces.push({ idx, d, port: [portX, portY], dock: [dockX, dockY] });
+      }
+    }
+
+    setStageSize({ w: stageRect.width, h: stageRect.height });
+    setTraces(nextTraces);
+  }, [total]);
+
   React.useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (plateSeamRef.current) {
-        gsap.set(plateSeamRef.current, {
-          scaleX: 1,
-          transformOrigin: "left center",
-        });
-      }
-      if (plateFumeRef.current) {
-        gsap.set(plateFumeRef.current, {
-          opacity: 0.9,
-          scale: 1,
-          transformOrigin: "bottom right",
-        });
-      }
-      if (plateCrosshairRef.current) {
-        gsap.set(plateCrosshairRef.current, { rotation: 0, opacity: 0.45 });
-      }
-    });
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
 
-    return () => ctx.revert();
+    recomputeHarness();
+    const rafId = requestAnimationFrame(recomputeHarness);
+    const ro = new ResizeObserver(() => recomputeHarness());
+    ro.observe(stageEl);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [recomputeHarness]);
+
+  // Auto-pause off-screen via IntersectionObserver
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  // Crisp GSAP specimen cross-reveal on credential switch
+  // Auto-sequence clockwise around all 11 credentials (never interrupted by mouse hover)
   React.useEffect(() => {
-    if (isFirstRenderRef.current) {
-      isFirstRenderRef.current = false;
-      return;
-    }
+    if (!isVisible || !isPlaying) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, SEQUENCE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isVisible, isPlaying, total]);
 
-    if (plateSeamRef.current) {
-      gsap.fromTo(
-        plateSeamRef.current,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.38,
-          ease: "power2.out",
-          overwrite: "auto",
-        }
-      );
-    }
+  const renderParallelogramPlaque = (
+    cred: (typeof credentials)[number],
+    idx: number,
+    side: "left" | "right"
+  ) => {
+    const isActive = idx === activeIdx;
+    const isCharged = idx <= activeIdx;
+    const numLabel = String(idx + 1).padStart(2, "0");
 
-    if (plateInnerRef.current) {
-      const items = plateInnerRef.current.querySelectorAll("[data-cred-swap]");
-      if (items.length > 0) {
-        gsap.fromTo(
-          items,
-          { y: 8, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.32,
-            stagger: 0.04,
-            ease: "power3.out",
-            overwrite: "auto",
-          }
-        );
-      }
-    }
+    const skewShell = side === "left" ? "lg:-skew-x-[11deg]" : "lg:skew-x-[11deg]";
+    const counterSkew = side === "left" ? "lg:skew-x-[11deg]" : "lg:-skew-x-[11deg]";
 
-    if (plateFumeRef.current) {
-      gsap.fromTo(
-        plateFumeRef.current,
-        { opacity: 0.55, scale: 0.92 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.42,
-          ease: "sine.out",
-          overwrite: "auto",
-        }
-      );
-    }
+    const plaqueShadow = isActive
+      ? side === "left"
+        ? "3px 3px 0 #9E1B07, 0 8px 18px rgba(10,10,11,0.28), inset 0 1px 0 rgba(255,255,255,0.2)"
+        : "-3px 3px 0 #9E1B07, 0 8px 18px rgba(10,10,11,0.28), inset 0 1px 0 rgba(255,255,255,0.2)"
+      : side === "left"
+      ? "2px 3px 0 #232732, 0 6px 14px rgba(10,10,11,0.16), inset 0 1px 0 rgba(255,255,255,0.12)"
+      : "-2px 3px 0 #232732, 0 6px 14px rgba(10,10,11,0.16), inset 0 1px 0 rgba(255,255,255,0.12)";
 
-    if (plateCrosshairRef.current) {
-      gsap.to(plateCrosshairRef.current, {
-        rotation: "+=90",
-        opacity: 0.85,
-        duration: 0.42,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    }
-  }, [activeIdx]);
+    return (
+      <button
+        key={cred.title}
+        ref={(el) => {
+          plaqueRefs.current[idx] = el;
+        }}
+        type="button"
+        onClick={() => setActiveIdx(idx)}
+        aria-pressed={isActive}
+        style={{
+          background: isActive
+            ? "linear-gradient(145deg, #171921 0%, #090A0D 62%, #1A0A07 100%)"
+            : "linear-gradient(145deg, #16181F 0%, #090A0D 68%, #050507 100%)",
+          boxShadow: plaqueShadow,
+        }}
+        className={`relative w-full px-3.5 py-2 lg:px-4 lg:py-2 rounded-none transition-all duration-300 cursor-pointer border ${skewShell} ${
+          isActive
+            ? side === "left"
+              ? "border-[#E63216] border-r-[3px] border-r-[#FF4A2B]"
+              : "border-[#E63216] border-l-[3px] border-l-[#FF4A2B]"
+            : "border-[rgba(255,255,255,0.12)] hover:border-[rgba(230,50,22,0.65)]"
+        }`}
+      >
+        {/* Subtle Brushed-Metal Diagonal Sheen */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(255,255,255,0.14) 0%, transparent 40%, transparent 68%, rgba(255,255,255,0.05) 100%)",
+          }}
+        />
+
+        {/* Sleek Single-Row Counter-Skewed Typography (Issuer/Date/Badge shown in Reactor Core) */}
+        <div
+          className={`relative z-10 flex items-center gap-2.5 ${counterSkew} ${
+            side === "left"
+              ? "flex-row text-right justify-end"
+              : "flex-row-reverse text-left justify-end"
+          }`}
+        >
+          <span className="min-w-0 flex-1 font-[family-name:var(--font-space-grotesk)] font-semibold tracking-[-0.015em] text-[12.5px] sm:text-[13px] leading-[1.2] text-[#FFFFFF] truncate">
+            {cred.title}
+          </span>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            {side === "right" && (
+              <span
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
+                  isActive
+                    ? "bg-[#FF4A2B] shadow-[0_0_7px_#E63216]"
+                    : isCharged
+                    ? "bg-[#E63216]/75"
+                    : "bg-[#FFFFFF]/22"
+                }`}
+              />
+            )}
+
+            <span
+              className={`font-mono tabular-nums text-[11px] font-bold tracking-[0.08em] ${
+                isActive ? "text-[#FF4A2B]" : "text-[#E63216]/90"
+              }`}
+            >
+              {numLabel}
+            </span>
+
+            {side === "left" && (
+              <span
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
+                  isActive
+                    ? "bg-[#FF4A2B] shadow-[0_0_7px_#E63216]"
+                    : isCharged
+                    ? "bg-[#E63216]/75"
+                    : "bg-[#FFFFFF]/22"
+                }`}
+              />
+            )}
+          </div>
+        </div>
+      </button>
+    );
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="credentials"
+      data-scroll-reveal="custom"
       aria-label="Certifications & Accreditations"
-      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 rounded-none"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] border-b border-[rgba(10,10,11,0.14)] pt-16 sm:pt-20 lg:pt-22 pb-10 sm:pb-12 lg:pb-10 lg:min-h-[100dvh] flex flex-col justify-between rounded-none overflow-hidden contain-paint"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between gap-7 lg:gap-8">
+        {/* Compact Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-1 lg:pb-2">
           <div>
-            <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-[#E63216] mb-2.5">
+            <span className="block font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#E63216] mb-1.5">
               06 · CREDENTIALS
             </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[clamp(2.25rem,5vw,4.5rem)] text-[#0A0A0B]">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.93] text-[clamp(2rem,4vw,3.5rem)] text-[#0A0A0B]">
               Audited Accreditations.
             </h2>
           </div>
 
-          <p className="font-sans text-[16px] font-medium leading-[1.6] text-[#27272A] max-w-[40ch]">
+          <p className="font-sans text-[14px] sm:text-[15px] font-normal leading-[1.5] text-[#27272A] max-w-[38ch]">
             Eleven institutional specializations and competitive engineering
             honors verified across AI, systems architecture, and product
             delivery.
           </p>
         </div>
 
-        {/* 12-Column Interactive Split: 11-Row Ledger + Sticky 0px Specimen Plate */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-[rgba(10,10,11,0.14)] pt-8">
-          {/* Left: 11-Row Selectable Ledger */}
-          <div className="lg:col-span-7 border-t border-[rgba(10,10,11,0.14)]">
-            {credentials.map((c, idx) => {
-              const isSelected = activeIdx === idx;
-              const shortIssuer = c.issuer
-                .replace("Govt. of ", "")
-                .replace(" & iCode Guru", "");
+        {/* 3-Column 3D Arc Reactor Stage + Dynamically Measured 45°-Mitered PCB Circuit Harness */}
+        <div
+          ref={stageRef}
+          className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,275px)_1fr_minmax(0,275px)] items-center gap-6 lg:gap-4 flex-1"
+        >
+          {/* Exact Pixel-Locked 45°-Mitered PCB Wiring Harness (Vertical on Mobile, Horizontal on Desktop) */}
+          {traces.length > 0 && (
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${stageSize.w} ${stageSize.h}`}
+              className="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible"
+            >
+              {traces.map((trace) => {
+                const isActive = trace.idx === activeIdx;
+                const isCharged = trace.idx <= activeIdx;
 
-              return (
-                <button
-                  key={c.title}
-                  type="button"
-                  onMouseEnter={() => {
-                    if (canHoverPointer()) setActiveIdx(idx);
-                  }}
-                  onClick={() => setActiveIdx(idx)}
-                  aria-pressed={isSelected}
-                  className={`w-full min-h-[52px] text-left py-3.5 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
-                    isSelected
-                      ? "bg-[#0A0A0B] text-[#FFFFFF] border-l-[#E63216]"
-                      : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#F5F5F5]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 sm:contents">
-                    <span
-                      className={`sm:col-span-1 font-mono tabular-nums text-[14px] font-bold uppercase tracking-[0.06em] ${
-                        isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
+                return (
+                  <g key={trace.idx}>
+                    {/* 3D Recessed Dark PCB Channel Shadow */}
+                    <path
+                      d={trace.d}
+                      fill="none"
+                      stroke="rgba(10,10,11,0.16)"
+                      strokeWidth="4.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      transform="translate(0, 1.4)"
+                    />
+                    {/* Machined Metallic PCB Trace Body */}
+                    <path
+                      d={trace.d}
+                      fill="none"
+                      stroke={
+                        isActive
+                          ? "#E63216"
+                          : isCharged
+                          ? "#3B404E"
+                          : "#222630"
+                      }
+                      strokeWidth={isActive ? "2.4" : "1.8"}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="transition-colors duration-300"
+                    />
+                    {/* Crisp Top Specular Metallic Edge Lip */}
+                    <path
+                      d={trace.d}
+                      fill="none"
+                      stroke={
+                        isActive
+                          ? "rgba(255,210,196,0.65)"
+                          : "rgba(255,255,255,0.45)"
+                      }
+                      strokeWidth="0.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      transform="translate(0, -0.7)"
+                    />
 
-                    <span
-                      className={`sm:hidden font-mono text-[13px] font-semibold uppercase tracking-[0.04em] truncate ${
-                        isSelected ? "text-[#FFFFFF]" : "text-[#3F3F46]"
-                      }`}
-                    >
-                      {shortIssuer} · {c.date}
-                    </span>
-                  </div>
+                    {/* Active High-Energy Fuel Pulse racing from Plaque -> Arc Reactor */}
+                    {isActive && isVisible && (
+                      <>
+                        <path
+                          d={trace.d}
+                          pathLength={100}
+                          fill="none"
+                          stroke="#E63216"
+                          strokeOpacity="0.4"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="reactor-fuel-pulse"
+                        />
+                        <path
+                          d={trace.d}
+                          pathLength={100}
+                          fill="none"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.1"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="reactor-fuel-pulse"
+                        />
+                      </>
+                    )}
 
-                  <span className="sm:col-span-7 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.015em] text-[16px] sm:text-[18px] leading-[1.25] sm:truncate">
-                    {c.title}
-                  </span>
+                    {/* Machined Solder Via Pads anchored directly on Plaque Port & Reactor Rim */}
+                    <circle
+                      cx={trace.port[0]}
+                      cy={trace.port[1]}
+                      r="3.8"
+                      fill="#14161D"
+                      stroke={isActive ? "#E63216" : "#585E6E"}
+                      strokeWidth="1.2"
+                    />
+                    <circle
+                      cx={trace.port[0]}
+                      cy={trace.port[1]}
+                      r="1.5"
+                      fill={isActive ? "#FFFFFF" : isCharged ? "#E63216" : "#9BA3B5"}
+                    />
+                    <circle
+                      cx={trace.dock[0]}
+                      cy={trace.dock[1]}
+                      r="3.2"
+                      fill="#14161D"
+                      stroke={isActive ? "#FF4A2B" : "#444958"}
+                      strokeWidth="1.1"
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+          )}
 
-                  <span
-                    className={`hidden sm:block sm:col-span-4 text-right font-mono text-[13px] font-semibold uppercase tracking-[0.04em] truncate ${
-                      isSelected ? "text-[#FFFFFF]" : "text-[#3F3F46]"
-                    }`}
-                  >
-                    {shortIssuer} · {c.date}
-                  </span>
-                </button>
-              );
-            })}
+          {/* Top Bank on Mobile (2x3 Grid) / Left Column on Desktop (6 Odd Plaques) */}
+          <div className="relative z-10 order-1 grid grid-cols-2 gap-2.5 lg:flex lg:flex-col lg:gap-6 lg:pl-2">
+            {leftItems.map(({ cred, idx }) =>
+              renderParallelogramPlaque(cred, idx, "left")
+            )}
           </div>
 
-          {/* Right: Sticky 0px Specimen Inspection Plate (Top on Mobile, No transform on sticky wrapper) */}
-          <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-20 bg-[#0A0A0B] text-[#FFFFFF] border border-[#0A0A0B] p-6 sm:p-8 rounded-none overflow-hidden">
-            {/* Top 2px Vermilion Specimen Scan-Rule */}
-            <span
-              ref={plateSeamRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-20"
-            />
-
-            {/* Red Corner Fume Shadow Sticking Firmly to Bottom Border & Corner */}
-            <div
-              ref={plateFumeRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 select-none z-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 340px 140px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.20) 35%, rgba(230, 50, 22, 0.05) 65%, transparent 80%)",
-              }}
-            />
-
-            <div ref={plateInnerRef} className="relative z-10">
-              <div
-                data-cred-swap
-                className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3"
-              >
-                <span className="font-mono tabular-nums text-[13px] font-bold uppercase tracking-[0.07em] text-[#E63216]">
-                  CREDENTIAL {String(activeIdx + 1).padStart(2, "0")} OF{" "}
-                  {String(credentials.length).padStart(2, "0")}
-                </span>
-                <span className="font-mono tabular-nums text-[13px] font-semibold uppercase tracking-[0.06em] text-[#FFFFFF]">
-                  {activeCred.date}
-                </span>
-              </div>
-
-              <div
-                data-cred-swap
-                className="my-6 p-5 bg-[#121316] border border-[rgba(244,243,239,0.14)] flex items-center gap-5 rounded-none"
-              >
-                {activeCred.badge && (
-                  <div className="relative w-16 h-16 shrink-0">
-                    <Image
-                      src={activeCred.badge}
-                      alt={activeCred.title}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                )}
-
-                <div className="min-w-0">
-                  <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-[#E63216]">
-                    {activeCred.issuer}
-                  </span>
-                  <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.15] text-[22px] sm:text-[24px] text-[#FFFFFF] mt-1">
-                    {activeCred.title}
-                  </h3>
-                </div>
-              </div>
-
-              <p
-                data-cred-swap
-                className="font-sans text-[16px] font-normal leading-[1.6] text-[#FFFFFF] max-w-[40ch] mb-6"
-              >
-                {activeCred.description}
-              </p>
-
-              <div
-                data-cred-swap
-                className="pt-4 border-t border-[rgba(244,243,239,0.14)]"
-              >
-                <p className="font-mono text-[13px] font-semibold tracking-[0.03em] text-[#FFFFFF]">
-                  {skillTokens.slice(0, 4).join(" · ")}
-                </p>
-              </div>
+          {/* Center: Balanced 3D Textured Arc Reactor */}
+          <div className="relative z-10 order-2 flex items-center justify-center py-5 lg:py-0 px-1">
+            <div ref={reactorWrapRef} className="w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[405px] xl:max-w-[425px]">
+              <CredentialsReactor
+                credentials={credentials}
+                activeIdx={activeIdx}
+                onSelect={setActiveIdx}
+              />
             </div>
+          </div>
+
+          {/* Bottom Bank on Mobile (2-Col Grid, 5th Centered) / Right Column on Desktop (5 Even Plaques) */}
+          <div className="relative z-10 order-3 grid grid-cols-2 gap-2.5 lg:flex lg:flex-col lg:gap-7 lg:pr-2">
+            {rightItems.map(({ cred, idx }, arrIdx) => (
+              <div
+                key={cred.title}
+                className={
+                  arrIdx === rightItems.length - 1
+                    ? "col-span-2 w-[54%] mx-auto lg:w-full lg:mx-0"
+                    : "w-full"
+                }
+              >
+                {renderParallelogramPlaque(cred, idx, "right")}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom Issuing Authorities Coordinate Bar */}
-        <div className="mt-10 pt-4 border-t border-[rgba(10,10,11,0.14)] flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-[13px] font-bold uppercase tracking-[0.07em] text-[#0A0A0B]">
-            ISSUING AUTHORITIES
-          </span>
-          <span className="font-sans text-[14px] font-semibold text-[#27272A]">
-            {issuers.join(" · ")}
+        {/* Bottom Director's Control & Verification Rail */}
+        <div className="flex items-center gap-4 sm:gap-6 pt-3 lg:pt-4">
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            aria-pressed={!isPlaying}
+            className="h-9 px-4 border border-[#0A0A0B] bg-[#0A0A0B] font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#FFFFFF] hover:bg-[#E63216] hover:border-[#E63216] transition-colors rounded-none shrink-0 min-w-[78px]"
+          >
+            {isPlaying ? "PAUSE" : "PLAY"}
+          </button>
+
+          <div
+            aria-hidden="true"
+            className="relative flex-1 h-[1px] bg-[rgba(10,10,11,0.18)] overflow-hidden"
+          >
+            <div
+              className="absolute top-0 bottom-0 left-0 bg-[#E63216] transition-all duration-500 ease-out"
+              style={{ width: `${((activeIdx + 1) / total) * 100}%` }}
+            />
+          </div>
+
+          <span className="font-mono tabular-nums text-[12px] font-bold uppercase tracking-[0.1em] text-[#0A0A0B] shrink-0">
+            {String(activeIdx + 1).padStart(2, "0")} OF{" "}
+            {String(total).padStart(2, "0")} VERIFIED
           </span>
         </div>
       </div>

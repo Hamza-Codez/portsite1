@@ -140,6 +140,11 @@ section[id] {
   contain-intrinsic-size: 1px 800px;
 }
 
+/* Safe Paint & Layout Isolation (Preserves Exact ScrollTrigger / Anchor Heights) */
+.contain-paint {
+  contain: layout style paint;
+}
+
 /* Sharp 0px Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -252,10 +257,175 @@ input[type="reset"] {
   -webkit-text-stroke: 1.5px rgba(244, 243, 239, 0.78);
 }
 
+/* Shared Professional Anodized Brushed Metallic Red Surface (Hero + Contact) */
+.metallic-red-surface {
+  background-color: #9e1708;
+  background-image:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 118, 92, 0.28) 0%, rgba(220, 44, 20, 0.08) 46%, transparent 72%),
+    linear-gradient(128deg, #6e0e04 0%, #a81a0a 26%, #d92b14 50%, #9b1608 74%, #630c03 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px);
+}
+
+/* Shared Professional Anodized Brushed Metallic Jet-Black Surface (Projects + Trajectory) */
+.metallic-black-surface {
+  background-color: #020202;
+  background-image:
+    radial-gradient(ellipse 80% 52% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 42%, transparent 68%),
+    linear-gradient(128deg, #000000 0%, #050506 28%, #0e0e10 50%, #040405 74%, #000000 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px);
+}
+
 /* Solid Pure White Marble Engraved Hero Wordmark (True SVG Inset Shadow in Hero.tsx) */
 .hero-marble-carved {
   color: #ffffff;
   filter: url(#marble-engraved);
+}
+
+/* Hardware-accelerated microchip 2-red-blink -> light-circulation sequence (CapabilitiesStack3D) */
+@keyframes circuit-double-red-blink {
+
+  0%,
+  3%,
+  17%,
+  21%,
+  37%,
+  100% {
+    opacity: 0;
+  }
+
+  8%,
+  12%,
+  26%,
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-light-circulate {
+
+  0%,
+  37% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  41% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 0.95;
+  }
+
+  95%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.circuit-red-blink {
+  opacity: 0;
+  animation: circuit-double-red-blink 3.2s linear infinite both;
+}
+
+.circuit-light-loop {
+  opacity: 0;
+  stroke-dasharray: 22 78;
+  animation: circuit-light-circulate 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+}
+
+.circuit-light-loop-inner {
+  opacity: 0;
+  stroke-dasharray: 28 72;
+  animation: circuit-light-circulate 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite reverse both;
+}
+
+/* Top-to-bottom sequential red circuit cascade: strictly one plate at a time, slow 8.0s cycle (2.0s/slab) */
+@keyframes plate-cascade-glow {
+  0% {
+    opacity: 0;
+  }
+
+  4% {
+    opacity: 0.92;
+  }
+
+  12% {
+    opacity: 0.62;
+  }
+
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes plate-cascade-trace {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 0.95;
+  }
+
+  16% {
+    stroke-dashoffset: 0;
+    opacity: 0.72;
+  }
+
+  22%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes spine-relay-drop {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  4% {
+    opacity: 0.9;
+  }
+
+  94% {
+    opacity: 0.9;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.plate-cascade-red {
+  opacity: 0;
+  animation: plate-cascade-glow 8s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+.plate-cascade-pulse {
+  opacity: 0;
+  stroke-dasharray: 28 72;
+  animation: plate-cascade-trace 8s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+.spine-relay-beam {
+  opacity: 0;
+  stroke-dasharray: 6 94;
+  animation: spine-relay-drop 8s linear infinite both;
 }
 
 .vertical-axis-label {
@@ -324,5 +494,316 @@ input[type="reset"] {
 
   50% {
     transform: translateY(-10px);
+  }
+}
+
+/* Section 05 Chronology Theater — Grounded Bipedal Bot & Artifact Keyframes */
+@keyframes bot-idle-breathe {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-1.1px);
+  }
+}
+
+@keyframes bot-optic-blink {
+
+  0%,
+  91%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  93% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes artifact-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wave-signal-spark {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.9;
+  }
+
+  88% {
+    opacity: 0.9;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.bot-idle-breathe {
+  animation: bot-idle-breathe 2.8s ease-in-out infinite;
+}
+
+.bot-optic-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bot-optic-blink 5.2s ease-in-out infinite;
+}
+
+.artifact-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: artifact-orbit-slow 20s linear infinite;
+}
+
+.wave-signal-spark {
+  opacity: 0;
+  stroke-dasharray: 4 96;
+  animation: wave-signal-spark 4.6s linear infinite both;
+}
+
+/* Section 06 Credentials Arc Reactor — Fuel Pulse & Core Reveal */
+@keyframes reactor-fuel-pulse {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  84% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes reactor-core-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reactor-fuel-pulse {
+  opacity: 0;
+  stroke-dasharray: 24 76;
+  animation: reactor-fuel-pulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+.reactor-core-reveal {
+  animation: reactor-core-reveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Section 07 Help Desk — Bell Strike, Cap Pulse, Concierge Wave & Speech Reveal */
+@keyframes bell-cap-pulse {
+
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes bell-ring-ripple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.75);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes concierge-wave {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  20% {
+    transform: rotate(-34deg);
+  }
+
+  40% {
+    transform: rotate(-12deg);
+  }
+
+  60% {
+    transform: rotate(-36deg);
+  }
+
+  80% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes concierge-balloon-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.06, 0.06);
+  }
+
+  34% {
+    opacity: 1;
+    transform: translateY(-4px) scale(0.72, 1.16);
+  }
+
+  64% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.06, 0.94);
+  }
+
+  84% {
+    transform: translateY(1px) scale(0.985, 1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes concierge-mouth-signal {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+
+  28% {
+    opacity: 1;
+    transform: scaleY(1.1);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes concierge-voice-bar {
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+.bell-cap-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bell-cap-pulse 2.2s ease-in-out infinite;
+}
+
+.bell-ring-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bell-ring-ripple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.concierge-balloon-pop {
+  animation: concierge-balloon-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.concierge-mouth-signal {
+  transform-origin: bottom center;
+  animation: concierge-mouth-signal 0.24s ease-out both;
+}
+
+.concierge-voice-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: concierge-voice-bar 0.24s ease-in-out infinite;
+}
+
+@keyframes wall-bell-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(22deg);
+  }
+  38% {
+    transform: rotate(-18deg);
+  }
+  58% {
+    transform: rotate(12deg);
+  }
+  78% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes bell-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.wall-bell-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: wall-bell-swing 0.85s ease-out 1;
+}
+
+.bell-arrow-nudge {
+  animation: bell-arrow-nudge 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bot-idle-breathe,
+  .bot-optic-blink,
+  .artifact-orbit-slow,
+  .wave-signal-spark,
+  .reactor-fuel-pulse,
+  .reactor-core-reveal,
+  .bell-cap-pulse,
+  .bell-ring-ripple,
+  .concierge-balloon-pop,
+  .wall-bell-swing,
+  .bell-arrow-nudge {
+    animation: none;
   }
 }

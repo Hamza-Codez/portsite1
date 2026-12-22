@@ -104,42 +104,61 @@ function ProjectCardFace({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-col h-full min-h-0 bg-[#121316] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E63216]"
+      className="group flex flex-col h-full min-h-0 metallic-red-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#FFFFFF]"
     >
       {/* Unobstructed Landscape Image Aperture */}
-      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.12)]">
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(255,255,255,0.22)]">
         <Image
           src={previewSrc}
           alt={`${project.title} preview`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+          sizes="(max-width: 640px) 48vw, (max-width: 1024px) 48vw, 24vw"
           className="object-cover object-top"
           onError={() => onImageError(project.slug)}
         />
       </div>
 
-      {/* Compact Footer Coordinate + Title + Flush Corner Arrow Box */}
-      <div className="flex items-stretch justify-between shrink-0 bg-[#121316]">
-        <div className="min-w-0 flex-1 px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col justify-center">
-          <span className="block font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#E63216] truncate">
-            {indexLabel} · {project.category}
-          </span>
-          <h3 className="mt-0.5 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] leading-[1.1] text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFFFF] truncate">
+      {/* Compact Metallic-Red Footer Coordinate + Tight Squared Corner Arrow Box */}
+      <div className="flex items-stretch justify-between shrink-0 metallic-red-surface">
+        <div className="min-w-0 flex-1 px-2.5 py-1.5 sm:px-3 sm:py-1.5 flex flex-col justify-center">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="block font-mono tabular-nums text-[10.5px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#FFFFFF]/85 leading-none truncate">
+              {indexLabel} · {project.category}
+            </span>
+            <span
+              aria-hidden="true"
+              className="sm:hidden inline-flex items-center justify-center w-4 h-3.5 shrink-0 overflow-visible text-[#FFFFFF]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={3.5}
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                className="w-[18px] h-[18px] shrink-0"
+              >
+                <path d="M5 19L19 5" />
+                <path d="M7 5H19V17" />
+              </svg>
+            </span>
+          </div>
+          <h3 className="mt-1 sm:mt-0.5 font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.02em] leading-[1.15] sm:leading-[1.1] text-[13px] xl:text-[13.5px] text-[#FFFFFF] line-clamp-2 sm:line-clamp-none sm:truncate">
             {project.title}
           </h3>
         </div>
         <span
           aria-hidden="true"
-          className="w-9 sm:w-12 xl:w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
+          className="hidden sm:flex w-9 xl:w-9 aspect-square self-stretch shrink-0 border-l border-[rgba(255,255,255,0.22)] bg-[#060608] items-center justify-center text-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
         >
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth={3}
+            strokeWidth={3.1}
             strokeLinecap="square"
             strokeLinejoin="miter"
-            className="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           >
             <path d="M5 19L19 5" />
             <path d="M7 5H19V17" />
@@ -517,8 +536,9 @@ export function Projects() {
     <section
       ref={sectionRef}
       id="projects"
+      data-scroll-reveal="custom"
       aria-label="Selected Works 3D Exhibition Stage"
-      className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] border-b border-[rgba(244,243,239,0.14)] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none"
+      className="relative w-full metallic-black-surface text-[#FFFFFF] border-b border-[rgba(244,243,239,0.14)] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip rounded-none contain-paint"
     >
       <div className="w-full max-w-[1320px] mx-auto">
         {/* =====================================================================
@@ -547,7 +567,7 @@ export function Projects() {
               ref={sloganUpperRef}
               onMouseMove={(e) => handleSloganTilt(sloganUpperRef.current, e)}
               onMouseLeave={() => resetSloganTilt(sloganUpperRef.current)}
-              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden will-change-transform"
+              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden"
               style={{ transformStyle: "preserve-3d" }}
             >
               {/* Miniature Molded Dark-Zinc Scale Pattern in Vacant Bottom-Right Corner */}
@@ -607,7 +627,7 @@ export function Projects() {
               ref={sloganLowerRef}
               onMouseMove={(e) => handleSloganTilt(sloganLowerRef.current, e)}
               onMouseLeave={() => resetSloganTilt(sloganLowerRef.current)}
-              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden will-change-transform"
+              className="relative h-full w-full flex flex-col justify-between p-3 sm:p-5 lg:px-6 lg:py-5 border border-[rgba(244,243,239,0.16)] bg-[#0E0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-12px_26px_rgba(0,0,0,0.7),0_14px_28px_rgba(0,0,0,0.55)] rounded-none overflow-hidden"
               style={{ transformStyle: "preserve-3d" }}
             >
               {/* Miniature Molded Dark-Zinc Scale Pattern in Vacant Top-Right Corner */}
@@ -692,7 +712,7 @@ export function Projects() {
                   ref={(el) => {
                     prismRefs.current[slotIdx] = el;
                   }}
-                  className="relative w-full h-full will-change-transform"
+                  className="relative w-full h-full"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   {/* Top 2px Vermilion Scan-Rule (Pulses on 3D Flip & Hover) */}

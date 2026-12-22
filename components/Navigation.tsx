@@ -7,20 +7,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 
 const NAV_LINKS = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
-  { name: "Writing", href: "/writing" },
-  { name: "About", href: "/about" },
-] as const;
-
-const HOME_SCENES = [
-  { id: "manifesto", label: "Manifesto" },
-  { id: "projects", label: "Works" },
-  { id: "capabilities", label: "Disciplines" },
-  { id: "journey", label: "Trajectory" },
-  { id: "credentials", label: "Credentials" },
-  { id: "contact", label: "Contact" },
+  { index: "01", name: "Home", href: "/" },
+  { index: "02", name: "Projects", href: "/projects" },
+  { index: "03", name: "Services", href: "/services" },
+  { index: "04", name: "Writing", href: "/writing" },
+  { index: "05", name: "About", href: "/about" },
 ] as const;
 
 export function Navigation() {
@@ -136,7 +127,7 @@ export function Navigation() {
         </nav>
       </header>
 
-      {/* Edge-to-Edge 0px Mobile Navigation Drawer + Dismissible Backdrop */}
+      {/* Editorial Class-A Mobile Navigation Sheet + Dismissible Backdrop */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
@@ -146,64 +137,72 @@ export function Navigation() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: 0.18 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 top-14 z-30 md:hidden bg-[#0A0A0B]/75"
+              className="fixed inset-0 top-14 z-30 md:hidden bg-[#000000]/80"
             />
             <motion.div
               key="mobile-nav-drawer"
               id="mobile-navigation"
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="fixed top-14 inset-x-0 z-40 md:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-[#0A0A0B] border-b border-[rgba(244,243,239,0.14)] pb-[env(safe-area-inset-bottom)] rounded-none"
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-14 inset-x-0 z-40 md:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain metallic-black-surface border-b-2 border-[#E63216] pb-[env(safe-area-inset-bottom)] rounded-none shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
             >
-              <div className="flex flex-col divide-y divide-[rgba(244,243,239,0.14)]">
-                {NAV_LINKS.map((item) => {
+              {/* Primary Editorial Route List (01..05) with Slow Graceful Slide-Right Cascade */}
+              <div className="flex flex-col divide-y divide-[rgba(255,255,255,0.1)]">
+                {NAV_LINKS.map((item, idx) => {
                   const active = isActive(item.href);
                   return (
-                    <Link
+                    <motion.div
                       key={item.name}
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`min-h-[48px] flex items-center justify-between py-3.5 px-6 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors rounded-none ${
-                        active
-                          ? "bg-[#121316] text-[#E63216]"
-                          : "text-[#FFFFFF] hover:bg-[#121316]"
-                      }`}
+                      initial={{ opacity: 0, x: -24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.48,
+                        delay: 0.06 + idx * 0.09,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     >
-                      <span>{item.name}</span>
-                      {active && <DirectionalArrow direction="right" />}
-                    </Link>
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`relative min-h-[56px] flex items-center justify-between px-5 py-3.5 transition-colors rounded-none border-l-[3px] ${
+                          active
+                            ? "border-l-[#E63216] bg-[rgba(230,50,22,0.08)] text-[#FFFFFF]"
+                            : "border-l-transparent text-[#FFFFFF]/85 hover:text-[#FFFFFF] hover:bg-[rgba(255,255,255,0.03)]"
+                        }`}
+                      >
+                        <div className="flex items-baseline gap-4">
+                          <span
+                            className={`font-mono text-[11px] font-bold tabular-nums tracking-[0.1em] ${
+                              active ? "text-[#E63216]" : "text-[#FFFFFF]/40"
+                            }`}
+                          >
+                            {item.index}
+                          </span>
+                          <span className="font-[family-name:var(--font-space-grotesk)] text-[21px] font-bold uppercase tracking-[-0.03em] leading-none">
+                            {item.name}
+                          </span>
+                        </div>
+
+                        <span
+                          className={
+                            active ? "text-[#E63216]" : "text-[#FFFFFF]/35"
+                          }
+                        >
+                          <DirectionalArrow
+                            direction={active ? "right" : "up-right"}
+                            className="w-4 h-4"
+                          />
+                        </span>
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </div>
-
-              {pathname === "/" && (
-                <div className="border-t border-[rgba(244,243,239,0.14)] px-6 py-4 bg-[#121316]">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] mb-2.5">
-                    Index
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-[rgba(244,243,239,0.14)]">
-                    {HOME_SCENES.map((scene) => (
-                      <a
-                        key={scene.id}
-                        href={`#${scene.id}`}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`min-h-[44px] py-2.5 px-2 flex items-center justify-center text-center font-mono text-[11px] uppercase tracking-[0.08em] border-r border-b border-[rgba(244,243,239,0.14)] transition-colors rounded-none ${
-                          activeSectionId === scene.id
-                            ? "bg-[#E63216] text-[#FFFFFF] font-bold"
-                            : "bg-[#0A0A0B] text-[#FFFFFF] hover:text-[#FFFFFF]"
-                        }`}
-                      >
-                        {scene.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
             </motion.div>
           </>
         )}

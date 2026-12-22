@@ -114,45 +114,48 @@ export function Hero() {
         );
       }
 
-      // 2. Scrubbed Z-Axis Depth Parallax on Scroll Exit (Outer Wrappers)
-      const scrubConfig = {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.6,
-      };
+      // 2. Scrubbed Z-Axis Depth Parallax on Scroll Exit (Desktop md+ Only — Keeps Mobile 120Hz Native)
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const scrubConfig = {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+        };
 
-      if (archBgRef.current) {
-        gsap.to(archBgRef.current, {
-          y: 16,
-          scale: 1.04,
-          ease: "none",
-          scrollTrigger: scrubConfig,
-        });
-      }
-      if (leftWordRef.current) {
-        gsap.to(leftWordRef.current, {
-          x: -24,
-          y: 28,
-          ease: "none",
-          scrollTrigger: scrubConfig,
-        });
-      }
-      if (rightWordRef.current) {
-        gsap.to(rightWordRef.current, {
-          x: 24,
-          y: 28,
-          ease: "none",
-          scrollTrigger: scrubConfig,
-        });
-      }
-      if (portraitRef.current) {
-        gsap.to(portraitRef.current, {
-          y: -18,
-          ease: "none",
-          scrollTrigger: scrubConfig,
-        });
-      }
+        if (archBgRef.current) {
+          gsap.to(archBgRef.current, {
+            y: 16,
+            scale: 1.04,
+            ease: "none",
+            scrollTrigger: scrubConfig,
+          });
+        }
+        if (leftWordRef.current) {
+          gsap.to(leftWordRef.current, {
+            x: -24,
+            y: 28,
+            ease: "none",
+            scrollTrigger: scrubConfig,
+          });
+        }
+        if (rightWordRef.current) {
+          gsap.to(rightWordRef.current, {
+            x: 24,
+            y: 28,
+            ease: "none",
+            scrollTrigger: scrubConfig,
+          });
+        }
+        if (portraitRef.current) {
+          gsap.to(portraitRef.current, {
+            y: -18,
+            ease: "none",
+            scrollTrigger: scrubConfig,
+          });
+        }
+      });
     }, heroRef);
 
     return () => ctx.revert();
@@ -246,22 +249,28 @@ export function Hero() {
       </svg>
 
       {/* =========================================================================
-          UPPER PLANE: INTERNATIONAL VERMILION (#E63216) + SCULPTED OVAL NICHE
+          UPPER PLANE: PROFESSIONAL ANODIZED METALLIC RED + ARCHITECTURAL WINDOW
           ========================================================================= */}
-      <div className="w-full bg-[#E63216] text-[#FFFFFF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.2)] relative overflow-hidden">
+      <div className="w-full metallic-red-surface text-[#FFFFFF] pt-20 sm:pt-24 lg:pt-28 border-b border-[rgba(244,243,239,0.22)] relative overflow-hidden">
         {/* Flowing Dark Obsidian Silk String Ribbon (Supports Background, z-0) */}
         <HeroSilkRibbon />
 
         {/* Mobile-Only Hanging Mascot Dropping From Navbar After 2s */}
         <MobileNavCharacter />
 
-        {/* Recessed Vermilion Architectural Rectangular Window (Right-Aligned on Mobile, Centered on sm+, z-0) */}
+        {/* Recessed Anodized Metallic Red Architectural Rectangular Window */}
         <div
           ref={archBgRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 flex items-start justify-end pt-20 pr-4 sm:items-center sm:justify-center sm:pt-12 sm:pr-0 sm:pb-2 select-none will-change-transform"
+          className="pointer-events-none absolute inset-0 z-0 flex items-start justify-end pt-20 pr-4 sm:items-center sm:justify-center sm:pt-12 sm:pr-0 sm:pb-2 select-none"
         >
-          <div className="relative w-[195px] h-[275px] min-[420px]:w-[225px] min-[420px]:h-[310px] sm:w-[240px] sm:h-[420px] lg:w-[295px] lg:h-[510px] xl:w-[325px] xl:h-[550px] rounded-none border-[6px] sm:border-[10px] border-[#F04529] bg-[#D62A10] shadow-[inset_0_16px_36px_rgba(110,12,2,0.42),0_0_0_1px_rgba(255,150,128,0.28)]" />
+          <div
+            className="relative w-[195px] h-[275px] min-[420px]:w-[225px] min-[420px]:h-[310px] sm:w-[240px] sm:h-[420px] lg:w-[295px] lg:h-[510px] xl:w-[325px] xl:h-[550px] rounded-none border-[6px] sm:border-[10px] border-[#D93D24]/80 shadow-[inset_0_18px_40px_rgba(48,4,0,0.58),0_0_0_1px_rgba(255,172,150,0.26)]"
+            style={{
+              background:
+                "linear-gradient(155deg, #8F1507 0%, #B31D0B 48%, #6D0E04 100%)",
+            }}
+          />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
@@ -270,12 +279,12 @@ export function Hero() {
             {/* First Name (HAMZA): Top-Left Stacked on Mobile, Left Flanking on sm+ */}
             <div
               ref={leftWordRef}
-              className="col-start-1 row-start-1 self-end z-10 select-none text-left sm:self-auto sm:text-right sm:pr-3 lg:pr-4 will-change-transform"
+              className="col-start-1 row-start-1 self-end z-10 select-none text-left sm:self-auto sm:text-right sm:pr-3 lg:pr-4"
             >
               <span
                 ref={leftWordInnerRef}
                 data-text="HAMZA"
-                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block"
               >
                 HAMZA
               </span>
@@ -284,7 +293,7 @@ export function Hero() {
             {/* Cutout Portrait: Enlarged Right-Aligned on Mobile, Centered In Front on sm+ */}
             <div
               ref={portraitRef}
-              className="col-start-2 row-start-1 row-span-2 justify-self-end relative z-20 shrink-0 -ml-4 sm:-mx-8 lg:-mx-12 w-[185px] min-[420px]:w-[215px] sm:w-[220px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none will-change-transform"
+              className="col-start-2 row-start-1 row-span-2 justify-self-end relative z-20 shrink-0 -ml-4 sm:-mx-8 lg:-mx-12 w-[185px] min-[420px]:w-[215px] sm:w-[220px] lg:w-[285px] xl:w-[325px] aspect-[4/5] pointer-events-none"
             >
               <Image
                 src={PORTRAIT}
@@ -299,25 +308,25 @@ export function Hero() {
             {/* Last Name (AHMAD): Bottom-Left Stacked on Mobile, Right Flanking on sm+ */}
             <div
               ref={rightWordRef}
-              className="col-start-1 row-start-2 self-start mt-1 z-10 select-none text-left sm:self-auto sm:mt-0 sm:pl-3 lg:pl-4 will-change-transform"
+              className="col-start-1 row-start-2 self-start mt-1 z-10 select-none text-left sm:self-auto sm:mt-0 sm:pl-3 lg:pl-4"
             >
               <span
                 ref={rightWordInnerRef}
                 data-text="AHMAD"
-                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block will-change-transform"
+                className="hero-marble-carved font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.88] text-[clamp(2.5rem,12.5vw,4.25rem)] sm:text-[clamp(1.85rem,9vw,9.75rem)] whitespace-nowrap block"
               >
                 AHMAD
               </span>
             </div>
           </div>
 
-          {/* Flanking Editorial Thesis & Sharp 0px CTAs */}
-          <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 items-end gap-6 pb-8 sm:pb-10 pt-4 sm:pt-6">
-            <div data-hero-cta className="lg:col-span-5 space-y-2">
+          {/* Flanking Editorial Thesis & Sharp 0px CTAs (Single-Row Parallelograms on Mobile) */}
+          <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 items-end gap-4 sm:gap-6 pb-8 sm:pb-10 pt-2 sm:pt-6">
+            <div data-hero-cta className="lg:col-span-5 space-y-1.5 sm:space-y-2">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B]">
                 FULL-STACK &amp; AI SYSTEMS
               </p>
-              <p className="font-sans text-[15px] sm:text-base leading-[1.55] text-[#FFFFFF] max-w-[38ch]">
+              <p className="font-sans text-[14px] sm:text-base leading-[1.5] sm:leading-[1.55] text-[#FFFFFF] max-w-[38ch]">
                 Engineering resilient cloud architectures, bounded agentic
                 workflows, and strict TypeScript web systems built to outlast
                 year two.
@@ -328,21 +337,27 @@ export function Hero() {
 
             <div
               data-hero-cta
-              className="lg:col-span-4 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end items-stretch sm:items-center gap-3"
+              className="lg:col-span-4 flex flex-row items-center justify-end sm:justify-start lg:justify-end gap-2.5 sm:gap-3 pr-1 sm:pr-0"
             >
+              {/* VIEW WORK Button (Compact Parallelogram on Mobile, Standard on sm+) */}
               <Link
                 href="/#projects"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="min-h-[36px] sm:min-h-[44px] min-w-[118px] sm:min-w-0 inline-flex items-center justify-center px-3.5 py-2 sm:px-5 sm:py-3 bg-[#0A0A0B] hover:bg-[#121316] text-[#FFFFFF] font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors rounded-none -skew-x-[14deg] sm:skew-x-0 shadow-[3px_3px_0_rgba(0,0,0,0.35)] sm:shadow-none"
               >
-                <span>View Work</span>
-                <DirectionalArrow direction="up-right" />
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 skew-x-[14deg] sm:skew-x-0 whitespace-nowrap">
+                  <span>View Work</span>
+                  <DirectionalArrow direction="up-right" className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </span>
               </Link>
+              {/* CONTACT Button (Compact Parallelogram on Mobile, Standard on sm+) */}
               <Link
                 href="/#contact"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#FFFFFF] border border-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
+                className="min-h-[36px] sm:min-h-[44px] min-w-[118px] sm:min-w-0 inline-flex items-center justify-center px-3.5 py-2 sm:px-5 sm:py-3 bg-transparent hover:bg-[#0A0A0B]/15 text-[#FFFFFF] border border-[#FFFFFF] font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors rounded-none -skew-x-[14deg] sm:skew-x-0"
               >
-                <span>Contact</span>
-                <DirectionalArrow direction="right" />
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 skew-x-[14deg] sm:skew-x-0 whitespace-nowrap">
+                  <span>Contact</span>
+                  <DirectionalArrow direction="right" className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </span>
               </Link>
             </div>
           </div>
