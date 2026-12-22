@@ -103,7 +103,7 @@ export function TransmissionConsole({
       }
 
       setErrorMessage("");
-      const prewritten = `Hi Hamza, I'm ${trimmedName}. I'd like to discuss a ${selectedCategory} project with you.`;
+      const prewritten = `Hi Hamza, I'm ${trimmedName} — interested in ${selectedCategory}.`;
       const waUrl = `https://wa.me/${profile.phoneHref}?text=${encodeURIComponent(prewritten)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
 
@@ -246,6 +246,30 @@ export function TransmissionConsole({
 
       <div className="relative z-10 px-3.5 sm:px-6 pt-2.5 sm:pt-3 pb-3.5 sm:pb-4">
         {status === "success" ? (
+          isMobile && deliveryMode === "whatsapp" ? (
+            <div ref={confirmRef} className="py-2.5 space-y-3 rounded-none">
+              <div
+                data-confirm-item
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#E63216]"
+              >
+                WHATSAPP READY · {selectedCategory.toUpperCase()}
+              </div>
+              <p
+                data-confirm-item
+                className="font-sans text-[14px] leading-[1.45] text-[#FFFFFF]"
+              >
+                Message ready in WhatsApp. Hit send to connect.
+              </p>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="w-full min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-[#FFFFFF]/80 hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-semibold uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
+              >
+                <span>NEW INQUIRY</span>
+                <DirectionalArrow direction="right" />
+              </button>
+            </div>
+          ) : (
           <div ref={confirmRef} className="py-6 space-y-6 rounded-none">
             <div
               data-confirm-item
@@ -321,6 +345,7 @@ export function TransmissionConsole({
               </button>
             </div>
           </div>
+          )
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-2 sm:space-y-2.5">
             {/* Hidden Anti-Spam Honeypot */}
@@ -446,14 +471,11 @@ export function TransmissionConsole({
               </div>
             )}
 
-            {/* Accessible inline screen-reader / mobile error fallback */}
+            {/* Form errors are surfaced directly in the Assistant card with warning icon */}
             {status === "error" && errorMessage ? (
-              <div
-                role="alert"
-                className="border-l-2 border-[#E63216] bg-[#050506] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] rounded-none"
-              >
-                CHECK · {errorMessage}
-              </div>
+              <span role="alert" className="sr-only">
+                {errorMessage}
+              </span>
             ) : null}
 
             {/* Ticket Footer Submit Row (WhatsApp Dispatch on Mobile, Standard Email Inquiry on Desktop) */}

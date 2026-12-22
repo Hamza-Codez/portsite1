@@ -104,10 +104,11 @@ function ProjectCardFace({
   return (
     <Link
       href={`/projects/${project.slug}`}
+      aria-label={`View ${project.title}`}
       className="group flex flex-col h-full min-h-0 metallic-red-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#FFFFFF]"
     >
-      {/* Unobstructed Landscape Image Aperture */}
-      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#0A0A0B] border-b border-[rgba(255,255,255,0.22)]">
+      {/* Unobstructed Landscape Image Aperture (Full-Bleed Preview on Mobile) */}
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#0A0A0B] sm:border-b border-[rgba(255,255,255,0.22)]">
         <Image
           src={previewSrc}
           alt={`${project.title} preview`}
@@ -118,8 +119,8 @@ function ProjectCardFace({
         />
       </div>
 
-      {/* Compact Metallic-Red Footer Coordinate + Tight Squared Corner Arrow Box */}
-      <div className="flex items-stretch justify-between shrink-0 metallic-red-surface">
+      {/* Compact Metallic-Red Footer Coordinate + Tight Squared Corner Arrow Box (sm+ Only) */}
+      <div className="hidden sm:flex items-stretch justify-between shrink-0 metallic-red-surface">
         <div className="min-w-0 flex-1 px-2.5 py-1.5 sm:px-3 sm:py-1.5 flex flex-col justify-center">
           <div className="flex items-center justify-between gap-1.5">
             <span className="block font-mono tabular-nums text-[10.5px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#FFFFFF]/85 leading-none truncate">

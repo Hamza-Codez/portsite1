@@ -260,7 +260,7 @@ export function Connect() {
       if (event.type === "success") {
         botSpeak(
           event.mode === "whatsapp"
-            ? `WhatsApp opened, ${event.name} — hit send and Hamza will reply shortly!`
+            ? `WhatsApp opened, ${event.name} — just hit send!`
             : event.mode === "delivered"
               ? `Inquiry sent, ${event.name}! Expect a direct reply within 24 hours.`
               : `Mail draft opened for you, ${event.name}. Hit send and we're rolling!`,
@@ -369,8 +369,8 @@ export function Connect() {
                 onRingBell={handleRingBell}
               />
 
-              {/* Left-Aligned Express WhatsApp Ticket Form Beside the Right Glass Lift Shaft */}
-              <div className="relative z-20 -mt-[205px] min-[400px]:-mt-[228px] sm:-mt-[268px] w-[79%] max-w-[344px]">
+              {/* Left-Aligned Express WhatsApp Inquiry Form Cleanly Below the Bot Walkway */}
+              <div className="relative z-20 -mt-[180px] min-[400px]:-mt-[202px] sm:-mt-[244px] w-[79%] max-w-[344px]">
                 <TransmissionConsole
                   variant="mobile"
                   onConciergeEvent={handleConciergeEvent}

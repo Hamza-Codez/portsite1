@@ -722,43 +722,66 @@ export function HelpDeskBot({
 
   return (
     <div className="relative w-full max-w-[470px] mx-auto lg:mx-0 select-none">
-      {/* Fresh Air-Filled Balloon Speech Bubble */}
-      <div className="relative min-h-[58px] lg:min-h-[78px] mb-1 flex items-end">
+      {/* Fixed-Height Air-Filled Balloon Speech Bubble (Zero Vertical Shift Across All Messages) */}
+      <div className="relative h-[82px] lg:h-[86px] mb-1 flex items-end">
         {concierge.message ? (
           <div
             key={concierge.nonce}
-            role="status"
-            aria-live="polite"
+            role={concierge.mood === "alert" ? "alert" : "status"}
+            aria-live={concierge.mood === "alert" ? "assertive" : "polite"}
             style={{ transformOrigin: `${clampedPointerPct}% 100%` }}
-            className={`relative w-full bg-[#0A0A0B] text-[#FFFFFF] border px-3.5 py-2 lg:px-4 lg:py-3 rounded-none shadow-[0_14px_28px_rgba(10,10,11,0.44)] concierge-balloon-pop ${concierge.mood === "alert"
-              ? "border-[#FFFFFF]"
-              : "border-[rgba(255,255,255,0.28)]"
-              }`}
+            className={`relative w-full h-[76px] lg:h-[80px] flex flex-col justify-center metallic-black-surface text-[#FFFFFF] border px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-none shadow-[0_14px_28px_rgba(0,0,0,0.52)] concierge-balloon-pop ${
+              concierge.mood === "alert"
+                ? "border-[#E63216] border-l-[3px]"
+                : "border-[rgba(255,255,255,0.28)]"
+            }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-0.5">
-              <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#E63216]">
-                {concierge.speaker === "bell"
-                  ? "STUDIO · RINGING"
-                  : concierge.mood === "alert"
-                    ? "ASSISTANT · CHECK INPUT"
-                    : concierge.mood === "salute"
-                      ? "ASSISTANT · SENT"
-                      : concierge.zone === "form"
-                        ? "ASSISTANT · LISTENING"
-                        : "ASSISTANT · ONLINE"}
+            <div className="flex items-center justify-between gap-2 mb-1 shrink-0">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#E63216]">
+                {concierge.mood === "alert" && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="square"
+                    strokeLinejoin="miter"
+                    className="w-3.5 h-3.5 text-[#E63216] shrink-0"
+                  >
+                    <path d="M12 3 2 20h20L12 3z" />
+                    <line x1="12" y1="9" x2="12" y2="14" />
+                    <circle cx="12" cy="17.2" r="0.8" fill="currentColor" />
+                  </svg>
+                )}
+                <span>
+                  {concierge.speaker === "bell"
+                    ? "STUDIO · RINGING"
+                    : concierge.mood === "alert"
+                      ? "CHECK INPUT"
+                      : concierge.mood === "salute"
+                        ? "ASSISTANT · SENT"
+                        : concierge.zone === "form"
+                          ? "ASSISTANT · LISTENING"
+                          : "ASSISTANT · ONLINE"}
+                </span>
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#FFFFFF]/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E63216] animate-pulse" />
-                <span>LIVE</span>
+                <span>{concierge.mood === "alert" ? "ACTION" : "LIVE"}</span>
               </span>
             </div>
-            <p className="font-sans text-[13.5px] sm:text-[14px] font-medium leading-[1.4] text-[#FFFFFF]">
+            <p className="font-sans text-[13px] sm:text-[13.5px] font-medium leading-[1.34] text-[#FFFFFF] line-clamp-2">
               {concierge.message}
             </p>
             <span
               aria-hidden="true"
               style={{ left: `${clampedPointerPct}%` }}
-              className="absolute -bottom-[6px] -translate-x-1/2 w-3 h-3 bg-[#0A0A0B] border-r border-b border-[rgba(255,255,255,0.28)] rotate-45 transition-all duration-300"
+              className={`absolute -bottom-[6px] -translate-x-1/2 w-3 h-3 bg-[#050506] border-r border-b rotate-45 transition-all duration-300 ${
+                concierge.mood === "alert"
+                  ? "border-[#E63216]"
+                  : "border-[rgba(255,255,255,0.28)]"
+              }`}
             />
             {/* Crisp Signal Stem Connecting Straight Down Toward Bot Mouth / Bell */}
             <span
@@ -774,7 +797,7 @@ export function HelpDeskBot({
         ) : (
           <div className="w-full pb-1">
             <span className="inline-block font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#FFFFFF]/85">
-              RING THE BELL 3 TIMES TO SUMMON CONCIERGE
+              RING THE BELL 3 TIMES TO SUMMON ASSISTANT
             </span>
           </div>
         )}
