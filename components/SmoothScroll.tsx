@@ -63,11 +63,9 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
   // Overscroll edge tension refs (desktop wheel only)
   const topFumeRef = useRef<HTMLDivElement | null>(null);
   const topSeamRef = useRef<HTMLDivElement | null>(null);
-  const topLabelRef = useRef<HTMLDivElement | null>(null);
 
   const bottomFumeRef = useRef<HTMLDivElement | null>(null);
   const bottomSeamRef = useRef<HTMLDivElement | null>(null);
-  const bottomLabelRef = useRef<HTMLDivElement | null>(null);
 
   // Cached velocity-frame elements (populated once per route on desktop)
   const velocityFramesRef = useRef<Array<{ el: HTMLElement; dir: number }>>([]);
@@ -206,9 +204,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
           transformOrigin: "center center",
         });
       }
-      if (topLabelRef.current) {
-        gsap.set(topLabelRef.current, { opacity: 0, y: -8 });
-      }
       if (bottomFumeRef.current) {
         gsap.set(bottomFumeRef.current, {
           opacity: 0,
@@ -222,9 +217,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
           opacity: 0,
           transformOrigin: "center center",
         });
-      }
-      if (bottomLabelRef.current) {
-        gsap.set(bottomLabelRef.current, { opacity: 0, y: 8 });
       }
     });
 
@@ -304,15 +296,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
           overwrite: "auto",
         });
       }
-      if (topLabelRef.current) {
-        gsap.to(topLabelRef.current, {
-          opacity: 0,
-          y: -8,
-          duration: 0.4,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
-      }
 
       if (bottomFumeRef.current) {
         gsap.to(bottomFumeRef.current, {
@@ -329,15 +312,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
           opacity: 0,
           duration: 0.5,
           ease: "power3.out",
-          overwrite: "auto",
-        });
-      }
-      if (bottomLabelRef.current) {
-        gsap.to(bottomLabelRef.current, {
-          opacity: 0,
-          y: 8,
-          duration: 0.4,
-          ease: "power2.out",
           overwrite: "auto",
         });
       }
@@ -379,15 +353,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
             overwrite: "auto",
           });
         }
-        if (topLabelRef.current && topTension > 0.22) {
-          gsap.to(topLabelRef.current, {
-            opacity: Math.min(0.95, topTension),
-            y: 0,
-            duration: 0.24,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
       }
 
       if (atBottomOverscroll) {
@@ -407,15 +372,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
             scaleX: 0.16 + bottomTension * 0.84,
             opacity: 1,
             duration: 0.22,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
-        if (bottomLabelRef.current && bottomTension > 0.22) {
-          gsap.to(bottomLabelRef.current, {
-            opacity: Math.min(0.95, bottomTension),
-            y: 0,
-            duration: 0.24,
             ease: "power2.out",
             overwrite: "auto",
           });
@@ -621,13 +577,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
             aria-hidden="true"
             className="pointer-events-none fixed top-0 left-0 right-0 h-[2px] bg-[#E63216] z-[75] select-none"
           />
-          <div
-            ref={topLabelRef}
-            aria-hidden="true"
-            className="pointer-events-none fixed top-2.5 left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
-          >
-            DATUM · 00.0%
-          </div>
 
           {/* Bottom Boundary Overscroll Edge Tension */}
           <div
@@ -644,13 +593,6 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
             aria-hidden="true"
             className="pointer-events-none fixed bottom-0 left-0 right-0 h-[2px] bg-[#E63216] z-[75] select-none"
           />
-          <div
-            ref={bottomLabelRef}
-            aria-hidden="true"
-            className="pointer-events-none fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[75] px-2.5 py-0.5 bg-[#0A0A0B] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF] select-none rounded-none"
-          >
-            TERMINUS · 100%
-          </div>
         </>
       )}
     </>

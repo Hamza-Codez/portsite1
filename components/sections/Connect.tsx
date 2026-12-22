@@ -218,7 +218,7 @@ export function Connect() {
 
       if (event.type === "focus") {
         const focusCopy: Record<typeof event.field, string> = {
-          name: "Peeking over — good, now I know who to print on the ticket.",
+          name: "Peeking over — good, now I know who I'm introducing.",
           email: "Promise: zero spam, strictly direct engineering replies.",
           brief: "Let's see what we're building — drop the stack or timeline.",
         };
@@ -238,30 +238,32 @@ export function Connect() {
       if (event.type === "error") {
         const errorCopy: Record<typeof event.code, string> = {
           empty:
-            "A blank ticket? Bold strategy — drop a name, email, and brief first.",
+            "An empty brief? Drop your name, email, and project details first.",
           "missing-name":
-            "Mystery client! Add your name so Hamza knows who to greet.",
+            "Add your name so Hamza knows who he's replying to.",
           "invalid-email":
             "That email looks suspiciously unreachable. Mind checking the @?",
           "short-brief":
             "Give me at least one sentence so I can brief Hamza properly.",
           network:
-            "Hit static on the wire — try WhatsApp or copy the email right below.",
+            "Hit static on the wire — try WhatsApp or email directly.",
         };
         botSpeak(errorCopy[event.code], "alert", "form");
         return;
       }
 
       if (event.type === "transmitting") {
-        botSpeak("Routing Ticket N° 0001 straight to Hamza's desk...", "look-form", "form");
+        botSpeak("Routing your inquiry straight to Hamza's inbox...", "look-form", "form");
         return;
       }
 
       if (event.type === "success") {
         botSpeak(
-          event.mode === "delivered"
-            ? `Ticket dispatched, ${event.name}! Expect a direct reply within 24 hours.`
-            : `Mail draft opened for you, ${event.name}. Hit send and we're rolling!`,
+          event.mode === "whatsapp"
+            ? `WhatsApp opened, ${event.name} — hit send and Hamza will reply shortly!`
+            : event.mode === "delivered"
+              ? `Inquiry sent, ${event.name}! Expect a direct reply within 24 hours.`
+              : `Mail draft opened for you, ${event.name}. Hit send and we're rolling!`,
           "salute",
           "home"
         );
@@ -269,7 +271,7 @@ export function Connect() {
       }
 
       if (event.type === "reset") {
-        botSpeak("Fresh ticket loaded. What are we building next?", "wave", "home");
+        botSpeak("Fresh form ready. What are we building next?", "wave", "home");
       }
     },
     [botSpeak]
@@ -358,7 +360,7 @@ export function Connect() {
             </p>
 
             {/* Seamless Curved Bot Runway Wrapping Around the Right of the Left-Aligned Ticket Form */}
-            <div className="relative">
+            <div className="relative pb-12">
               <HelpDeskBot
                 variant="mobile"
                 concierge={concierge}
@@ -367,13 +369,16 @@ export function Connect() {
                 onRingBell={handleRingBell}
               />
 
-              {/* Left-Aligned Minimalistic Ticket Form Cleanly Beside the Right Glass Lift Shaft */}
+              {/* Left-Aligned Express WhatsApp Ticket Form Beside the Right Glass Lift Shaft */}
               <div className="relative z-20 -mt-[205px] min-[400px]:-mt-[228px] sm:-mt-[268px] w-[79%] max-w-[344px]">
-                <TransmissionConsole onConciergeEvent={handleConciergeEvent} />
+                <TransmissionConsole
+                  variant="mobile"
+                  onConciergeEvent={handleConciergeEvent}
+                />
               </div>
 
-              {/* Social Icons (GitHub & LinkedIn) Tucked Directly Below the Glass Lift */}
-              <div className="absolute right-0 bottom-0.5 z-20 flex items-center gap-1.5">
+              {/* Social Icons (GitHub & LinkedIn) Stacked Vertically Cleanly Below the Glass Lift */}
+              <div className="absolute right-2.5 bottom-0 z-20 flex flex-col items-center gap-1.5">
                 {githubSocial && (
                   <a
                     href={githubSocial.href}

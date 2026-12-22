@@ -14,7 +14,24 @@ const CATEGORIES = [
 
 export type ScopeCategory = (typeof CATEGORIES)[number];
 type DispatchStatus = "idle" | "transmitting" | "success" | "error";
-type DeliveryMode = "delivered" | "mailto_fallback";
+type DeliveryMode = "delivered" | "mailto_fallback" | "whatsapp";
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-4 h-4 shrink-0"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
 
 export type ConciergeFormEvent =
   | { type: "scope"; category: ScopeCategory }
@@ -26,12 +43,15 @@ export type ConciergeFormEvent =
   | { type: "reset" };
 
 interface TransmissionConsoleProps {
+  variant?: "desktop" | "mobile";
   onConciergeEvent?: (event: ConciergeFormEvent) => void;
 }
 
 export function TransmissionConsole({
+  variant = "desktop",
   onConciergeEvent,
 }: TransmissionConsoleProps) {
+  const isMobile = variant === "mobile";
   const [selectedCategory, setSelectedCategory] =
     React.useState<ScopeCategory>("Full-Stack");
   const [name, setName] = React.useState("");
@@ -72,6 +92,27 @@ export function TransmissionConsole({
     event.preventDefault();
 
     const trimmedName = name.trim();
+
+    // Mobile Express WhatsApp Dispatch (Scope + Name -> Pre-written WhatsApp message)
+    if (isMobile) {
+      if (!trimmedName) {
+        setStatus("error");
+        setErrorMessage("Enter your name first.");
+        onConciergeEvent?.({ type: "error", code: "missing-name" });
+        return;
+      }
+
+      setErrorMessage("");
+      const prewritten = `Hi Hamza, I'm ${trimmedName}. I'd like to discuss a ${selectedCategory} project with you.`;
+      const waUrl = `https://wa.me/${profile.phoneHref}?text=${encodeURIComponent(prewritten)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      setDeliveryMode("whatsapp");
+      setStatus("success");
+      onConciergeEvent?.({ type: "success", mode: "whatsapp", name: trimmedName });
+      return;
+    }
+
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
 
@@ -175,23 +216,22 @@ export function TransmissionConsole({
   };
 
   return (
-    <div className="relative w-full bg-[#0A0A0B] text-[#FFFFFF] rounded-none shadow-[0_24px_54px_rgba(10,10,11,0.34)]">
-      {/* Ticket Header Stub */}
-      <div className="relative px-3.5 sm:px-6 pt-2.5 sm:pt-3.5 pb-2 sm:pb-2.5 flex items-center justify-between gap-2">
+    <div
+      className="relative w-full metallic-black-surface text-[#FFFFFF] border border-[rgba(255,255,255,0.18)] rounded-none shadow-[0_24px_54px_rgba(0,0,0,0.62)]"
+      style={{
+        boxShadow:
+          "0 24px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
+      }}
+    >
+      {/* Inquiry Header Stub */}
+      <div className="relative px-3.5 sm:px-6 pt-2.5 sm:pt-3.5 pb-2 sm:pb-2.5 flex items-center justify-between gap-2 border-b border-[rgba(255,255,255,0.14)]">
         <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#FFFFFF]">
-          TICKET N° 0001
-          <span className="hidden sm:inline"> · DIRECT INQUIRY</span>
+          PROJECT INQUIRY
+          <span className="hidden sm:inline"> · DIRECT</span>
         </span>
         <span className="font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#E63216]">
-          NOW SERVING
+          OPEN
         </span>
-      </div>
-
-      {/* Perforated Ticket Tear-Line with Semicircular Metallic-Red Side Notches */}
-      <div className="relative flex items-center" aria-hidden="true">
-        <span className="w-2 h-4 sm:w-3 sm:h-6 -ml-[1px] bg-[#9E1708] rounded-r-full shrink-0" />
-        <div className="flex-1 border-t border-dashed border-[rgba(255,255,255,0.22)] mx-1.5 sm:mx-2" />
-        <span className="w-2 h-4 sm:w-3 sm:h-6 -mr-[1px] bg-[#8C1406] rounded-l-full shrink-0" />
       </div>
 
       <a
@@ -211,25 +251,37 @@ export function TransmissionConsole({
               data-confirm-item
               className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]"
             >
-              {deliveryMode === "delivered"
-                ? `TICKET DISPATCHED · ${selectedCategory.toUpperCase()}`
-                : `DRAFT PREPARED · ${selectedCategory.toUpperCase()}`}
+              {deliveryMode === "whatsapp"
+                ? `WHATSAPP READY · ${selectedCategory.toUpperCase()}`
+                : deliveryMode === "delivered"
+                  ? `INQUIRY SENT · ${selectedCategory.toUpperCase()}`
+                  : `DRAFT PREPARED · ${selectedCategory.toUpperCase()}`}
             </div>
 
             <h3
               data-confirm-item
               className="font-[family-name:var(--font-space-grotesk)] font-bold uppercase tracking-[-0.035em] leading-[1.0] text-[1.5rem] sm:text-[1.75rem] text-[#FFFFFF]"
             >
-              {deliveryMode === "delivered"
-                ? "Inquiry delivered."
-                : "Mail draft handed off."}
+              {deliveryMode === "whatsapp"
+                ? "WhatsApp opened."
+                : deliveryMode === "delivered"
+                  ? "Inquiry delivered."
+                  : "Mail draft handed off."}
             </h3>
 
             <p
               data-confirm-item
               className="font-sans font-normal text-[15px] leading-[1.55] text-[#FFFFFF] max-w-[42ch]"
             >
-              {deliveryMode === "delivered" ? (
+              {deliveryMode === "whatsapp" ? (
+                <>
+                  Your pre-written{" "}
+                  <span className="font-semibold text-[#FFFFFF]">
+                    {selectedCategory}
+                  </span>{" "}
+                  message is ready in WhatsApp. Hit send to connect directly with Hamza.
+                </>
+              ) : deliveryMode === "delivered" ? (
                 <>
                   Your brief has been routed directly to{" "}
                   <span className="font-semibold text-[#FFFFFF]">
@@ -264,7 +316,7 @@ export function TransmissionConsole({
                 onClick={handleReset}
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 border border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] rounded-none transition-colors cursor-pointer"
               >
-                <span>NEW TICKET</span>
+                <span>NEW INQUIRY</span>
                 <DirectionalArrow direction="right" />
               </button>
             </div>
@@ -283,13 +335,15 @@ export function TransmissionConsole({
               className="hidden"
             />
 
-            {/* Scope Matrix */}
+            {/* Scope Matrix (Spacious 2x2 Grid on Mobile, 4-Col Bar on Desktop) */}
             <div>
               <span className="sr-only">SCOPE</span>
               <div
                 role="radiogroup"
                 aria-label="Engagement Scope"
-                className="grid grid-cols-4 gap-[1px] bg-[rgba(255,255,255,0.16)] border border-[rgba(255,255,255,0.16)] rounded-none"
+                className={`grid gap-[1px] bg-[rgba(255,255,255,0.16)] border border-[rgba(255,255,255,0.16)] rounded-none ${
+                  isMobile ? "grid-cols-2" : "grid-cols-4"
+                }`}
               >
                 {CATEGORIES.map((category) => {
                   const isSelected = selectedCategory === category;
@@ -303,10 +357,14 @@ export function TransmissionConsole({
                         setSelectedCategory(category);
                         onConciergeEvent?.({ type: "scope", category });
                       }}
-                      className={`min-h-[32px] sm:min-h-[34px] px-1 py-1 sm:px-2 sm:py-1.5 font-mono text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-[0.02em] sm:tracking-[0.06em] rounded-none transition-colors cursor-pointer text-center truncate ${
+                      className={`${
+                        isMobile
+                          ? "min-h-[38px] px-2 py-2 text-[11px] tracking-[0.05em]"
+                          : "min-h-[34px] px-2 py-1.5 text-[11px] tracking-[0.06em]"
+                      } font-mono font-semibold uppercase rounded-none transition-colors cursor-pointer text-center whitespace-nowrap ${
                         isSelected
                           ? "bg-[#E63216] text-[#FFFFFF]"
-                          : "bg-[#121316] text-[#FFFFFF] hover:bg-[#1A1C22]"
+                          : "bg-[#050506] text-[#FFFFFF]/85 hover:bg-[#0E0E10] hover:text-[#FFFFFF]"
                       }`}
                     >
                       {category}
@@ -316,14 +374,14 @@ export function TransmissionConsole({
               </div>
             </div>
 
-            {/* Sender Credentials — Compact Side-by-Side 2-Col */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+            {/* Sender Credentials (Name-Only on Mobile, Name + Email on Desktop) */}
+            <div className={isMobile ? "grid grid-cols-1" : "grid grid-cols-2 gap-2.5"}>
               <div>
-                <label htmlFor="inquiry-name" className="sr-only">
+                <label htmlFor={`inquiry-name-${variant}`} className="sr-only">
                   NAME
                 </label>
                 <input
-                  id="inquiry-name"
+                  id={`inquiry-name-${variant}`}
                   name="name"
                   type="text"
                   autoComplete="name"
@@ -334,79 +392,93 @@ export function TransmissionConsole({
                     if (status === "error") setStatus("idle");
                   }}
                   placeholder="Your Name"
-                  className="w-full min-h-[34px] sm:min-h-[36px] bg-[#121316] border border-[rgba(255,255,255,0.18)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-2.5 sm:px-3 py-1 sm:py-1.5 font-sans text-[13.5px] sm:text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
+                  className="w-full min-h-[38px] sm:min-h-[36px] bg-[#050506] border border-[rgba(255,255,255,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3 py-1.5 font-sans text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
                 />
               </div>
 
+              {!isMobile && (
+                <div>
+                  <label htmlFor={`inquiry-email-${variant}`} className="sr-only">
+                    EMAIL
+                  </label>
+                  <input
+                    id={`inquiry-email-${variant}`}
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onFocus={() => onConciergeEvent?.({ type: "focus", field: "email" })}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (status === "error") setStatus("idle");
+                    }}
+                    placeholder="Email Address"
+                    className="w-full min-h-[36px] bg-[#050506] border border-[rgba(255,255,255,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3 py-1.5 font-sans text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Technical Brief (Desktop Only) */}
+            {!isMobile && (
               <div>
-                <label htmlFor="inquiry-email" className="sr-only">
-                  EMAIL
+                <label htmlFor={`inquiry-brief-${variant}`} className="sr-only">
+                  BRIEF
                 </label>
-                <input
-                  id="inquiry-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onFocus={() => onConciergeEvent?.({ type: "focus", field: "email" })}
+                <textarea
+                  id={`inquiry-brief-${variant}`}
+                  name="message"
+                  rows={2}
+                  value={message}
+                  onFocus={() => onConciergeEvent?.({ type: "focus", field: "brief" })}
                   onChange={(e) => {
-                    setEmail(e.target.value);
+                    const val = e.target.value;
+                    setMessage(val);
                     if (status === "error") setStatus("idle");
+                    if (!hasSpokenTypingRef.current && val.trim().length >= 20) {
+                      hasSpokenTypingRef.current = true;
+                      onConciergeEvent?.({ type: "typing" });
+                    }
                   }}
-                  placeholder="Email Address"
-                  className="w-full min-h-[34px] sm:min-h-[36px] bg-[#121316] border border-[rgba(255,255,255,0.18)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-2.5 sm:px-3 py-1 sm:py-1.5 font-sans text-[13.5px] sm:text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors"
+                  placeholder="Brief: project goals, stack, or timeline..."
+                  className="w-full sm:min-h-[58px] bg-[#050506] border border-[rgba(255,255,255,0.16)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-3 py-1.5 font-sans text-[14px] leading-[1.4] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors resize-none"
                 />
               </div>
-            </div>
-
-            {/* Technical Brief */}
-            <div>
-              <label htmlFor="inquiry-brief" className="sr-only">
-                BRIEF
-              </label>
-              <textarea
-                id="inquiry-brief"
-                name="message"
-                rows={2}
-                value={message}
-                onFocus={() => onConciergeEvent?.({ type: "focus", field: "brief" })}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setMessage(val);
-                  if (status === "error") setStatus("idle");
-                  if (!hasSpokenTypingRef.current && val.trim().length >= 20) {
-                    hasSpokenTypingRef.current = true;
-                    onConciergeEvent?.({ type: "typing" });
-                  }
-                }}
-                placeholder="Brief: project goals, stack, or timeline..."
-                className="w-full sm:min-h-[58px] bg-[#121316] border border-[rgba(255,255,255,0.18)] border-l-2 border-l-transparent focus:border-[#E63216] focus:border-l-[#E63216] px-2.5 sm:px-3 py-1.5 font-sans text-[13.5px] sm:text-[14px] leading-[1.4] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 outline-none rounded-none transition-colors resize-none"
-              />
-            </div>
+            )}
 
             {/* Accessible inline screen-reader / mobile error fallback */}
             {status === "error" && errorMessage ? (
               <div
                 role="alert"
-                className="border-l-2 border-[#E63216] bg-[#121316] px-3 py-1.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] rounded-none"
+                className="border-l-2 border-[#E63216] bg-[#050506] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216] rounded-none"
               >
                 CHECK · {errorMessage}
               </div>
             ) : null}
 
-            {/* Ticket Footer Submit Row */}
+            {/* Ticket Footer Submit Row (WhatsApp Dispatch on Mobile, Standard Email Inquiry on Desktop) */}
             <div className="flex items-center justify-end sm:justify-between gap-3 pt-0.5">
-              <span className="hidden sm:inline font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF]/65">
-                REPLY · UNDER 24H
-              </span>
+              {!isMobile && (
+                <span className="hidden sm:inline font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF]/65">
+                  REPLY · UNDER 24H
+                </span>
+              )}
 
               <button
                 type="submit"
                 disabled={status === "transmitting"}
-                className="w-full sm:w-auto min-h-[38px] inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-semibold uppercase tracking-[0.1em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className={`${
+                  isMobile ? "w-full min-h-[40px]" : "w-full sm:w-auto min-h-[38px]"
+                } inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#E63216] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] text-[#FFFFFF] font-mono text-[11px] font-semibold uppercase tracking-[0.1em] rounded-none transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap`}
               >
                 {status === "transmitting" ? (
                   "DISPATCHING..."
+                ) : isMobile ? (
+                  <>
+                    <WhatsAppIcon />
+                    <span>SEND VIA WHATSAPP</span>
+                    <DirectionalArrow direction="right" />
+                  </>
                 ) : (
                   <>
                     <span>SEND INQUIRY</span>

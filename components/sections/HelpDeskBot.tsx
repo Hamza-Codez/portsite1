@@ -711,7 +711,7 @@ export function HelpDeskBot({
 
   const bellPrompt =
     ringCount === 0
-      ? "RING FOR SERVICE ↓"
+      ? "RING BELL ↓"
       : ringCount === 1
         ? "RING AGAIN (1/3) ↓"
         : ringCount === 2
@@ -738,14 +738,14 @@ export function HelpDeskBot({
             <div className="flex items-center justify-between gap-2 mb-0.5">
               <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#E63216]">
                 {concierge.speaker === "bell"
-                  ? "HELP DESK · RINGING"
+                  ? "STUDIO · RINGING"
                   : concierge.mood === "alert"
-                    ? "DESK BOT · CHECK INPUT"
+                    ? "ASSISTANT · CHECK INPUT"
                     : concierge.mood === "salute"
-                      ? "DESK BOT · DISPATCHED"
+                      ? "ASSISTANT · SENT"
                       : concierge.zone === "form"
-                        ? "DESK BOT · CHEERING YOU ON"
-                        : "DESK BOT · ONLINE"}
+                        ? "ASSISTANT · LISTENING"
+                        : "ASSISTANT · ONLINE"}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#FFFFFF]/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E63216] animate-pulse" />
@@ -881,16 +881,6 @@ export function HelpDeskBot({
                 strokeOpacity="0.7"
                 strokeWidth="0.9"
               />
-              <text
-                x="150"
-                y="133"
-                textAnchor="middle"
-                className="font-mono text-[8px] font-bold uppercase tracking-[0.16em]"
-                fill="#FFFFFF"
-                fillOpacity="0.76"
-              >
-                HELP DESK · DIRECT LINE
-              </text>
 
               {/* Vertical Glass Elevator Shaft Structure + Overhead Cogwheel, Twin Hoist Strings & Counterweight */}
               <g>
@@ -1088,28 +1078,18 @@ export function HelpDeskBot({
                   <circle cx={rx} cy="174" r="1.2" fill="#3C4252" stroke="rgba(255,255,255,0.25)" strokeWidth="0.4" />
                 </g>
               ))}
-              {/* Milled Inset Nameplate Slot */}
+              {/* Minimalist Machined Center Accent Bar */}
               <rect
-                x="132"
-                y="160.5"
-                width="196"
-                height="15"
+                x="164"
+                y="166.5"
+                width="132"
+                height="3"
                 fill="#050507"
                 stroke="rgba(255,255,255,0.14)"
-                strokeWidth="0.7"
+                strokeWidth="0.6"
               />
-              <circle cx="141" cy="168" r="1.6" fill="#E63216" />
-              <circle cx="319" cy="168" r="1.6" fill="#E63216" />
-              <text
-                x="230"
-                y="171.2"
-                textAnchor="middle"
-                className="font-mono text-[9px] font-bold uppercase tracking-[0.18em]"
-                fill="#FFFFFF"
-                fillOpacity="0.92"
-              >
-                HELP DESK · DIRECT LINE
-              </text>
+              <circle cx="156" cy="168" r="1.4" fill="#E63216" />
+              <circle cx="304" cy="168" r="1.4" fill="#E63216" />
             </g>
           )}
 
