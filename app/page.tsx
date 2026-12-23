@@ -1,10 +1,20 @@
+import dynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
 import { Manifesto } from "@/components/sections/Manifesto";
 import { Projects } from "@/components/sections/Projects";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { Journey } from "@/components/sections/Journey";
-import { Credentials } from "@/components/sections/Credentials";
-import { Connect } from "@/components/sections/Connect";
+
+const Capabilities = dynamic(() =>
+  import("@/components/sections/Capabilities").then((m) => m.Capabilities)
+);
+const Journey = dynamic(() =>
+  import("@/components/sections/Journey").then((m) => m.Journey)
+);
+const Credentials = dynamic(() =>
+  import("@/components/sections/Credentials").then((m) => m.Credentials)
+);
+const Connect = dynamic(() =>
+  import("@/components/sections/Connect").then((m) => m.Connect)
+);
 
 export default function Home() {
   return (

@@ -193,7 +193,6 @@ export function Projects() {
   ]);
 
   const slotsRef = React.useRef<(SlotState | null)[]>(slots);
-  slotsRef.current = slots;
 
   const leftStandbyRef = React.useRef<ProjectCaseStudy[]>(leftPool.slice(3));
   const rightStandbyRef = React.useRef<ProjectCaseStudy[]>(rightPool.slice(3));
@@ -210,7 +209,13 @@ export function Projects() {
   const sloganUpperRef = React.useRef<HTMLDivElement | null>(null);
   const sloganLowerRef = React.useRef<HTMLDivElement | null>(null);
 
-  hoveredSlotRef.current = hoveredSlot;
+  React.useEffect(() => {
+    slotsRef.current = slots;
+  }, [slots]);
+
+  React.useEffect(() => {
+    hoveredSlotRef.current = hoveredSlot;
+  }, [hoveredSlot]);
 
   const markImageError = React.useCallback((slug: string) => {
     setImageErrors((prev) => (prev[slug] ? prev : { ...prev, [slug]: true }));

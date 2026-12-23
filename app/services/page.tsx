@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { ServicesBriefingRoom } from "@/components/services/ServicesBriefingRoom";
-import { ScopeEstimator } from "@/components/services/ScopeEstimator";
-import { EngagementStandards } from "@/components/services/EngagementStandards";
-import { ClientFAQAccordion } from "@/components/services/ClientFAQAccordion";
 import { clientFAQs, scopeTiers } from "@/lib/services-pavilion";
 import { SITE_URL } from "@/lib/site";
 import { profile } from "@/lib/profile";
+
+const ScopeEstimator = dynamic(() =>
+  import("@/components/services/ScopeEstimator").then((m) => m.ScopeEstimator)
+);
+const EngagementStandards = dynamic(() =>
+  import("@/components/services/EngagementStandards").then(
+    (m) => m.EngagementStandards
+  )
+);
+const ClientFAQAccordion = dynamic(() =>
+  import("@/components/services/ClientFAQAccordion").then(
+    (m) => m.ClientFAQAccordion
+  )
+);
 
 export const metadata: Metadata = {
   title: "Engineering Services & Scope Estimator",

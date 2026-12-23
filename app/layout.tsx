@@ -146,11 +146,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Hardware-accelerated fixed ambient backdrop layer (Zero-repaint composite) */}
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 pointer-events-none -z-50 bg-[radial-gradient(circle_at_50%_0%,var(--surface-hover)_0%,transparent_50%)]"
-        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] px-4 py-2 rounded-none bg-[#0A0A0B] text-[#FFFFFF] border border-[#E63216] font-mono text-[11px] font-medium uppercase tracking-[0.08em] focus:outline-none transition-colors"

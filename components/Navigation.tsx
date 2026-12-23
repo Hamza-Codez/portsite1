@@ -14,17 +14,25 @@ const NAV_LINKS = [
 
 export function Navigation() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [openPathname, setOpenPathname] = React.useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = React.useState<string>("home");
+  const mobileMenuOpen = openPathname === pathname;
 
-  React.useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  const setMobileMenuOpen = React.useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      setOpenPathname((prevPath) => {
+        const wasOpen = prevPath === pathname;
+        const shouldOpen = typeof next === "function" ? next(wasOpen) : next;
+        return shouldOpen ? pathname : null;
+      });
+    },
+    [pathname]
+  );
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMobileMenuOpen(false);
+        setOpenPathname(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);

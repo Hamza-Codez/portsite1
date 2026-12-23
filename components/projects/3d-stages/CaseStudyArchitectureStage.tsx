@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useInView } from "framer-motion";
 import { ProjectCaseStudy } from "@/lib/case-studies";
@@ -37,7 +37,11 @@ interface CaseStudyArchitectureStageProps {
 export function CaseStudyArchitectureStage({
   study,
 }: CaseStudyArchitectureStageProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
   const [isSimulating, setIsSimulating] = useState(true);
   const [cameraKey, setCameraKey] = useState(0);
@@ -47,10 +51,6 @@ export function CaseStudyArchitectureStage({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { margin: "100px" });
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const activeNodeDetails = React.useMemo(() => {
     if (!selectedNode) return null;

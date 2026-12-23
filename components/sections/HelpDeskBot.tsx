@@ -164,9 +164,23 @@ export function HelpDeskBot({
 
   const [ringKey, setRingKey] = React.useState(0);
   const [isDepressed, setIsDepressed] = React.useState(false);
-  const [balloonAnchorPct, setBalloonAnchorPct] = React.useState<number>(
-    isMobile ? (MOB_BELL_X / 420) * 100 : (X_BELL / 460) * 100
-  );
+  const balloonAnchorPct = React.useMemo(() => {
+    if (concierge.speaker === "bell") {
+      return isMobile ? (MOB_BELL_X / 420) * 100 : (X_BELL / 460) * 100;
+    }
+    const nextX = isMobile
+      ? concierge.zone === "hidden"
+        ? -48
+        : concierge.zone === "form"
+          ? MOB_LIFT_X
+          : MOB_HOME_X
+      : concierge.zone === "hidden"
+        ? X_OFFSCREEN
+        : concierge.zone === "form"
+          ? X_FORM_PEEK
+          : X_HOME;
+    return isMobile ? (nextX / 420) * 100 : (nextX / 460) * 100;
+  }, [concierge.speaker, concierge.zone, isMobile]);
 
   // Native SVG kinematic refs
   const botCarrierRef = React.useRef<SVGGElement | null>(null);
@@ -232,14 +246,6 @@ export function HelpDeskBot({
     targetXRef.current = nextX;
     moodRef.current = concierge.mood;
     moodStartMsRef.current = performance.now();
-
-    if (concierge.speaker === "bell") {
-      setBalloonAnchorPct(isMobile ? (MOB_BELL_X / 420) * 100 : (X_BELL / 460) * 100);
-    } else if (isMobile) {
-      setBalloonAnchorPct((nextX / 420) * 100);
-    } else {
-      setBalloonAnchorPct((nextX / 460) * 100);
-    }
   }, [concierge, isMobile]);
 
   // Apply rig pose + mobile glass lift cabin/doors directly to native SVG attributes

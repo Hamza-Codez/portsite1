@@ -222,20 +222,15 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
   }, [isTouchDevice]);
 
   // Track active section coordinate & adaptive rail tone via IntersectionObserver (zero reflows)
-  useEffect(() => {
-    if (isTouchDevice) return;
-
-    if (pathname !== "/") {
-      const base =
-        ROUTE_LABELS[pathname] ||
+  const displayCoord =
+    pathname === "/"
+      ? activeCoord
+      : ROUTE_LABELS[pathname] ||
         (pathname.startsWith("/projects/") ? "EXHIBIT" : "INDEX");
-      setActiveCoord(base);
-      setRailTone("dark");
-      return;
-    }
+  const displayTone: SurfaceTone = pathname === "/" ? railTone : "dark";
 
-    setActiveCoord("01 · HERO");
-    setRailTone("vermilion");
+  useEffect(() => {
+    if (isTouchDevice || pathname !== "/") return;
 
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("main section[id]")
@@ -522,18 +517,18 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
           >
             <span
               className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] whitespace-nowrap transition-colors duration-200 ${
-                railTone === "dark" ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
+                displayTone === "dark" ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
               }`}
               style={{ writingMode: "vertical-rl" }}
             >
-              {activeCoord}
+              {displayCoord}
             </span>
 
             <div
               className={`relative w-px h-24 overflow-hidden transition-colors duration-200 ${
-                railTone === "dark"
+                displayTone === "dark"
                   ? "bg-[rgba(244,243,239,0.22)]"
-                  : railTone === "light"
+                  : displayTone === "light"
                   ? "bg-[rgba(10,10,11,0.22)]"
                   : "bg-[rgba(10,10,11,0.30)]"
               }`}
@@ -541,7 +536,7 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
               <div
                 ref={railFillRef}
                 className={`absolute inset-0 transition-colors duration-200 ${
-                  railTone === "vermilion" ? "bg-[#0A0A0B]" : "bg-[#E63216]"
+                  displayTone === "vermilion" ? "bg-[#0A0A0B]" : "bg-[#E63216]"
                 }`}
               />
             </div>
@@ -549,7 +544,7 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
             <span
               ref={railPctRef}
               className={`font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
-                railTone === "vermilion" ? "text-[#0A0A0B]" : "text-[#E63216]"
+                displayTone === "vermilion" ? "text-[#0A0A0B]" : "text-[#E63216]"
               }`}
             >
               00%

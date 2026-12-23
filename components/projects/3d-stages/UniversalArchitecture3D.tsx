@@ -141,7 +141,7 @@ export function UniversalArchitecture3D({
           </group>
 
           {/* Subsystem Nodes Array */}
-          {nodePositions.map((node, idx) => {
+          {nodePositions.map((node) => {
             const isHighlighted = selectedNode === node.name;
 
             return (

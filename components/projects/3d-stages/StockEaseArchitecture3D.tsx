@@ -12,13 +12,6 @@ interface StockEaseArchitecture3DProps {
   isSimulating?: boolean;
 }
 
-const PIPELINE_STAGES = [
-  { id: "ingestion", name: "Ingestion Stream", role: "Webhooks & CSV Parsing Engine", color: "#38bdf8", x: -1.5 },
-  { id: "ledger", name: "Transaction Ledger", role: "Prisma ORM Strict ACID Rollback", color: "#f59e0b", x: -0.3 },
-  { id: "analytics", name: "Real-time Analytics", role: "In-Memory Aggregate Caches", color: "#34d399", x: 0.8 },
-  { id: "visualization", name: "Visualization Layer", role: "Recharts Downsampling Engine", color: "#a78bfa", x: 1.8 },
-] as const;
-
 export function StockEaseArchitecture3D({
   onSelectNode,
   selectedNode,
