@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Matte Obsidian Base Plate (0px Sharp Swiss Geometry) -->
+  <rect width="32" height="32" fill="#0A0A0B" />
+
+  <!-- Subtle Inner Hairline Frame (Visible on Dark Browser Tabs) -->
+  <rect x="0.5" y="0.5" width="31" height="31" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+
+  <!-- Top Vermilion Architectural Datum Bar -->
+  <rect x="0" y="0" width="32" height="3" fill="#E63216" />
+
+  <!-- Bold Geometric "H" (Pure White Stems + Vermilion Crossbar) -->
+  <rect x="4.5" y="8" width="3" height="17" fill="#FFFFFF" />
+  <rect x="12" y="8" width="3" height="17" fill="#FFFFFF" />
+  <rect x="7.5" y="15" width="4.5" height="2.8" fill="#E63216" />
+
+  <!-- Bold Geometric "A" (Pure White Architectural Monogram) -->
+  <path
+    d="M17.2 25 L21.1 8 H24.2 L28.1 25 H25 L24.2 21 H21.1 L20.3 25 Z M21.6 18.4 H23.7 L22.65 12.6 Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+  />
+</svg>
