@@ -1,0 +1,48 @@
+# Muhammad Hamza Ahmad — Full-Stack Engineer & AI Systems Architect
+
+> Personal engineering portfolio, verified case study archive, and commercial services dossier for Muhammad Hamza Ahmad (Hamza-Codez), based in Faisalabad, Pakistan.
+
+## Identity & Direct Contact
+- **Name**: Muhammad Hamza Ahmad (Hamza Ahmad)
+- **Role**: Full-Stack Engineer & AI Systems Architect
+- **Location**: Faisalabad, Pakistan (Available worldwide for remote engagements)
+- **Availability**: Open for freelance projects, collaborations, and full-time roles in AI & web engineering
+- **Response SLA**: Under 24 hours
+- **Website**: https://hamzaahmad.dev
+- **Email**: dev.hamzaahmad@gmail.com
+- **GitHub**: https://github.com/Hamza-Codez
+- **LinkedIn**: https://www.linkedin.com/in/m-hamza-ahmad-0030452b4/
+
+## Primary Site Routes
+- [Home & Interactive Dossier](https://hamzaahmad.dev/): 7-scene interactive engineering portfolio covering principles, selected works, technical capabilities, trajectory, credentials, and direct inquiry.
+- [Projects & Architectural Case Studies](https://hamzaahmad.dev/projects): Exhibition of 10 verified production systems, AI agents, full-stack platforms, and academic builds.
+- [Engineering Services & Scope Estimator](https://hamzaahmad.dev/services): Presentation deck, interactive sprint/subsystem scope estimator, engagement standards, and client FAQ.
+
+## Core Engineering Services
+1. **AI Systems & Agentic Engineering**: Deterministic, schema-gated autonomous workflows (OpenAI Agents SDK, MCP servers, RAG retrieval, automated LLM-as-a-judge evaluation harnesses).
+2. **Full-Stack Platform Engineering**: Production Next.js / React / TypeScript frontends paired with FastAPI, Node.js, PostgreSQL, Supabase, Firebase, and MongoDB backends.
+3. **UI/UX Design Systems & Motion Engineering**: Tokenized high-contrast interfaces, WCAG AAA accessibility, GPU-accelerated Framer Motion / GSAP interactions, and smooth scroll architecture.
+4. **Technical Strategy & Code Audits**: Flamegraph performance profiling, database query optimization, security/auth boundary verification, and prioritized remediation roadmaps.
+
+## Engagement Tiers & Standards
+- **Sprint MVP Build** (2–3 Weeks · 2 Sprints): Rapid high-craft MVP for early-stage validation.
+- **Production Platform** (4–6 Weeks · 4 Sprints): Full-lifecycle scalable application with ACID schema, AI/RAG integration, payments, and CI/CD.
+- **Design System & UI Overhaul** (2–4 Weeks · 3 Sprints): Tokenized component library, accessible UI, and 60fps micro-interactions.
+- **Architecture Audit & Advisory** (1–2 Weeks · 1 Sprint): Deep bottleneck profiling, security audit, and remediation backlog.
+- **Binding Invariants**: 100% IP & code ownership from Day 1, direct <24h asynchronous engineer cadence, strict end-to-end type & lint hygiene, and weekly milestone preview deployments.
+
+## Selected Verified Case Studies
+- [Aperture](https://hamzaahmad.dev/projects/aperture): AI-powered digital employee for e-commerce storefronts reading live orders and policies (`Next.js · AI Agents · Tailwind`). Live: https://customer-support-agent-hazel.vercel.app/
+- [StockEase Dashboard](https://hamzaahmad.dev/projects/stockease): Real-time inventory management and stock movement telemetry (`React · Firebase · Tailwind`). Live: https://stockease-app.vercel.app/
+- [Climate Tracker](https://hamzaahmad.dev/projects/climate-tracker): Global climate metrics platform with FastAPI backend and MongoDB (`React · FastAPI · MongoDB`). Live: https://automation-climate-5h7y.vercel.app/
+- [Japan Business Directory](https://hamzaahmad.dev/projects/japan-directory): Location-based business discovery platform (`Next.js · Tailwind · Geoapify`). Live: https://business-diectory.vercel.app/
+- [Flavourz Restaurant & Café](https://hamzaahmad.dev/projects/flavourz): Luxury dining experience with interactive menu and reservations (`Next.js · Framer Motion · Tailwind`). Live: https://flavourz.vercel.app/
+- [JoyCart E-Commerce](https://hamzaahmad.dev/projects/joycart): Curated modern retail storefront (`Next.js · React · Tailwind`). Live: https://ecomsite-sand.vercel.app/
+- [Global Mart](https://hamzaahmad.dev/projects/global-mart): API-driven e-commerce product discovery platform (`Next.js · REST API · Tailwind`). Live: https://globalmarttsix-nexusdigital.vercel.app/
+- [FrenzyFlix](https://hamzaahmad.dev/projects/frenzyflix): Cinema discovery frontend with rotating carousel (`HTML · CSS · JavaScript`). Live: https://frenzy-umbrella.vercel.app/index.html
+- [University Farming — FARM-UAF](https://hamzaahmad.dev/projects/farm-uaf): Agricultural produce marketplace with Ruby backend and SQL storage (`Ruby · SQL · JavaScript`). Live: https://farm-uaf1-1-frontend.vercel.app/feature.html
+- [Essentify+](https://hamzaahmad.dev/projects/essentify): Zero-dependency local-first productivity engine (`JavaScript · CSS3 · Local Storage`). Live: https://essentiafy-to-do-hpr4.vercel.app/
+
+## Education & Verified Credentials
+- **BS Computer Science** — University of Agriculture, Faisalabad (2022–2026 Expected)
+- **Certifications**: Google UX Design Specialization, Google Project Management, Google Business Intelligence, Google IT Support, Google Prompting Essentials, Google AI Essentials, Google Agile Project Management, Full Stack Web Development (Govt. of Punjab), Gen AI Application Development (UETians & iCode Guru), Meta Hacker Cup 2025.

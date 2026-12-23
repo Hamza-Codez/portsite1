@@ -16,8 +16,6 @@ const ROUTE_LABELS: Record<string, string> = {
   "/": "INDEX",
   "/services": "SERVICES",
   "/projects": "ARCHIVE",
-  "/writing": "WRITING",
-  "/about": "DOSSIER",
 };
 
 type SurfaceTone = "dark" | "light" | "vermilion";
@@ -230,11 +228,7 @@ function ScrollChoreography({ isTouchDevice }: { isTouchDevice: boolean }) {
     if (pathname !== "/") {
       const base =
         ROUTE_LABELS[pathname] ||
-        (pathname.startsWith("/projects/")
-          ? "EXHIBIT"
-          : pathname.startsWith("/writing/")
-          ? "ESSAY"
-          : "INDEX");
+        (pathname.startsWith("/projects/") ? "EXHIBIT" : "INDEX");
       setActiveCoord(base);
       setRailTone("dark");
       return;

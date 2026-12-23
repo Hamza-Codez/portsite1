@@ -1,61 +1,90 @@
 import type { Metadata } from "next";
-import { PavilionHeader } from "@/components/services/PavilionHeader";
-import { AISystemsPavilion } from "@/components/services/AISystemsPavilion";
-import { FullStackPavilion } from "@/components/services/FullStackPavilion";
-import { UIUXCraftPavilion } from "@/components/services/UIUXCraftPavilion";
-import { CodeAuditPavilion } from "@/components/services/CodeAuditPavilion";
+import { ServicesBriefingRoom } from "@/components/services/ServicesBriefingRoom";
 import { ScopeEstimator } from "@/components/services/ScopeEstimator";
 import { EngagementStandards } from "@/components/services/EngagementStandards";
 import { ClientFAQAccordion } from "@/components/services/ClientFAQAccordion";
-import { domainPavilions } from "@/lib/services-pavilion";
+import { clientFAQs, scopeTiers } from "@/lib/services-pavilion";
+import { SITE_URL } from "@/lib/site";
+import { profile } from "@/lib/profile";
 
 export const metadata: Metadata = {
-  title: "Crafted Engineering Services & Solutions Matrix | Hamza Ahmad",
+  title: "Engineering Services & Scope Estimator",
   description:
-  "Production-grade AI agentic workflows, scalable full-stack platforms, design systems, and technical code audits by Hamza Ahmad.",
+    "Production-grade AI agentic workflows, scalable full-stack platforms, design systems, and technical code audits by Muhammad Hamza Ahmad.",
+  alternates: {
+    canonical: "/services",
+  },
   openGraph: {
-    title: "Crafted Engineering Services & Solutions Matrix | Hamza Ahmad",
+    title: "Engineering Services & Scope Estimator | Hamza Ahmad",
     description:
-    "Production-grade AI agentic workflows, scalable full-stack platforms, design systems, and technical code audits by Hamza Ahmad.",
-    url: "https://hamzaahmad.dev/services",
+      "Production-grade AI agentic workflows, scalable full-stack platforms, design systems, and technical code audits by Muhammad Hamza Ahmad.",
+    url: `${SITE_URL}/services`,
   },
 };
 
 export default function ServicesPage() {
-  const aiPavilion =
-    domainPavilions.find((p) => p.id === "ai-systems") || domainPavilions[0];
-  const fullStackPavilion =
-    domainPavilions.find((p) => p.id === "full-stack") || domainPavilions[1];
-  const uiuxPavilion =
-    domainPavilions.find((p) => p.id === "ui-ux") || domainPavilions[2];
-  const auditPavilion =
-    domainPavilions.find((p) => p.id === "consulting") || domainPavilions[3];
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/services#service`,
+        name: `${profile.fullName} — Engineering Services`,
+        url: `${SITE_URL}/services`,
+        provider: { "@id": `${SITE_URL}/#person` },
+        areaServed: "Worldwide",
+        serviceType: [
+          "AI Systems & Agentic Engineering",
+          "Full-Stack Platform Engineering",
+          "UI/UX Design Systems & Motion Engineering",
+          "Technical Strategy & Architecture Code Audits",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Engineering Engagement Tiers",
+          itemListElement: scopeTiers.map((tier) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: tier.name,
+              description: `${tier.tagline} Typical delivery window: ${tier.baseTimeline}. Ideal for: ${tier.idealFor}`,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/services#faq`,
+        mainEntity: clientFAQs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className="bg-[#0A0A0B] text-[#FFFFFF] min-h-screen rounded-none">
-      {/* 01. Executive Pavilion Dossier Header & Anchor Nav */}
-      <PavilionHeader />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
 
-        {/* 02. Domain 01: AI Systems & Agentic Engineering */}
-        <AISystemsPavilion pavilion={aiPavilion} />
+      {/* 01. Pure-White 3D Projector & Slides Briefing Deck */}
+      <ServicesBriefingRoom />
 
-        {/* 03. Domain 02: Scalable Full-Stack Architecture */}
-        <FullStackPavilion pavilion={fullStackPavilion} />
+      {/* 02. Interactive Project Scope & Timeline Estimator */}
+      <ScopeEstimator />
 
-        {/* 04. Domain 03: High-Craft UI/UX & Design Systems */}
-        <UIUXCraftPavilion pavilion={uiuxPavilion} />
+      {/* 03. Institutional Hygiene & Engagement Standards */}
+      <EngagementStandards />
 
-        {/* 05. Domain 04: Technical Strategy & Code Audits */}
-        <CodeAuditPavilion pavilion={auditPavilion} />
-
-        {/* 06. Interactive Project Scope & Timeline Estimator */}
-        <ScopeEstimator />
-
-        {/* 07. Institutional Hygiene & Engagement Standards */}
-        <EngagementStandards />
-
-        {/* 08. Client Consultation FAQ Accordion */}
-        <ClientFAQAccordion />
-      </div>
-      );
+      {/* 04. Client Consultation FAQ Accordion */}
+      <ClientFAQAccordion />
+    </div>
+  );
 }

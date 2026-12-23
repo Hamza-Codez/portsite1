@@ -25,60 +25,6 @@ export interface DomainOffering {
 }
 
 /**
- * DomainPavilion represents an exhaustive architectural deep-dive exhibition
- * for a core engineering discipline on the dedicated /services destination page.
- */
-export interface DomainPavilion {
-  id: string;                      // e.g., "ai-systems"
-  domainNumber: string;            // e.g., "01"
-  title: string;                   // e.g., "AI Systems & Agentic Engineering"
-  tagline: string;                 // e.g., "Models are primary actors, not decorative API wrappers."
-  businessValue?: {
-    headline: string;              // High-impact outcome headline
-    description: string;           // Concise ROI and problem statement
-    primaryMetric: {
-      value: string;               // e.g., "60%"
-      label: string;               // e.g., "OPERATIONAL COST CUT"
-      context: string;             // e.g., "Autonomous resolution under 2.5s"
-    };
-    turnaround: string;            // e.g., "2–3 WEEKS DELIVERY"
-    miniStack: string;             // e.g., "Python · OpenAI SDK · MCP · Next.js"
-    coreDeliverables: readonly {
-      title: string;
-      timeline: string;
-      deliverable: string;
-    }[];
-  };
-  thesis: {
-    problemStatement: string;      // The flaw in standard industry implementations
-    architecturalSolution: string; // The engineering discipline applied
-    philosophyQuote: string;       // Memorable architectural axiom
-  };
-  schematic: {
-    title: string;                 // e.g., "Deterministic Agent Evaluation Pipeline"
-    nodes: readonly {
-      index: string;               // e.g., "01"
-      name: string;                // e.g., "Context Ingestion"
-      description: string;         // e.g., "RAG retrieval and Vector Store filtering"
-      telemetry: string;           // e.g., "Latency: <40ms"
-    }[];
-  };
-  sprintPhases: readonly {
-    phase: string;                 // e.g., "Phase 1: Discovery & Schema Design"
-    timeline: string;              // e.g., "Week 1"
-    deliverables: readonly string[];
-  }[];
-  handoverArtifacts: readonly string[]; // Complete list of handover items
-  proofProjects: readonly {
-    title: string;                 // Project name, e.g., "Aperture"
-    description: string;           // How it validates this domain
-    live?: string;                 // Live deployment link
-    source?: string;               // Source code repository link
-  }[];
-  technologies: readonly string[];
-}
-
-/**
  * ScopeTier represents an engagement scale tier within the interactive estimator.
  */
 export interface ScopeTier {
@@ -150,33 +96,6 @@ export interface ShowcaseProject {
   live?: string;                   // Public deployment URL
   source: string;                  // GitHub repository URL
   preview?: string;                // Static screenshot path
-}
-
-/**
- * TechnicalArticle represents an editorial publication,
- * architectural post-mortem, or engineering perspective.
- */
-export interface TechnicalArticle {
-  slug: string;                    // URL route identifier
-  title: string;                   // Main headline
-  subtitle: string;                // Contextual thesis
-  publishedAt: string;             // Human-readable publication date
-  readingTime: string;             // Estimated duration
-  track: "AI Systems" | "Full-Stack" | "UI/UX Craft" | "Perspectives";
-  tags: string[];                  // Keyword taxonomy
-  summary: string;                 // Social preview & card description
-  content: string[];               // Ordered array of editorial prose paragraphs
-  takeaways?: readonly string[];   // Key architectural conclusions
-  callout?: {
-    type: "note" | "insight" | "finding";
-    title: string;
-    text: string;
-  };
-  codeSnippet?: {
-    language: string;
-    filename: string;
-    code: string;
-  };
 }
 
 /**

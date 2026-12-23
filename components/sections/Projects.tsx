@@ -18,8 +18,8 @@ const PREVIEW_FALLBACKS: Record<string, string> = {
   essentify: "/assets/project/previews/essentify.webp",
   "climate-tracker": "/assets/project/previews/climate-tracker.webp",
   "global-mart": "/assets/project/previews/global-mart.webp",
-  "japan-directory": "/assets/project/previews/japan-directory.webp",
-  flavourz: "/assets/project/previews/flavourz.webp",
+  "japan-directory": "/assets/project/previews/directory.png",
+  flavourz: "/assets/project/previews/flavourz.png",
   frenzyflix: "/assets/project/previews/frenzyflix.webp",
 };
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Container } from "@/components/Container";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { SITE_URL } from "@/lib/site";
 import {
   getCaseStudyBySlug,
   getAllCaseStudySlugs,
@@ -40,11 +41,15 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${study.title} — Architectural Case Study | Hamza Ahmad`,
+    title: `${study.title} — Architectural Case Study`,
     description: study.tagline,
+    alternates: {
+      canonical: `/projects/${study.slug}`,
+    },
     openGraph: {
-      title: `${study.title} — Architectural Case Study`,
+      title: `${study.title} — Architectural Case Study | Hamza Ahmad`,
       description: study.tagline,
+      url: `${SITE_URL}/projects/${study.slug}`,
       type: "article",
     },
   };
@@ -60,8 +65,53 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   const adjacent = getAdjacentCaseStudies(study.slug);
 
+  const caseStudyJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/projects/${study.slug}#app`,
+        name: study.title,
+        description: study.tagline,
+        applicationCategory: study.category,
+        operatingSystem: "Web",
+        url: study.evidence.liveUrl ?? `${SITE_URL}/projects/${study.slug}`,
+        codeRepository: study.evidence.sourceUrl,
+        author: { "@id": `${SITE_URL}/#person` },
+        keywords: study.techStack.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${SITE_URL}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: study.title,
+            item: `${SITE_URL}/projects/${study.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] pb-20 rounded-none">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
+      />
       {/* Full-Bleed Dual-Fume Exhibit Header */}
       <CaseStudyHeader study={study} />
 

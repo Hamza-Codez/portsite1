@@ -10,8 +10,6 @@ const NAV_LINKS = [
   { index: "01", name: "Home", href: "/" },
   { index: "02", name: "Projects", href: "/projects" },
   { index: "03", name: "Services", href: "/services" },
-  { index: "04", name: "Writing", href: "/writing" },
-  { index: "05", name: "About", href: "/about" },
 ] as const;
 
 export function Navigation() {

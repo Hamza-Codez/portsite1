@@ -1,17 +1,20 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
 import { CASE_STUDIES, type ProjectCaseStudy } from "@/lib/case-studies";
-import { canHoverPointer } from "@/lib/useMediaQuery";
+import { MacStudioStage } from "@/components/projects/MacStudioStage";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
-import {
-  ProjectGalleryHeader,
-  type GalleryViewMode,
-} from "./ProjectGalleryHeader";
-import { Container } from "@/components/Container";
+
+const CATEGORIES = [
+  "All",
+  "AI & Agents",
+  "Full-Stack",
+  "Frontend",
+  "Academic",
+] as const;
+
+const SEQUENCE_INTERVAL_MS = 4200;
 
 const PREVIEW_FALLBACKS: Record<string, string> = {
   "farm-uaf": "/assets/project/previews/farm-uaf.webp",
@@ -35,630 +38,537 @@ function resolvePreview(
   );
 }
 
+interface TraceGeometry {
+  idx: number;
+  d: string;
+  port: [number, number];
+  dock: [number, number];
+}
+
 export function CuratedProjectGallery() {
   const [activeCategory, setActiveCategory] = React.useState<string>("All");
-  const [viewMode, setViewMode] = React.useState<GalleryViewMode>("gallery");
-  const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
-  const [activeIndexSlug, setActiveIndexSlug] = React.useState<string>(
-    CASE_STUDIES[0]?.slug ?? "aperture"
-  );
+  const [activeIdx, setActiveIdx] = React.useState<number>(0);
+  const [direction, setDirection] = React.useState<1 | -1>(1);
+  const [isPlaying, setIsPlaying] = React.useState<boolean>(true);
+  const [isVisible, setIsVisible] = React.useState<boolean>(true);
   const [imageErrors, setImageErrors] = React.useState<Record<string, boolean>>(
     {}
   );
 
-  const galleryRef = React.useRef<HTMLDivElement | null>(null);
-  const cardRefs = React.useRef<Record<string, HTMLElement | null>>({});
-  const imgRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
-  const seamRefs = React.useRef<Record<string, HTMLSpanElement | null>>({});
-  const fumeRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const stageRef = React.useRef<HTMLDivElement | null>(null);
+  const monitorAnchorRef = React.useRef<HTMLDivElement | null>(null);
+  const bayRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+
+  const [stageSize, setStageSize] = React.useState({ w: 0, h: 0 });
+  const [traces, setTraces] = React.useState<TraceGeometry[]>([]);
 
   const filteredStudies = React.useMemo(() => {
     if (activeCategory === "All") return CASE_STUDIES;
     return CASE_STUDIES.filter((c) => c.category === activeCategory);
   }, [activeCategory]);
 
-  const showFlagship = activeCategory === "All" && viewMode === "gallery";
-  const flagshipStudies = React.useMemo(
-    () => (showFlagship ? filteredStudies.slice(0, 2) : []),
-    [showFlagship, filteredStudies]
-  );
-  const wallStudies = React.useMemo(
-    () => (showFlagship ? filteredStudies.slice(2) : filteredStudies),
-    [showFlagship, filteredStudies]
-  );
+  const total = filteredStudies.length;
+  const safeActiveIdx = total > 0 ? Math.min(activeIdx, total - 1) : 0;
+  const activeProject = filteredStudies[safeActiveIdx] ?? CASE_STUDIES[0];
 
-  const activeIndexStudy = React.useMemo(() => {
-    return (
-      filteredStudies.find((s) => s.slug === activeIndexSlug) ??
-      filteredStudies[0] ??
-      null
-    );
-  }, [filteredStudies, activeIndexSlug]);
+  const splitPoint = Math.ceil(total / 2);
+  const leftItems = React.useMemo(
+    () => filteredStudies.slice(0, splitPoint),
+    [filteredStudies, splitPoint]
+  );
+  const rightItems = React.useMemo(
+    () => filteredStudies.slice(splitPoint),
+    [filteredStudies, splitPoint]
+  );
 
   const handleSelectCategory = (cat: string) => {
-    setHoveredSlug(null);
     setActiveCategory(cat);
-    const nextList =
-      cat === "All"
-        ? CASE_STUDIES
-        : CASE_STUDIES.filter((c) => c.category === cat);
-    if (nextList[0]) {
-      setActiveIndexSlug(nextList[0].slug);
+    setDirection(1);
+    setActiveIdx(0);
+  };
+
+  const handleSelectIdx = (nextIdx: number) => {
+    if (nextIdx === safeActiveIdx) return;
+    setDirection(nextIdx > safeActiveIdx ? 1 : -1);
+    setActiveIdx(nextIdx);
+  };
+
+  const handlePrev = React.useCallback(() => {
+    if (total <= 1) return;
+    setDirection(-1);
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  const handleNext = React.useCallback(() => {
+    if (total <= 1) return;
+    setDirection(1);
+    setActiveIdx((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const markImageError = React.useCallback((slug: string) => {
+    setImageErrors((prev) => (prev[slug] ? prev : { ...prev, [slug]: true }));
+  }, []);
+
+  // Measure crisp architectural 45°-mitered hairline traces from each row into the Studio Display
+  const recomputeHarness = React.useCallback(() => {
+    const stageEl = stageRef.current;
+    const monitorEl = monitorAnchorRef.current;
+    if (!stageEl || !monitorEl) return;
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const monRect = monitorEl.getBoundingClientRect();
+    if (stageRect.width < 100) return;
+
+    const isDesktop = window.innerWidth >= 1024;
+    const monLeft = monRect.left - stageRect.left;
+    const monRight = monRect.right - stageRect.left;
+    const monTop = monRect.top - stageRect.top;
+    const monBottom = monRect.bottom - stageRect.top;
+    const monH = monRect.height;
+    const monW = monRect.width;
+
+    const nextTraces: TraceGeometry[] = [];
+
+    for (let idx = 0; idx < total; idx++) {
+      const btn = bayRefs.current[idx];
+      if (!btn) continue;
+      const bRect = btn.getBoundingClientRect();
+      if (bRect.width === 0 || bRect.height === 0) continue;
+
+      const isLeft = idx < splitPoint;
+
+      if (isDesktop) {
+        const portX = (isLeft ? bRect.right : bRect.left) - stageRect.left;
+        const portY = bRect.top + bRect.height / 2 - stageRect.top;
+
+        const bankCount = isLeft ? splitPoint : Math.max(1, total - splitPoint);
+        const bankPos = isLeft ? idx : idx - splitPoint;
+        const t = bankCount <= 1 ? 0.5 : bankPos / (bankCount - 1);
+
+        const dockX = isLeft ? monLeft + 1 : monRight - 1;
+        const dockY = monTop + monH * (0.14 + t * 0.52);
+
+        const dy = dockY - portY;
+        const absDy = Math.abs(dy);
+        const horizSpan = Math.abs(dockX - portX);
+
+        let d: string;
+        if (absDy < 3 || horizSpan < absDy + 10) {
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        } else {
+          const stub = Math.max(10, (horizSpan - absDy) * 0.48);
+          const elbow1X = isLeft ? portX + stub : portX - stub;
+          const elbow2X = isLeft ? elbow1X + absDy : elbow1X - absDy;
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${elbow1X.toFixed(1)} ${portY.toFixed(1)} L ${elbow2X.toFixed(1)} ${dockY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        }
+
+        nextTraces.push({ idx, d, port: [portX, portY], dock: [dockX, dockY] });
+      } else {
+        const isTop = isLeft;
+        const portX = bRect.left + bRect.width / 2 - stageRect.left;
+        const portY = (isTop ? bRect.bottom : bRect.top) - stageRect.top;
+
+        const bankCount = isTop ? splitPoint : Math.max(1, total - splitPoint);
+        const bankPos = isTop ? idx : idx - splitPoint;
+        const t = bankCount <= 1 ? 0.5 : bankPos / (bankCount - 1);
+
+        const dockX = monLeft + monW * (0.16 + t * 0.68);
+        const dockY = isTop ? monTop + 2 : monBottom - 12;
+
+        const dx = dockX - portX;
+        const absDx = Math.abs(dx);
+        const vertSpan = Math.abs(dockY - portY);
+
+        let d: string;
+        if (absDx < 4 || vertSpan < absDx + 10) {
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        } else {
+          const stub = Math.max(8, (vertSpan - absDx) * 0.5);
+          const elbow1Y = isTop ? portY + stub : portY - stub;
+          const elbow2Y = isTop ? elbow1Y + absDx : elbow1Y - absDx;
+          d = `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${portX.toFixed(1)} ${elbow1Y.toFixed(1)} L ${dockX.toFixed(1)} ${elbow2Y.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)}`;
+        }
+
+        nextTraces.push({ idx, d, port: [portX, portY], dock: [dockX, dockY] });
+      }
     }
+
+    setStageSize({ w: stageRect.width, h: stageRect.height });
+    setTraces(nextTraces);
+  }, [total, splitPoint]);
+
+  React.useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
+    recomputeHarness();
+    const rafId = requestAnimationFrame(recomputeHarness);
+    const ro = new ResizeObserver(() => recomputeHarness());
+    ro.observe(stageEl);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [recomputeHarness]);
+
+  // Auto-pause off-screen via IntersectionObserver
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Auto-propagate swimlane feed one by one (uninterrupted by hover)
+  React.useEffect(() => {
+    if (!isVisible || !isPlaying || total <= 1) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, SEQUENCE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isVisible, isPlaying, total]);
+
+  // Swiss Minimalist Curated Rack Row (Clean Hairline Aesthetics on Pure White)
+  const renderRackSlot = (
+    study: ProjectCaseStudy,
+    idx: number,
+    side: "left" | "right"
+  ) => {
+    const isActive = idx === safeActiveIdx;
+    const numLabel = String(idx + 1).padStart(2, "0");
+
+    return (
+      <button
+        key={study.slug}
+        ref={(el) => {
+          bayRefs.current[idx] = el;
+        }}
+        type="button"
+        onClick={() => handleSelectIdx(idx)}
+        aria-pressed={isActive}
+        className={`group relative w-full text-left px-2.5 lg:px-3 py-2 lg:py-2.5 min-h-[40px] lg:min-h-0 border transition-all duration-200 rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E63216] ${
+          isActive
+            ? side === "left"
+              ? "bg-[#0A0A0B] text-[#FFFFFF] border-[#0A0A0B] border-r-[3px] border-r-[#E63216] shadow-[0_10px_24px_rgba(10,10,11,0.16)]"
+              : "bg-[#0A0A0B] text-[#FFFFFF] border-[#0A0A0B] border-l-[3px] border-l-[#E63216] shadow-[0_10px_24px_rgba(10,10,11,0.16)]"
+            : "bg-[#FFFFFF] text-[#0A0A0B] border-[rgba(10,10,11,0.14)] hover:border-[#0A0A0B] hover:bg-[#FAFAFA]"
+        }`}
+      >
+        <div
+          className={`flex items-center gap-2.5 ${
+            side === "right" ? "lg:flex-row-reverse lg:text-right" : ""
+          }`}
+        >
+          <span
+            className={`font-mono text-[11px] font-bold tabular-nums shrink-0 ${
+              isActive ? "text-[#E63216]" : "text-[#0A0A0B]/45"
+            }`}
+          >
+            {numLabel}
+          </span>
+
+          <span className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.02em] leading-[1.15] text-[12.5px] truncate flex-1">
+            {study.title}
+          </span>
+
+          <span
+            aria-hidden="true"
+            className={`w-1.5 h-1.5 shrink-0 transition-colors ${
+              isActive
+                ? "bg-[#E63216]"
+                : "bg-[rgba(10,10,11,0.18)] group-hover:bg-[#E63216]"
+            }`}
+          />
+        </div>
+      </button>
+    );
   };
 
-  // Initialize GSAP resting states cleanly for GALLERY mode cards
-  React.useEffect(() => {
-    if (viewMode !== "gallery") return;
-    const ctx = gsap.context(() => {
-      filteredStudies.forEach((study) => {
-        const slug = study.slug;
-        const cardEl = cardRefs.current[slug];
-        const imgEl = imgRefs.current[slug];
-        const seamEl = seamRefs.current[slug];
-        const fumeEl = fumeRefs.current[slug];
-
-        if (cardEl) gsap.set(cardEl, { y: 0, scale: 1, opacity: 1 });
-        if (imgEl) gsap.set(imgEl, { scale: 1, y: 0 });
-        if (seamEl) {
-          gsap.set(seamEl, { scaleX: 0, transformOrigin: "left center" });
-        }
-        if (fumeEl) {
-          gsap.set(fumeEl, {
-            opacity: 0.45,
-            scale: 0.94,
-            transformOrigin: "bottom right",
-          });
-        }
-      });
-    }, galleryRef);
-
-    return () => ctx.revert();
-  }, [filteredStudies, viewMode]);
-
-  // Orchestrate GSAP hover elevation, image zoom, scan-rule draw, fume bloom & sibling spotlight
-  React.useEffect(() => {
-    if (viewMode !== "gallery") return;
-    filteredStudies.forEach((study) => {
-      const slug = study.slug;
-      const isHovered = hoveredSlug === slug;
-      const isIdle = hoveredSlug === null;
-
-      const cardEl = cardRefs.current[slug];
-      const imgEl = imgRefs.current[slug];
-      const seamEl = seamRefs.current[slug];
-      const fumeEl = fumeRefs.current[slug];
-
-      if (cardEl) {
-        gsap.to(cardEl, {
-          y: isHovered ? -6 : 0,
-          scale: isHovered ? 1.015 : isIdle ? 1 : 0.99,
-          opacity: isHovered || isIdle ? 1 : 0.55,
-          duration: isHovered ? 0.45 : 0.4,
-          ease: isHovered ? "power3.out" : "power2.out",
-          overwrite: "auto",
-        });
-      }
-
-      if (imgEl) {
-        gsap.to(imgEl, {
-          scale: isHovered ? 1.06 : 1,
-          y: isHovered ? -3 : 0,
-          duration: isHovered ? 0.6 : 0.48,
-          ease: isHovered ? "power3.out" : "power2.out",
-          overwrite: "auto",
-        });
-      }
-
-      if (seamEl) {
-        gsap.to(seamEl, {
-          scaleX: isHovered ? 1 : 0,
-          duration: isHovered ? 0.44 : 0.35,
-          ease: "power2.inOut",
-          overwrite: "auto",
-        });
-      }
-
-      if (fumeEl) {
-        gsap.to(fumeEl, {
-          opacity: isHovered ? 1 : 0.45,
-          scale: isHovered ? 1 : 0.94,
-          duration: isHovered ? 0.52 : 0.4,
-          ease: isHovered ? "sine.out" : "sine.inOut",
-          overwrite: "auto",
-        });
-      }
-    });
-  }, [hoveredSlug, filteredStudies, viewMode]);
-
-  const markImageError = (slug: string) => {
-    setImageErrors((prev) => ({ ...prev, [slug]: true }));
-  };
+  const indexLabel = String(safeActiveIdx + 1).padStart(2, "0");
+  const totalLabel = String(total).padStart(2, "0");
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF]">
-      <ProjectGalleryHeader
-        activeCategory={activeCategory}
-        onSelectCategory={handleSelectCategory}
-        filteredCount={filteredStudies.length}
-        viewMode={viewMode}
-        onChangeViewMode={(mode) => {
-          setHoveredSlug(null);
-          setViewMode(mode);
-        }}
-      />
+    <section
+      ref={sectionRef}
+      id="projects-theater"
+      aria-label="Selected Works Studio Desk"
+      className="relative w-full bg-[#FFFFFF] text-[#0A0A0B] pt-20 sm:pt-24 lg:pt-20 pb-8 lg:pb-5 lg:min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-between rounded-none overflow-x-clip lg:overflow-hidden contain-paint"
+    >
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between gap-4 lg:gap-3 min-h-0">
+        {/* Compact Pure-White Editorial Header + Category Filters */}
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-2.5 border-b border-[rgba(10,10,11,0.14)] pb-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#E63216] shrink-0">
+              ARCHIVE · {totalLabel} SYSTEMS
+            </span>
+            <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(1.65rem,3vw,2.45rem)] text-[#0A0A0B]">
+              Selected Works.
+            </h1>
+          </div>
 
-      {filteredStudies.length === 0 ? (
-        <div className="py-24 text-center">
-          <Container className="max-w-md">
-            <div className="p-8 border border-[rgba(244,243,239,0.14)] bg-[#121316] rounded-none">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#FFFFFF]">
-                No projects match category &ldquo;{activeCategory}&rdquo;.
-              </p>
-              <button
-                type="button"
-                onClick={() => handleSelectCategory("All")}
-                className="mt-5 px-4 py-2.5 bg-[#E63216] hover:bg-[#c82910] text-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer"
-              >
-                Reset Filter
-              </button>
-            </div>
-          </Container>
-        </div>
-      ) : viewMode === "gallery" ? (
+          <nav
+            aria-label="Filter projects by discipline"
+            className="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar whitespace-nowrap -mx-1 px-1"
+          >
+            {CATEGORIES.map((cat) => {
+              const count =
+                cat === "All"
+                  ? CASE_STUDIES.length
+                  : CASE_STUDIES.filter((c) => c.category === cat).length;
+              const isSelected = activeCategory === cat;
+
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => handleSelectCategory(cat)}
+                  className={`py-1 border-b-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors rounded-none cursor-pointer shrink-0 ${isSelected
+                    ? "border-[#E63216] text-[#0A0A0B] font-bold"
+                    : "border-transparent text-[#0A0A0B]/55 hover:text-[#0A0A0B] font-medium"
+                    }`}
+                >
+                  {cat}{" "}
+                  <span className="tabular-nums opacity-65">{count}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </header>
+
+        {/* ===================================================================
+            CURATED MINIMALIST STUDIO DESK STAGE
+            Left Index Rack (3 cols) + Studio Display & Mac Mini (6 cols) + Right Index Rack (3 cols)
+            =================================================================== */}
         <div
-          ref={galleryRef}
-          onMouseLeave={() => { if (canHoverPointer()) setHoveredSlug(null); }}
-          className="w-full"
+          ref={stageRef}
+          className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-7 flex-1 min-h-0 my-auto"
         >
-          {/* SECTION 1: FLAGSHIP EDITORIAL DIPTYCH (Top 2 Builds when "All" active) */}
-          {showFlagship && flagshipStudies.length > 0 && (
-            <section
-              aria-label="Flagship Systems Exhibition"
-              className="w-full bg-[#0A0A0B] py-12 sm:py-16 border-b border-[rgba(244,243,239,0.14)]"
+          {/* Whisper-Fine Architectural 45°-Mitered PCB Hairline Harness (Desktop Only) */}
+          {traces.length > 0 && (
+            <svg
+              aria-hidden="true"
+              width={stageSize.w}
+              height={stageSize.h}
+              viewBox={`0 0 ${stageSize.w} ${stageSize.h}`}
+              className="pointer-events-none hidden lg:block absolute inset-0 z-0 overflow-visible"
             >
-              <Container className="max-w-7xl">
-                <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                    01 · FLAGSHIP EXHIBITION
-                  </span>
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
-                    PRIMARY PRODUCTION SYSTEMS
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {flagshipStudies.map((study, idx) => {
-                    const isRedFrame = idx === 0;
-                    const isHovered = hoveredSlug === study.slug;
-
-                    return (
-                      <article
-                        key={study.slug}
-                        ref={(el) => {
-                          cardRefs.current[study.slug] = el;
-                        }}
-                        onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
-                        className={`group relative flex flex-col justify-between bg-[#0A0A0B] border transition-colors duration-300 rounded-none ${
-                          isHovered
-                            ? "border-[#E63216]"
-                            : isRedFrame
-                            ? "border-[rgba(230,50,22,0.52)]"
-                            : "border-[rgba(244,243,239,0.18)]"
-                        }`}
-                      >
-                        {/* GSAP 2px Vermilion Top Scan-Rule */}
-                        <span
-                          ref={(el) => {
-                            seamRefs.current[study.slug] = el;
-                          }}
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-20"
-                        />
-
-                        {/* Unobstructed 16:10 Visual Plate */}
-                        <Link
-                          href={`/projects/${study.slug}`}
-                          className="block relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(244,243,239,0.14)] bg-[#0A0A0B]"
-                        >
-                          <div
-                            ref={(el) => {
-                              imgRefs.current[study.slug] = el;
-                            }}
-                            className="relative w-full h-full"
-                          >
-                            <Image
-                              src={resolvePreview(study, imageErrors)}
-                              alt={`${study.title} Preview`}
-                              fill
-                              priority
-                              sizes="(max-width: 1024px) 100vw, 50vw"
-                              className="object-cover object-top"
-                              onError={() => markImageError(study.slug)}
-                            />
-                          </div>
-                        </Link>
-
-                        {/* Spacious Editorial Body + Grounded Corner Fume */}
-                        <div className="relative bg-[#0A0A0B] p-6 sm:p-8 flex-1 flex flex-col justify-between overflow-hidden">
-                          <div
-                            ref={(el) => {
-                              fumeRefs.current[study.slug] = el;
-                            }}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 select-none z-0"
-                            style={{
-                              background:
-                                "radial-gradient(ellipse 300px 120px at 100% 100%, rgba(230, 50, 22, 0.45) 0%, rgba(230, 50, 22, 0.16) 38%, rgba(230, 50, 22, 0.04) 65%, transparent 80%)",
-                            }}
-                          />
-
-                          <Link
-                            href={`/projects/${study.slug}`}
-                            className="relative z-10 block space-y-3"
-                          >
-                            <div className="flex items-center justify-between gap-4">
-                              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                                0{idx + 1} · {study.category}
-                              </span>
-                              <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
-                                {study.year}
-                              </span>
-                            </div>
-
-                            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl sm:text-3xl text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors">
-                              {study.title}
-                            </h2>
-
-                            <p className="font-sans text-[15px] leading-[1.55] text-[#8A8A8E] max-w-[44ch]">
-                              {study.tagline}
-                            </p>
-                          </Link>
-                        </div>
-
-                        {/* Flush Architectural Action Bar + Bold Corner Arrow Box */}
-                        <div className="flex items-stretch justify-between border-t border-[rgba(244,243,239,0.14)] bg-[#121316]">
-                          <div className="flex items-center gap-5 px-6 sm:px-8 py-3.5">
-                            {study.evidence.liveUrl && (
-                              <a
-                                href={study.evidence.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
-                              >
-                                <span>Live</span>
-                                <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
-                              </a>
-                            )}
-                            {study.evidence.sourceUrl && (
-                              <a
-                                href={study.evidence.sourceUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
-                              >
-                                <span>Source</span>
-                                <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
-                              </a>
-                            )}
-                          </div>
-
-                          <Link
-                            href={`/projects/${study.slug}`}
-                            aria-label={`Inspect ${study.title} case study`}
-                            className="w-14 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
-                          >
-                            <DirectionalArrow
-                              direction="up-right"
-                              className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            />
-                          </Link>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </Container>
-            </section>
+              {traces.map((t) => {
+                const isActive = t.idx === safeActiveIdx;
+                return (
+                  <g key={t.idx}>
+                    <path
+                      d={t.d}
+                      fill="none"
+                      stroke={isActive ? "rgba(230,50,22,0.28)" : "rgba(10,10,11,0.13)"}
+                      strokeWidth={isActive ? "1.6" : "0.9"}
+                      strokeLinejoin="miter"
+                    />
+                    {isActive && (
+                      <path
+                        key={`pulse-${safeActiveIdx}-${activeCategory}`}
+                        d={t.d}
+                        fill="none"
+                        stroke="#E63216"
+                        strokeWidth="1.8"
+                        strokeLinecap="square"
+                        pathLength={100}
+                        className="reactor-fuel-pulse"
+                      />
+                    )}
+                    <circle
+                      cx={t.port[0]}
+                      cy={t.port[1]}
+                      r={isActive ? 2.4 : 1.5}
+                      fill={isActive ? "#E63216" : "rgba(10,10,11,0.35)"}
+                    />
+                    <circle
+                      cx={t.dock[0]}
+                      cy={t.dock[1]}
+                      r={isActive ? 2.2 : 1.4}
+                      fill={isActive ? "#E63216" : "rgba(10,10,11,0.35)"}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
           )}
 
-          {/* SECTION 2: CURATED 3-COLUMN EXHIBITION WALL */}
-          <section
-            aria-label="Full Exhibition Wall"
-            className="w-full bg-[#0A0A0B] py-12 sm:py-16 border-b border-[rgba(244,243,239,0.14)]"
+          {/* LEFT MINIMAL RACK COLUMN (3 Columns · Mobile below display) */}
+          <div className="relative z-10 order-3 lg:order-1 lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-2 lg:gap-2.5">
+            {leftItems.map((study, i) => renderRackSlot(study, i, "left"))}
+          </div>
+
+          {/* CENTERPIECE: CURATED STUDIO DISPLAY + MINIMAL MAC MINI (6 Columns · Mobile First) */}
+          <div
+            ref={monitorAnchorRef}
+            className="relative z-10 order-1 lg:order-2 lg:col-span-6 w-full"
           >
-            <Container className="max-w-7xl">
-              <div className="flex items-center justify-between border-b border-[rgba(244,243,239,0.14)] pb-3 mb-8">
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                  {showFlagship
-                    ? "02 · FULL EXHIBITION WALL"
-                    : `01 · ${activeCategory.toUpperCase()} EXHIBITION`}
-                </span>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E]">
-                  {wallStudies.length}{" "}
-                  {wallStudies.length === 1 ? "SYSTEM" : "SYSTEMS"}
-                </span>
-              </div>
+            {activeProject && (
+              <MacStudioStage
+                project={activeProject}
+                activeIdx={safeActiveIdx}
+                total={total}
+                direction={direction}
+                previewSrc={resolvePreview(activeProject, imageErrors)}
+                isPlaying={isPlaying}
+                onImageError={markImageError}
+              />
+            )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {wallStudies.map((study, idx) => {
-                  const globalIdx = showFlagship ? idx + 2 : idx;
-                  const isRedFrame = globalIdx % 2 === 0;
-                  const isHovered = hoveredSlug === study.slug;
+            {/* Mobile-Only Immediate Case Study & Live Action Row Right Under Display */}
+            {activeProject && (
+              <div className="flex lg:hidden items-center justify-center gap-2.5 pt-3">
+                <Link
+                  href={`/projects/${activeProject.slug}`}
+                  style={{
+                    background:
+                      "linear-gradient(155deg, #F04024 0%, #E63216 54%, #9E1B07 100%)",
+                    boxShadow:
+                      "-2px 3px 0 #0A0A0B, 0 8px 16px rgba(10,10,11,0.22), inset 0 1px 0 rgba(255,255,255,0.34)",
+                  }}
+                  className="h-10 px-4 inline-flex items-center justify-center gap-1.5 border border-[#0A0A0B] text-[#FFFFFF] active:translate-y-[2px] active:-translate-x-[1px] font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-all rounded-none whitespace-nowrap"
+                >
+                  <span>CASE STUDY</span>
+                  <DirectionalArrow direction="right" className="w-3.5 h-3.5" />
+                </Link>
 
-                  return (
-                    <article
-                      key={study.slug}
-                      ref={(el) => {
-                        cardRefs.current[study.slug] = el;
-                      }}
-                      onMouseEnter={() => { if (canHoverPointer()) setHoveredSlug(study.slug); }}
-                      className={`group relative flex flex-col justify-between bg-[#0A0A0B] border transition-colors duration-300 rounded-none ${
-                        isHovered
-                          ? "border-[#E63216]"
-                          : isRedFrame
-                          ? "border-[rgba(230,50,22,0.48)]"
-                          : "border-[rgba(244,243,239,0.18)]"
-                      }`}
-                    >
-                      {/* GSAP 2px Vermilion Top Scan-Rule */}
-                      <span
-                        ref={(el) => {
-                          seamRefs.current[study.slug] = el;
-                        }}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63216] z-20"
-                      />
-
-                      {/* Unobstructed 16:10 Visual Plate */}
-                      <Link
-                        href={`/projects/${study.slug}`}
-                        className="block relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(244,243,239,0.14)] bg-[#0A0A0B]"
-                      >
-                        <div
-                          ref={(el) => {
-                            imgRefs.current[study.slug] = el;
-                          }}
-                          className="relative w-full h-full"
-                        >
-                          <Image
-                            src={resolvePreview(study, imageErrors)}
-                            alt={`${study.title} Preview`}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover object-top"
-                            onError={() => markImageError(study.slug)}
-                          />
-                        </div>
-                      </Link>
-
-                      {/* Spacious 3-Layer Editorial Card Body + Grounded Fume */}
-                      <div className="relative bg-[#0A0A0B] p-5 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden">
-                        <div
-                          ref={(el) => {
-                            fumeRefs.current[study.slug] = el;
-                          }}
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 select-none z-0"
-                          style={{
-                            background:
-                              "radial-gradient(ellipse 220px 95px at 100% 100%, rgba(230, 50, 22, 0.42) 0%, rgba(230, 50, 22, 0.15) 38%, rgba(230, 50, 22, 0.04) 65%, transparent 80%)",
-                          }}
-                        />
-
-                        <Link
-                          href={`/projects/${study.slug}`}
-                          className="relative z-10 block space-y-2.5"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono tabular-nums text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                              {String(globalIdx + 1).padStart(2, "0")} ·{" "}
-                              {study.category}
-                            </span>
-                            <span className="font-mono tabular-nums text-[11px] uppercase tracking-[0.08em] text-[#8A8A8E]">
-                              {study.year}
-                            </span>
-                          </div>
-
-                          <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.025em] text-xl text-[#FFFFFF]">
-                            {study.title}
-                          </h3>
-
-                          <p className="font-sans text-[14px] leading-[1.55] text-[#8A8A8E] line-clamp-2">
-                            {study.tagline}
-                          </p>
-                        </Link>
-                      </div>
-
-                      {/* Flush Architectural Action Bar + Bold Corner Arrow Box */}
-                      <div className="flex items-stretch justify-between border-t border-[rgba(244,243,239,0.14)] bg-[#121316]">
-                        <div className="flex items-center gap-4 px-5 sm:px-6 py-3">
-                          {study.evidence.liveUrl && (
-                            <a
-                              href={study.evidence.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
-                            >
-                              <span>Live</span>
-                              <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                          {study.evidence.sourceUrl && (
-                            <a
-                              href={study.evidence.sourceUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
-                            >
-                              <span>Source</span>
-                              <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                        </div>
-
-                        <Link
-                          href={`/projects/${study.slug}`}
-                          aria-label={`Inspect ${study.title} case study`}
-                          className="w-12 shrink-0 border-l border-[rgba(230,50,22,0.5)] bg-[#0A0A0B] flex items-center justify-center text-[#E63216] group-hover:bg-[linear-gradient(135deg,#FF5236_0%,#E63216_52%,#B9200A_100%)] group-hover:text-[#0A0A0B] transition-all duration-200 rounded-none"
-                        >
-                          <DirectionalArrow
-                            direction="up-right"
-                            className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </Container>
-          </section>
-        </div>
-      ) : (
-        /* INDEX VIEW: 12-COLUMN SWISS SPECIFICATION LEDGER + STICKY PREVIEW PLATE */
-        <section
-          aria-label="Project Specification Index"
-          className="w-full bg-[#FFFFFF] text-[#0A0A0B] py-12 sm:py-16 border-b border-[rgba(10,10,11,0.14)]"
-        >
-          <Container className="max-w-7xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left 7 Columns: Compact Selectable Index Rows */}
-              <div className="lg:col-span-7 border-t border-[rgba(10,10,11,0.14)]">
-                {filteredStudies.map((study, idx) => {
-                  const isSelected = activeIndexStudy?.slug === study.slug;
-
-                  return (
-                    <button
-                      key={study.slug}
-                      type="button"
-                      onMouseEnter={() => {
-                        if (canHoverPointer()) setActiveIndexSlug(study.slug);
-                      }}
-                      onClick={() => setActiveIndexSlug(study.slug)}
-                      aria-pressed={isSelected}
-                      className={`w-full min-h-[52px] text-left py-3.5 sm:py-4 px-4 border-b border-l-2 border-[rgba(10,10,11,0.14)] flex flex-col gap-1 sm:grid sm:grid-cols-12 sm:items-center sm:gap-3 transition-colors rounded-none cursor-pointer ${
-                        isSelected
-                          ? "bg-[#0A0A0B] text-[#FFFFFF] border-l-[#E63216]"
-                          : "bg-transparent text-[#0A0A0B] border-l-transparent hover:bg-[#F5F5F5]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 sm:contents">
-                        <span
-                          className={`sm:col-span-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] ${
-                            isSelected ? "text-[#E63216]" : "text-[#0A0A0B]"
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-
-                        <span
-                          className={`sm:hidden font-mono text-[11px] uppercase tracking-[0.06em] ${
-                            isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
-                          }`}
-                        >
-                          {study.category} · {study.year}
-                        </span>
-                      </div>
-
-                      <span className="sm:col-span-6 font-[family-name:var(--font-space-grotesk)] font-bold text-sm sm:text-base sm:truncate">
-                        {study.title}
-                      </span>
-
-                      <span
-                        className={`hidden sm:block sm:col-span-4 text-right font-mono text-[11px] uppercase tracking-[0.06em] truncate ${
-                          isSelected ? "text-[#FFFFFF]" : "text-[#0A0A0B]"
-                        }`}
-                      >
-                        {study.category} · {study.year}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right 5 Columns: Sticky Carbon Obsidian Live Preview Specimen (Top on Mobile) */}
-              {activeIndexStudy && (
-                <div className="order-first lg:order-none relative lg:col-span-5 lg:sticky lg:top-24 bg-[#0A0A0B] text-[#FFFFFF] border border-[#0A0A0B] rounded-none overflow-hidden">
-                  {/* Grounded Bottom-Right Vermilion Corner Fume */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 select-none z-0"
+                {activeProject.evidence.liveUrl && (
+                  <a
+                    href={activeProject.evidence.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       background:
-                        "radial-gradient(ellipse 320px 140px at 100% 100%, rgba(230, 50, 22, 0.50) 0%, rgba(230, 50, 22, 0.20) 35%, rgba(230, 50, 22, 0.05) 65%, transparent 80%)",
+                        "linear-gradient(155deg, #242832 0%, #0D0E13 58%, #040406 100%)",
+                      boxShadow:
+                        "-2px 3px 0 #E63216, 0 8px 16px rgba(10,10,11,0.20), inset 0 1px 0 rgba(255,255,255,0.26)",
                     }}
-                  />
+                    className="h-10 px-4 inline-flex items-center justify-center gap-1 border border-[#0A0A0B] text-[#FFFFFF] active:translate-y-[2px] active:-translate-x-[1px] font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-all rounded-none whitespace-nowrap"
+                  >
+                    <span>LIVE</span>
+                    <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
 
-                  <div className="relative z-10">
-                    <Link
-                      href={`/projects/${activeIndexStudy.slug}`}
-                      className="block relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(244,243,239,0.14)] bg-[#121316]"
-                    >
-                      <Image
-                        src={resolvePreview(activeIndexStudy, imageErrors)}
-                        alt={`${activeIndexStudy.title} Preview`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover object-top"
-                        onError={() => markImageError(activeIndexStudy.slug)}
-                      />
-                    </Link>
-
-                    <div className="p-6 sm:p-7 space-y-5">
-                      <div>
-                        <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63216]">
-                          {activeIndexStudy.category} · {activeIndexStudy.year}
-                        </span>
-                        <h3 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] font-extrabold uppercase tracking-[-0.03em] text-2xl text-[#FFFFFF]">
-                          {activeIndexStudy.title}
-                        </h3>
-                        <p className="mt-2 font-sans text-[14px] leading-[1.55] text-[#8A8A8E]">
-                          {activeIndexStudy.tagline}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t border-[rgba(244,243,239,0.14)] flex items-center justify-between gap-4">
-                        <Link
-                          href={`/projects/${activeIndexStudy.slug}`}
-                          className="inline-flex items-center gap-2 px-4 py-2 border border-[#FFFFFF] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0B] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors rounded-none"
-                        >
-                          <span>Case Study</span>
-                          <DirectionalArrow direction="right" />
-                        </Link>
-
-                        {activeIndexStudy.evidence.liveUrl && (
-                          <a
-                            href={activeIndexStudy.evidence.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8A8A8E] hover:text-[#FFFFFF] transition-colors"
-                          >
-                            <span>Live</span>
-                            <DirectionalArrow direction="up-right" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+          {/* RIGHT MINIMAL RACK COLUMN (3 Columns) + Desktop Carved 3D Case Study & Live Buttons Underneath */}
+          <div className="relative z-10 order-4 lg:order-3 lg:col-span-3 flex flex-col gap-3 -mt-3 lg:mt-0">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 lg:gap-2.5">
+              {rightItems.map((study, i) =>
+                renderRackSlot(study, splitPoint + i, "right")
               )}
             </div>
-          </Container>
-        </section>
-      )}
 
-      {/* Bottom Archive Note */}
-      <div className="w-full bg-[#0A0A0B] py-8">
-        <Container className="max-w-7xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            ARCHIVE INDEX · {CASE_STUDIES.length} SYSTEMS
+            {activeProject && (
+              <div className="hidden lg:flex items-center justify-end gap-2 pt-3">
+                <Link
+                  href={`/projects/${activeProject.slug}`}
+                  style={{
+                    background:
+                      "linear-gradient(155deg, #F04024 0%, #E63216 54%, #9E1B07 100%)",
+                    boxShadow:
+                      "-2px 3px 0 #0A0A0B, 0 8px 16px rgba(10,10,11,0.24), inset 0 1px 0 rgba(255,255,255,0.34), inset -1px 0 0 rgba(255,255,255,0.16)",
+                  }}
+                  className="h-8 px-3.5 inline-flex items-center justify-center gap-1.5 border border-[#0A0A0B] text-[#FFFFFF] hover:brightness-110 active:translate-y-[2px] active:-translate-x-[1px] font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-all rounded-none whitespace-nowrap"
+                >
+                  <span>CASE STUDY</span>
+                  <DirectionalArrow direction="right" className="w-3.5 h-3.5" />
+                </Link>
+
+                {activeProject.evidence.liveUrl && (
+                  <a
+                    href={activeProject.evidence.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      background:
+                        "linear-gradient(155deg, #242832 0%, #0D0E13 58%, #040406 100%)",
+                      boxShadow:
+                        "-2px 3px 0 #E63216, 0 8px 16px rgba(10,10,11,0.22), inset 0 1px 0 rgba(255,255,255,0.26), inset -1px 0 0 rgba(255,255,255,0.1)",
+                    }}
+                    className="h-8 px-3 inline-flex items-center justify-center gap-1 border border-[#0A0A0B] text-[#FFFFFF] hover:border-[#E63216] active:translate-y-[2px] active:-translate-x-[1px] font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-all rounded-none whitespace-nowrap"
+                  >
+                    <span>LIVE</span>
+                    <DirectionalArrow direction="up-right" className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ===================================================================
+            MINIMAL ARCHITECTURAL DESK DATUM & CARVED 3D TRANSPORT STRIP
+            =================================================================== */}
+        <footer className="border-t border-[rgba(10,10,11,0.14)] pt-3 pb-1 grid grid-cols-1 md:grid-cols-3 items-center gap-2 shrink-0">
+          <span className="hidden md:inline justify-self-start font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0A0A0B]/60">
+            SWIMLANE FEED · {activeProject?.category}
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
-            FULL-STACK &amp; AI ARCHITECTURE
+
+          {/* Mathematically Dead-Center Carved 3D Transport Cluster Under Display Stand */}
+          <div className="flex items-center justify-center justify-self-center gap-2">
+
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous project"
+              style={{
+                background:
+                  "linear-gradient(155deg, #242832 0%, #0D0E13 58%, #040406 100%)",
+                boxShadow:
+                  "-2px 3px 0 #1E222B, 0 6px 12px rgba(10,10,11,0.18), inset 0 1px 0 rgba(255,255,255,0.24)",
+              }}
+              className="w-10 h-10 lg:w-8 lg:h-8 flex items-center justify-center border border-[#0A0A0B] text-[#FFFFFF] hover:border-[#E63216] active:translate-y-[2px] active:-translate-x-[1px] transition-all rounded-none cursor-pointer"
+            >
+              <DirectionalArrow direction="left" className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPlaying((p) => !p)}
+              aria-pressed={!isPlaying}
+              aria-label={isPlaying ? "Pause swimlane feed" : "Play swimlane feed"}
+              style={{
+                background:
+                  "linear-gradient(155deg, #242832 0%, #0D0E13 58%, #040406 100%)",
+                boxShadow:
+                  "-2px 3px 0 #E63216, 0 6px 12px rgba(10,10,11,0.2), inset 0 1px 0 rgba(255,255,255,0.26)",
+              }}
+              className="h-10 lg:h-8 px-4 lg:px-3.5 flex items-center justify-center border border-[#0A0A0B] text-[#FFFFFF] hover:border-[#E63216] active:translate-y-[2px] active:-translate-x-[1px] font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-all rounded-none cursor-pointer min-w-[78px] lg:min-w-[72px]"
+            >
+              {isPlaying ? "PAUSE" : "PLAY"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next project"
+              style={{
+                background:
+                  "linear-gradient(155deg, #242832 0%, #0D0E13 58%, #040406 100%)",
+                boxShadow:
+                  "-2px 3px 0 #1E222B, 0 6px 12px rgba(10,10,11,0.18), inset 0 1px 0 rgba(255,255,255,0.24)",
+              }}
+              className="w-10 h-10 lg:w-8 lg:h-8 flex items-center justify-center border border-[#0A0A0B] text-[#FFFFFF] hover:border-[#E63216] active:translate-y-[2px] active:-translate-x-[1px] transition-all rounded-none cursor-pointer"
+            >
+              <DirectionalArrow direction="right" className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <span className="justify-self-center md:justify-self-end font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A0A0B] tabular-nums">
+            <span className="text-[#E63216]">{indexLabel}</span> / {totalLabel}
           </span>
-        </Container>
+        </footer>
       </div>
-    </div>
+    </section>
   );
 }

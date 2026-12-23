@@ -1,16 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       {
         source: "/skills",
-        destination: "/#skills",
+        destination: "/#capabilities",
         permanent: true,
       },
       {
         source: "/process",
-        destination: "/#process",
+        destination: "/#journey",
         permanent: true,
       },
       {
@@ -20,12 +24,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/credentials",
-        destination: "/about#credentials",
+        destination: "/#credentials",
         permanent: true,
       },
       {
         source: "/education",
-        destination: "/about#education",
+        destination: "/#journey",
+        permanent: true,
+      },
+      {
+        source: "/about",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/writing",
+        destination: "/projects",
         permanent: true,
       },
     ];

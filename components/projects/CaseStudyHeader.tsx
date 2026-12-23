@@ -39,7 +39,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
   return (
     <header
       ref={headerRef}
-      className="relative mb-14 border-b border-[rgba(244,243,239,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-12 overflow-hidden"
+      className="relative mb-10 sm:mb-14 border-b border-[rgba(244,243,239,0.14)] pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 overflow-hidden"
     >
       {/* Top-Right Vermilion Corner Fume (Full-Bleed Viewport Anchor) */}
       <div
@@ -104,7 +104,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
         {/* Monumental Title */}
         <h1
           data-cs-reveal
-          className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[#FFFFFF] mb-4 break-words"
+          className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,8.5vw,4.5rem)] font-extrabold uppercase tracking-[-0.035em] leading-[0.95] text-[#FFFFFF] mb-4 break-words"
         >
           {study.title}
         </h1>
@@ -159,7 +159,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
             {study.metrics.map((m) => (
               <div
                 key={m.label}
-                className="relative bg-[#0A0A0B] p-5 sm:p-6 rounded-none flex flex-col justify-between overflow-hidden"
+                className="relative bg-[#0A0A0B] p-4 sm:p-6 rounded-none flex flex-col justify-between overflow-hidden"
               >
                 {/* Grounded Bottom-Right Vermilion Corner Fume */}
                 <div
@@ -175,7 +175,7 @@ export function CaseStudyHeader({ study }: CaseStudyHeaderProps) {
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFFFFF]">
                     {m.label}
                   </p>
-                  <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.035em] text-[#FFFFFF]">
+                  <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-4xl font-extrabold uppercase tracking-[-0.035em] text-[#FFFFFF]">
                     {m.value}
                   </p>
                   {m.detail && (

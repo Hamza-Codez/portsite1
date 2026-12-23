@@ -360,7 +360,7 @@ export function Connect() {
             </p>
 
             {/* Seamless Curved Bot Runway Wrapping Around the Right of the Left-Aligned Ticket Form */}
-            <div className="relative pb-12">
+            <div className="relative pb-6">
               <HelpDeskBot
                 variant="mobile"
                 concierge={concierge}
@@ -370,15 +370,15 @@ export function Connect() {
               />
 
               {/* Left-Aligned Express WhatsApp Inquiry Form Cleanly Below the Bot Walkway */}
-              <div className="relative z-20 -mt-[180px] min-[400px]:-mt-[202px] sm:-mt-[244px] w-[79%] max-w-[344px]">
+              <div className="relative z-20 -mt-[162px] min-[400px]:-mt-[184px] sm:-mt-[226px] w-[79%] max-w-[344px]">
                 <TransmissionConsole
                   variant="mobile"
                   onConciergeEvent={handleConciergeEvent}
                 />
               </div>
 
-              {/* Social Icons (GitHub & LinkedIn) Stacked Vertically Cleanly Below the Glass Lift */}
-              <div className="absolute right-2.5 bottom-0 z-20 flex flex-col items-center gap-1.5">
+              {/* Social Icons (GitHub & LinkedIn) Stacked Vertically Close Below the Glass Lift */}
+              <div className="absolute right-2.5 bottom-4 z-20 flex flex-col items-center gap-1.5">
                 {githubSocial && (
                   <a
                     href={githubSocial.href}

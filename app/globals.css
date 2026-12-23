@@ -134,12 +134,6 @@ section[id] {
   }
 }
 
-/* Layout Containment for Below-the-Fold Sections */
-.contain-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 800px;
-}
-
 /* Safe Paint & Layout Isolation (Preserves Exact ScrollTrigger / Anchor Heights) */
 .contain-paint {
   contain: layout style paint;
@@ -218,16 +212,6 @@ input[type="reset"] {
   font-variant-numeric: tabular-nums;
 }
 
-.stepped-title {
-  text-indent: 0;
-}
-
-@media (min-width: 640px) {
-  .stepped-title {
-    text-indent: clamp(4rem, 18vw, 15rem);
-  }
-}
-
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -235,26 +219,6 @@ input[type="reset"] {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-.monumental-index-wrap {
-  overflow: hidden;
-  display: inline-flex;
-  align-items: flex-end;
-}
-
-.monumental-index {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(3.75rem, 6.5vw, 6.5rem);
-  font-weight: 700;
-  line-height: 0.72;
-  transform: translateY(16%);
-}
-
-.text-stroke-mask {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 243, 239, 0.78);
 }
 
 /* Shared Professional Anodized Brushed Metallic Red Surface (Hero + Contact) */
@@ -428,33 +392,6 @@ input[type="reset"] {
   animation: spine-relay-drop 8s linear infinite both;
 }
 
-.vertical-axis-label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-/* Inline structural link underline */
-.link-underline {
-  position: relative;
-}
-
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease-out);
-}
-
-.link-underline:hover::after {
-  transform: scaleX(1);
-}
-
 /* ---------------------------------------------------------------------------
    Custom cursor — hide native on fine pointers
    --------------------------------------------------------------------------- */
@@ -471,20 +408,6 @@ input[type="reset"] {
 /* ---------------------------------------------------------------------------
    Motion Primitives
    --------------------------------------------------------------------------- */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 32s linear infinite;
-}
-
 @keyframes float-y {
 
   0%,
@@ -789,6 +712,21 @@ input[type="reset"] {
 
 .bell-arrow-nudge {
   animation: bell-arrow-nudge 1.15s ease-in-out infinite;
+}
+
+@keyframes project-ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.project-ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: project-ticker-marquee 11s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
