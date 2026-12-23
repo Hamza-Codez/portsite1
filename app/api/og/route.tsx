@@ -7,8 +7,13 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
 
-    const title = searchParams.get("title") || "Muhammad Hamza Ahmad";
-    const track = searchParams.get("track") || "Systems Architect & Full-Stack Engineer";
+    const title = (searchParams.get("title") || "Muhammad Hamza Ahmad").slice(
+      0,
+      72
+    );
+    const track = (
+      searchParams.get("track") || "FULL-STACK & AI SYSTEMS"
+    ).slice(0, 48);
 
     return new ImageResponse(
       (
@@ -19,106 +24,147 @@ export async function GET(req: NextRequest) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            backgroundColor: "#0B0C0E",
-            padding: "60px 80px",
+            backgroundColor: "#0A0A0B",
+            color: "#FFFFFF",
             fontFamily: "sans-serif",
             position: "relative",
           }}
         >
-          {/* Subtle Ambient Radial Glow */}
+          {/* Top 6px Vermilion Architectural Datum Bar */}
           <div
             style={{
-              position: "absolute",
-              top: "-20%",
-              right: "-10%",
-              width: "600px",
-              height: "600px",
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, transparent 70%)",
+              width: "100%",
+              height: "6px",
+              backgroundColor: "#E63216",
+              display: "flex",
             }}
           />
 
-          {/* Top Brand Pill */}
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          {/* Main Framed Architectural Plate */}
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              padding: "56px 76px 60px 76px",
+            }}
+          >
+            {/* Top Perimeter Coordinate Bar */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "8px",
-                padding: "8px 20px",
-                borderRadius: "9999px",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
+                justifyContent: "space-between",
+                borderBottom: "1px solid rgba(244, 243, 239, 0.16)",
+                paddingBottom: "20px",
               }}
             >
-              <div
-                style={{
-                  width: "10px",
-                  height: "10px",
-                  borderRadius: "50%",
-                  backgroundColor: "#34D399",
-                }}
-              />
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <div
+                  style={{
+                    width: "10px",
+                    height: "10px",
+                    backgroundColor: "#E63216",
+                    display: "flex",
+                  }}
+                />
+                <span
+                  style={{
+                    color: "#FFFFFF",
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  MUHAMMAD HAMZA AHMAD
+                </span>
+              </div>
+
               <span
                 style={{
-                  color: "#E4E4E7",
+                  color: "#E63216",
                   fontSize: "18px",
-                  fontWeight: 600,
-                  letterSpacing: "0.05em",
+                  fontWeight: 700,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
                 }}
               >
-                HAMZA AHMAD &bull; DIGITAL HEADQUARTERS
+                {track}
               </span>
             </div>
 
+            {/* Center Monumental Display Title */}
             <div
               style={{
-                padding: "8px 20px",
-                borderRadius: "9999px",
-                backgroundColor: "rgba(52, 211, 153, 0.12)",
-                border: "1px solid rgba(52, 211, 153, 0.3)",
-                color: "#34D399",
-                fontSize: "18px",
-                fontWeight: 600,
+                display: "flex",
+                flexDirection: "column",
+                gap: "18px",
+                marginTop: "20px",
+                marginBottom: "20px",
               }}
             >
-              {track}
+              <span
+                style={{
+                  fontSize: title.length > 34 ? "54px" : "68px",
+                  fontWeight: 800,
+                  color: "#FFFFFF",
+                  lineHeight: 1.02,
+                  letterSpacing: "-0.03em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {title}
+              </span>
+
+              <span
+                style={{
+                  fontSize: "24px",
+                  fontWeight: 400,
+                  color: "rgba(244, 243, 239, 0.72)",
+                  lineHeight: 1.4,
+                }}
+              >
+                Full-Stack Engineer &amp; AI Systems Architect — Deterministic
+                Agentic Workflows &amp; Production Web Platforms.
+              </span>
             </div>
-          </div>
 
-          {/* Center Title */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <h1
+            {/* Bottom Architectural Datum Strip */}
+            <div
               style={{
-                fontSize: "56px",
-                fontWeight: 800,
-                color: "#FFFFFF",
-                lineHeight: 1.15,
-                letterSpacing: "-0.02em",
-                margin: 0,
-                maxWidth: "1000px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                borderTop: "1px solid rgba(244, 243, 239, 0.16)",
+                paddingTop: "20px",
               }}
             >
-              {title}
-            </h1>
-          </div>
+              <span
+                style={{
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  color: "rgba(244, 243, 239, 0.6)",
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                }}
+              >
+                NEXT.JS · TYPESCRIPT · PYTHON · AI AGENTS
+              </span>
 
-          {/* Bottom Footer Bar */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              borderTop: "1px solid rgba(255, 255, 255, 0.12)",
-              paddingTop: "24px",
-            }}
-          >
-            <span style={{ color: "#9CA3AF", fontSize: "20px" }}>
-              Next.js 16 &bull; Strict TypeScript &bull; Agentic Systems
-            </span>
-            <span style={{ color: "#E4E4E7", fontSize: "20px", fontWeight: 700 }}>
-              hamzacodes.dev
-            </span>
+              <span
+                style={{
+                  fontSize: "18px",
+                  fontWeight: 700,
+                  color: "#E63216",
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                }}
+              >
+                HAMZAAHMAD.DEV
+              </span>
+            </div>
           </div>
         </div>
       ),
@@ -128,6 +174,6 @@ export async function GET(req: NextRequest) {
       }
     );
   } catch {
-    return new Response("Failed to generate OpenGraph image", { status: 500 });
+    return new Response("Failed to generate OG image", { status: 500 });
   }
 }

@@ -31,6 +31,20 @@ export const metadata: Metadata = {
     description:
       "Production-grade AI agentic workflows, scalable full-stack platforms, design systems, and technical code audits by Muhammad Hamza Ahmad.",
     url: `${SITE_URL}/services`,
+    images: [
+      {
+        url: "/api/og?title=Engineering%20Services&track=AI%20SYSTEMS%20%C2%B7%20FULL-STACK",
+        width: 1200,
+        height: 630,
+        alt: "Engineering Services — Hamza Ahmad",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [
+      "/api/og?title=Engineering%20Services&track=AI%20SYSTEMS%20%C2%B7%20FULL-STACK",
+    ],
   },
 };
 

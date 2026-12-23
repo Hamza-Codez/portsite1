@@ -15,6 +15,18 @@ export const metadata: Metadata = {
     description:
       "Curated exhibition of 10 verified software applications: autonomous AI agents, distributed systems, full-stack platforms, and academic software builds by Muhammad Hamza Ahmad.",
     url: `${SITE_URL}/projects`,
+    images: [
+      {
+        url: "/api/og?title=Selected%20Works&track=10%20VERIFIED%20SYSTEMS",
+        width: 1200,
+        height: 630,
+        alt: "Selected Works — Hamza Ahmad",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/api/og?title=Selected%20Works&track=10%20VERIFIED%20SYSTEMS"],
   },
 };
 

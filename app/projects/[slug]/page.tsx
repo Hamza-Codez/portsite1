@@ -40,6 +40,10 @@ export async function generateMetadata({
     };
   }
 
+  const ogImage = `/api/og?title=${encodeURIComponent(
+    study.title
+  )}&track=${encodeURIComponent(`${study.category.toUpperCase()} · ${study.year}`)}`;
+
   return {
     title: `${study.title} — Architectural Case Study`,
     description: study.tagline,
@@ -51,6 +55,18 @@ export async function generateMetadata({
       description: study.tagline,
       url: `${SITE_URL}/projects/${study.slug}`,
       type: "article",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${study.title} — Architectural Case Study`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImage],
     },
   };
 }
