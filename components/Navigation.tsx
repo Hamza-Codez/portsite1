@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 const NAV_LINKS = [
   { index: "01", name: "Home", href: "/" },
@@ -79,12 +80,13 @@ export function Navigation() {
           aria-label="Main Navigation"
           className="h-full max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 flex items-center justify-between"
         >
-          {/* Left Wordmark */}
+          {/* Left Brand Emblem + Wordmark */}
           <Link
             href="/"
-            className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors rounded-none py-1"
+            className="group inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#FFFFFF] hover:text-[#E63216] transition-colors rounded-none py-1"
           >
-            HAMZA AHMAD
+            <BrandMark className="w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-[1.04]" />
+            <span>HAMZA AHMAD</span>
           </Link>
 
           {/* Desktop Navigation Links */}
