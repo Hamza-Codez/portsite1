@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Hamza Ahmad — Engineering Portfolio
 
-## Getting Started
+Personal portfolio, architectural case study archive, and interactive services platform for **Muhammad Hamza Ahmad** (`Hamza-Codez`), Full-Stack Engineer & AI Systems Architect.
 
-First, run the development server:
+- **Live Site**: [hamzaahmad.dev](https://hamzaahmad.dev)
+- **GitHub**: [@Hamza-Codez](https://github.com/Hamza-Codez)
+- **LinkedIn**: [Muhammad Hamza Ahmad](https://www.linkedin.com/in/m-hamza-ahmad-0030452b4/)
+- **Direct Contact**: `dev.hamzaahmad@gmail.com`
+
+---
+
+## Architecture & Route Map
+
+| Route | Purpose |
+| --- | --- |
+| `/` | 7-scene interactive portfolio theater (Hero, Manifesto, Selected Works, Capabilities, Trajectory, Credentials, Contact & Help Desk Bot) |
+| `/projects` | Single-viewport Mac Studio Display & Mac Mini swimlane exhibition across 10 verified builds |
+| `/projects/[slug]` | Architectural case studies with interactive Three.js / R3F 3D system diagrams |
+| `/services` | 3D overhead projector slides briefing room, interactive desktop scope estimator, gallery-rail engagement standards, and dark metallic FAQ console |
+| `/api/contact` | Rate-limited contact relay supporting Resend API, custom webhook, or graceful `mailto:` fallback |
+| `/api/og` | Dynamic `1200×630` Edge OpenGraph social share card generator |
+| `/llms.txt` | Structured Markdown dossier for AI agents and generative search engines (GEO) |
+| `/sitemap.xml` & `/robots.txt` | Static XML sitemap and crawler directives (SEO / AEO) |
+
+---
+
+## Tech Stack & Design System
+
+- **Framework**: Next.js 16 (App Router + Turbopack), React 19, TypeScript
+- **Styling**: Tailwind CSS v4 with a strict 3-token Swiss architectural palette (`#0A0A0B` Obsidian, `#FFFFFF` Pure Paper, `#E63216` Vermilion) and brushed `.metallic-black-surface` / `.metallic-red-surface` textures
+- **Typography**: `Space Grotesk` (Display), `Geist` (Prose), `Geist Mono` (Coordinates & Tabular Numerals)
+- **Motion & 3D**: GSAP, Framer Motion, Lenis Smooth Scroll, Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`)
+
+---
+
+## Local Development & Verification
 
 ```bash
+# Install dependencies
+npm install
+
+# Run local development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Verification checks
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure these in `.env.local` (or Vercel Project Settings → Environment Variables):
 
-## Learn More
+```bash
+NEXT_PUBLIC_SITE_URL=https://hamzaahmad.dev
 
-To learn more about Next.js, take a look at the following resources:
+# Option A: Resend Email Relay (Recommended)
+RESEND_API_KEY=
+CONTACT_FROM_EMAIL=Portfolio Inquiry <onboarding@resend.dev>
+CONTACT_TO_EMAIL=dev.hamzaahmad@gmail.com
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Option B: Webhook / Formspree Fallback
+CONTACT_WEBHOOK_URL=
+```
